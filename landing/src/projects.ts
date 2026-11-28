@@ -1,5 +1,5 @@
 import type { Icon } from "@phosphor-icons/react";
-import { Article, BaseballCap, Drop, Eyeglasses, Monitor, Metronome, PawPrint, VectorTwo } from "@phosphor-icons/react/ssr";
+import { Article, BaseballCap, Drop, Eyeglasses, Monitor, Metronome, PawPrint, Ruler, VectorTwo } from "@phosphor-icons/react/ssr";
 
 export type Project = {
   name: string;
@@ -9,6 +9,12 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    name: "Standard Physics",
+    description: "Our class pitch for an iPhone scan that finds a small shop’s ADA problems for $5, before a lawsuit does.",
+    path: "/standard-physics/",
+    icon: Ruler,
+  },
   {
     name: "OySir",
     description: "My pitch for a fragrance bottle shaped like an oyster, where you press the pearl to spray. Inspired by “Our Time” from Merrily We Roll Along.",

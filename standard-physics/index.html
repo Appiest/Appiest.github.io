@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Standard Physics pitch</title>
+<meta name="description" content="Standard Physics class pitch: find ADA problems from a $5 iPhone scan, not a lawsuit.">
+<link rel="icon" href="assets/mark-yellow.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Afacad+Flux:wght@400;600&display=swap">
+<style>
+/* Standard Physics brand guide: off-white #EEEDEA default, navy #060061 headlines and end cards,
+   yellow #F2B843 flags one thing per slide, Inter for headlines/body, Afacad Flux for numbers and labels. */
+:root{
+  --offwhite:#EEEDEA; --navy:#060061; --yellow:#F2B843; --black:#121214;
+  --green:#198F51; --red:#E03E1A; --hair:#D6D4CC; --white:#FFFFFF;
+  --muted:#4A4A55; --lilac:#B9B8E0; --navysoft:#C9C8E6; --navyrule:#2A2680; --navymid:#6F6CB8;
+}
+body{font-family:'Inter',Arial,sans-serif;color:var(--black);}
+section{background:var(--offwhite);color:var(--navy);padding:128px 128px 160px;box-sizing:border-box;display:flex;flex-direction:column;gap:48px;}
+section.navy{background:var(--navy);color:var(--offwhite);}
+section.cover{justify-content:flex-end;gap:32px;padding-bottom:128px;}
+
+/* type */
+.label{font-family:'Afacad Flux',Arial,sans-serif;font-size:28px;font-weight:600;letter-spacing:3px;text-transform:uppercase;margin:0;color:var(--navy);}
+.navy .label{color:var(--lilac);}
+.h{font-size:88px;font-weight:700;line-height:1.02;letter-spacing:-2px;margin:0;max-width:1500px;color:var(--navy);}
+.navy .h{color:var(--offwhite);}
+.title{font-size:120px;font-weight:700;line-height:1;letter-spacing:-3px;margin:0;color:var(--offwhite);}
+.body{font-size:32px;line-height:1.4;margin:0;color:var(--muted);max-width:1300px;}
+.navy .body{color:var(--navysoft);}
+.body.lg{font-size:40px;}
+.big{font-family:'Afacad Flux',Arial,sans-serif;font-size:128px;font-weight:600;line-height:1;margin:0;color:var(--navy);white-space:nowrap;}
+.big.md{font-size:96px;}
+.big.sm{font-size:80px;}
+.navy .big{color:var(--offwhite);}
+.navy .big.y{color:var(--yellow);}
+.cap{font-size:28px;line-height:1.35;margin:0;color:var(--muted);}
+.navy .cap{color:var(--navysoft);}
+.y{color:var(--yellow);}
+.wm{position:absolute;left:128px;bottom:64px;width:700px;font-size:24px;font-weight:700;color:var(--navy);opacity:0.3;margin:0;}
+.navy .wm{color:var(--offwhite);}
+
+/* the one yellow flag */
+.flag{width:120px;height:12px;background:var(--yellow);}
+
+/* layout */
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:64px;}
+.stat{display:flex;flex-direction:column;gap:16px;border-top:2px solid var(--hair);padding-top:28px;}
+.navy .stat{border-top-color:var(--navyrule);}
+.icon{width:72px;height:72px;color:var(--offwhite);}
+.iconcap{font-size:32px;font-weight:600;line-height:1.3;margin:0;color:var(--offwhite);}
+
+/* motion: precise ease-out, straight lines, no bounce */
+@keyframes up{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+@keyframes right{from{opacity:0;transform:translateX(-64px)}to{opacity:1;transform:translateX(0)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes sweep{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(1660px)}}
+.a{animation:up 400ms cubic-bezier(0.2,0,0,1) both;animation-delay:calc(var(--i,0) * 120ms);}
+.r{animation:right 400ms cubic-bezier(0.2,0,0,1) both;animation-delay:calc(var(--i,0) * 120ms);}
+.f{animation:fade 500ms cubic-bezier(0.2,0,0,1) both;animation-delay:calc(var(--i,0) * 120ms);}
+.scan{position:absolute;left:128px;top:96px;width:4px;height:888px;background:var(--navy);opacity:0;animation:sweep 1100ms cubic-bezier(0.2,0,0,1) both;}
+.navy .scan{background:var(--offwhite);}
+
+/* cover */
+.bp{position:absolute;left:0;top:0;width:1920px;height:594px;object-fit:cover;}
+.logo{width:96px;height:95px;object-fit:contain;}
+
+/* value proposition drawing + result card */
+.split{display:grid;grid-template-columns:720px 1fr;gap:96px;align-items:end;}
+.draw{position:relative;width:720px;height:440px;}
+.counter{position:absolute;left:100px;bottom:0;width:300px;height:376px;box-sizing:border-box;border:3px solid var(--navy);border-radius:4px;}
+.floor{position:absolute;left:0;bottom:0;width:720px;height:0;border-top:3px solid var(--navy);}
+.adaline{position:absolute;left:0;bottom:288px;width:720px;height:0;border-top:3px dashed var(--green);}
+.adalab{position:absolute;left:470px;bottom:300px;width:250px;font-family:'Afacad Flux',Arial,sans-serif;font-size:32px;font-weight:600;color:var(--green);margin:0;}
+.dim{position:absolute;left:430px;bottom:0;}
+.dimlab{position:absolute;left:480px;bottom:150px;width:220px;font-family:'Afacad Flux',Arial,sans-serif;font-size:56px;font-weight:600;color:var(--red);margin:0;}
+.card{background:var(--white);border:2px solid var(--hair);border-radius:12px;padding:40px;display:flex;flex-direction:column;gap:0;}
+.card .ct{font-family:'Afacad Flux',Arial,sans-serif;font-size:26px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:0 0 16px;}
+.res{display:flex;justify-content:space-between;align-items:center;gap:24px;border-top:2px solid var(--hair);padding:20px 0;}
+.res .rk{font-size:32px;margin:0;color:var(--black);}
+.res .rv{font-family:'Afacad Flux',Arial,sans-serif;font-size:36px;font-weight:600;margin:0;color:var(--navy);}
+.chip{font-family:'Afacad Flux',Arial,sans-serif;font-size:24px;font-weight:600;letter-spacing:2px;color:var(--white);background:var(--red);padding:4px 16px;border-radius:999px;margin:0;}
+.res.fix{border-left:8px solid var(--yellow);padding-left:20px;}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;}
+.step{border-top:3px solid var(--lilac);padding-top:28px;display:flex;flex-direction:column;gap:14px;}
+.step .sn{font-family:'Afacad Flux',Arial,sans-serif;font-size:32px;font-weight:600;color:var(--lilac);margin:0;}
+.step .st{font-size:56px;font-weight:700;margin:0;color:var(--offwhite);letter-spacing:-1px;}
+.step .st.y{color:var(--yellow);}
+.step .sd{font-size:28px;line-height:1.35;margin:0;color:var(--navysoft);}
+
+/* market */
+.mkt{display:grid;grid-template-columns:1fr 480px;gap:96px;align-items:center;}
+.legend{display:flex;flex-direction:column;}
+.lrow{display:grid;grid-template-columns:44px 110px 300px 1fr;gap:24px;align-items:center;border-top:2px solid var(--navyrule);padding:22px 0;}
+.sw{width:32px;height:32px;border-radius:16px;box-sizing:border-box;}
+.sw.tam{border:3px solid var(--offwhite);}
+.sw.sam{background:var(--navymid);}
+.sw.som{background:var(--yellow);}
+.lk{font-family:'Afacad Flux',Arial,sans-serif;font-size:32px;font-weight:600;color:var(--lilac);margin:0;}
+.lv{font-family:'Afacad Flux',Arial,sans-serif;font-size:80px;font-weight:600;line-height:1;color:var(--offwhite);margin:0;white-space:nowrap;}
+.ld{font-size:26px;line-height:1.35;color:var(--navysoft);margin:0;}
+.circles{position:relative;width:480px;height:480px;}
+.c1{position:absolute;left:4px;top:4px;width:472px;height:472px;}
+.c2{position:absolute;left:158px;top:312px;width:164px;height:164px;}
+.c3{position:absolute;left:226px;top:446px;width:28px;height:28px;}
+.e1{width:472px;height:472px;background:transparent;border:3px solid var(--offwhite);}
+.e2{width:164px;height:164px;background:var(--navymid);}
+.e3{width:28px;height:28px;background:var(--yellow);}
+
+/* competition */
+table.comp{width:100%;font-size:30px;color:var(--black);}
+table.comp tr.us{background:var(--yellow);}
+
+/* model flow */
+.flow{display:flex;align-items:center;gap:40px;}
+.node{flex:1;display:flex;flex-direction:column;gap:16px;}
+.node .nt{font-size:48px;font-weight:700;margin:0;color:var(--offwhite);}
+.arrowbox{width:80px;}
+.arw{width:80px;height:40px;background:var(--lilac);}
+.db{width:88px;height:88px;color:var(--offwhite);}
+
+/* traction tape */
+.tape{display:grid;grid-template-columns:repeat(6,1fr);border-top:3px solid var(--navy);}
+.tk{display:flex;flex-direction:column;gap:10px;}
+.tick{width:3px;height:28px;background:var(--navy);}
+.tick.now{width:12px;height:40px;background:var(--yellow);}
+.tk .td{font-family:'Afacad Flux',Arial,sans-serif;font-size:28px;font-weight:600;color:var(--navy);margin:0;}
+.tk .tw{font-size:26px;font-weight:600;line-height:1.3;color:var(--black);margin:0;padding-right:16px;}
+.tk .tn{font-size:24px;line-height:1.3;color:var(--muted);margin:0;padding-right:16px;}
+
+/* financial bars */
+.fin{display:grid;grid-template-columns:1fr 520px;gap:96px;align-items:end;}
+.bars{display:flex;align-items:flex-end;gap:72px;height:470px;border-bottom:3px solid var(--navy);}
+.bcol{width:260px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;}
+.bv{font-family:'Afacad Flux',Arial,sans-serif;font-size:56px;font-weight:600;color:var(--navy);margin:0;white-space:nowrap;}
+.bar{width:260px;background:var(--navy);}
+.bar.y{background:var(--yellow);}
+.years{display:flex;gap:72px;}
+.yr{width:260px;font-family:'Afacad Flux',Arial,sans-serif;font-size:32px;font-weight:600;color:var(--navy);margin:0;}
+.side{display:flex;flex-direction:column;gap:40px;}
+
+/* use of funds */
+.fbar{display:flex;gap:6px;width:1664px;height:56px;}
+.seg{height:56px;}
+.seg.ads{width:991px;background:var(--offwhite);}
+.seg.gpu{width:551px;background:var(--navymid);}
+.seg.srv{width:110px;background:var(--lilac);}
+.fkey{display:flex;align-items:center;gap:14px;}
+.fsw{width:28px;height:28px;}
+.fsw.ads{background:var(--offwhite);}
+.fsw.gpu{background:var(--navymid);}
+.fsw.srv{background:var(--lilac);}
+.end{display:flex;align-items:center;gap:32px;border-top:2px solid var(--navyrule);padding-top:32px;}
+.end .url{font-size:32px;font-weight:700;color:var(--offwhite);margin:0;}
+.end .tag{font-size:32px;color:var(--navysoft);margin:0;}
+
+
+/* deck primitives the slide format leaves to the host */
+x-shape{display:block;}
+x-shape[kind="ellipse"]{border-radius:50%;}
+x-shape[kind="arrow-right"]{clip-path:polygon(0 32%,62% 32%,62% 0,100% 50%,62% 100%,62% 68%,0 68%);}
+svg.icon,svg.db{display:block;}
+
+/* presenter shell */
+:root{--shell:#050414;--shell-raised:#16143A;--shell-ink:#EEEDEA;--shell-muted:#A9A8C8;--focus:#F2B843;--over:#FF8A6B;--ease:cubic-bezier(0.2,0,0,1);}
+html,body{margin:0;height:100%;background:var(--shell);overflow:hidden;}
+body{color:var(--shell-ink);-webkit-font-smoothing:antialiased;}
+.frame{position:relative;overflow:hidden;}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;}
+.stage>section{position:relative;width:1920px;height:1080px;overflow:hidden;margin:0;}
+.still *{animation:none!important;}
+.still .scan{display:none;}
+@media (prefers-reduced-motion:reduce){
+  .stage .a,.stage .r,.stage .f{animation:fade 200ms linear both!important;animation-delay:0ms!important;}
+  .stage .scan{display:none;}
+}
+
+/* audience view */
+.audience .frame{position:fixed;inset:0;cursor:none;}
+.audience.awake .frame{cursor:default;}
+.bar{position:fixed;left:50%;bottom:24px;translate:-50% 0;display:flex;align-items:center;gap:4px;padding:6px;border-radius:18px;background:oklch(0.22 0.06 280 / 0.92);box-shadow:0 0 0 1px oklch(1 0 0 / 0.08),0 12px 32px oklch(0 0 0 / 0.4);font:600 15px/1 Inter,Arial,sans-serif;opacity:0;translate:-50% 8px;pointer-events:none;transition-property:opacity,translate;transition-duration:200ms;transition-timing-function:var(--ease);}
+.awake .bar,.bar:focus-within{opacity:1;translate:-50% 0;pointer-events:auto;}
+.bar button{display:flex;align-items:center;gap:8px;min-width:44px;height:44px;padding:0 12px;justify-content:center;border:0;border-radius:12px;background:transparent;color:var(--shell-ink);font:inherit;cursor:pointer;transition-property:background-color,scale;transition-duration:150ms;transition-timing-function:var(--ease);}
+.bar button:active{scale:0.96;}
+@media (hover:hover){.bar button:hover{background:oklch(1 0 0 / 0.1);}}
+.bar button:focus-visible,.sv button:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+.bar button:disabled{opacity:0.35;cursor:default;}
+.count{min-width:72px;text-align:center;font-variant-numeric:tabular-nums;color:var(--shell-muted);}
+.progress{position:fixed;left:0;bottom:0;height:4px;background:var(--focus);transition:width 300ms var(--ease);pointer-events:none;}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+
+/* speaker view */
+.sv{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);grid-template-rows:auto minmax(0,1fr);gap:20px;height:100%;box-sizing:border-box;padding:20px;font-family:Inter,Arial,sans-serif;}
+.sv .frame{border-radius:10px;background:#000;}
+.sv .now{grid-column:1;grid-row:1;aspect-ratio:16/9;}
+.sv .side{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;gap:20px;min-height:0;}
+.sv .next{aspect-ratio:16/9;opacity:0.85;}
+.sv .nextlab{margin:0 0 8px;font-size:14px;color:var(--shell-muted);}
+.clock{display:flex;align-items:baseline;gap:12px;font-variant-numeric:tabular-nums;}
+.clock .t{font:600 56px/1 'Afacad Flux',Arial,sans-serif;margin:0;}
+.clock .t.over{color:var(--over);}
+.clock .of{font-size:18px;color:var(--shell-muted);margin:0;}
+.svbtns{display:flex;flex-wrap:wrap;gap:8px;}
+.sv button{height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--shell-raised);color:var(--shell-ink);font:600 15px/1 Inter,Arial,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px;transition-property:background-color,scale;transition-duration:150ms;transition-timing-function:var(--ease);}
+.sv button:active{scale:0.96;}
+@media (hover:hover){.sv button:hover{background:#221F55;}}
+.talk{grid-column:1;grid-row:2;overflow:auto;padding-right:8px;}
+.talk h1{font-size:28px;font-weight:700;margin:0 0 16px;color:var(--shell-ink);}
+.talk h1 span{color:var(--shell-muted);font-weight:600;}
+.line{margin:0 0 20px;}
+.who{display:inline-block;margin:0 0 6px;padding:4px 10px;border-radius:999px;background:var(--focus);color:#060061;font-size:15px;font-weight:700;}
+.line p{margin:0;font-size:24px;line-height:1.45;color:var(--shell-ink);max-width:70ch;}
+.facts{margin-top:8px;color:var(--shell-muted);font-size:16px;line-height:1.5;max-width:70ch;}
+.facts summary{cursor:pointer;font-weight:600;padding:8px 0;}
+@media (max-width:900px){.sv{grid-template-columns:1fr;grid-template-rows:auto;overflow:auto;height:auto;}.sv .side,.talk{grid-column:1;grid-row:auto;}html,body{overflow:auto;}}
+</style>
+</head>
+<body>
+<script id="deck" type="application/json">[{"html": "<section id=\"cover\" class=\"navy cover\" data-transition=\"fade\">\n<img class=\"bp f\" src=\"assets/blueprint.png\" alt=\"Blueprint line drawing of ADA measurements: 36 inch and 48 inch max dimensions\">\n<h1 class=\"title a\" style=\"--i:3\">Standard Physics<\/h1>\n<p class=\"body lg a\" style=\"--i:4\">Find out from a scan, not a lawsuit.<\/p>\n<\/section>", "notes": "Hi, we’re Standard Physics. We help small shops find and fix ADA problems before a lawsuit finds them. An owner walks their shop with an iPhone Pro for about three minutes, and gets back what breaks the ADA and how to fix it, for $5. Our mission: let any shop owner check their own shop for $5.", "title": "Cover", "lines": [{"speaker": "Brendan", "text": "Hi, we're Standard Physics. We help small shops find their ADA problems before a lawsuit does."}]}, {"html": "<section id=\"problem\" data-transition=\"fade\">\n<div class=\"scan\"><\/div>\n<p class=\"label a\">The problem<\/p>\n<h2 class=\"h a\" style=\"--i:1\">ADA lawsuits are reaching small shops.<\/h2>\n<div class=\"row3\">\n<div class=\"stat a\" style=\"--i:2\"><div class=\"flag\"><\/div><p class=\"big\">8,667<\/p><p class=\"cap\">federal ADA suits in 2025<\/p><\/div>\n<div class=\"stat a\" style=\"--i:3\"><p class=\"big\">38%<\/p><p class=\"cap\">filed in California<\/p><\/div>\n<div class=\"stat a\" style=\"--i:4\"><p class=\"big\">$4,000<\/p><p class=\"cap\">minimum per violation, plus legal fees<\/p><\/div>\n<\/div>\n<p class=\"wm\">⟵ Standard Physics ⟶<\/p>\n<\/section>", "notes": "Federal ADA Title III suits hit 8,667 in 2025 and are on pace for over 10,000 this year. 3,252 of them (38%) were filed in California, where each violation costs at least $4,000 plus the other side’s legal fees, and 96% of 2025 cases ended in a payout. Shops like Time Deli in San Jose (68 years) and Jason’s Cafe in Menlo Park (11 years) closed after ADA suits. Sources: Seyfarth Shaw 2026; Cal. Civil Code § 52(a); CCDA 2025 Annual Report.", "title": "The problem", "lines": [{"speaker": "Brendan", "text": "Picture Sara, who runs a Happy Lemon boba shop in San Jose. In 2022, her shop was sued under the Americans with Disabilities Act. The lawsuit said her pay counter stood 47 inches high. The ADA allows 36. Under California law, each violation costs at least $4,000 in damages. The owner also pays the other side's lawyers."}, {"speaker": "Brendan", "text": "Businesses faced 8,667 federal ADA lawsuits in 2025. California had 38 percent of them, more than any other state. Of the California cases reported to the state, 96 percent ended with the business paying."}]}, {"html": "<section id=\"customer\" class=\"navy\" data-transition=\"fade\">\n<p class=\"label a\">Our customer<\/p>\n<h2 class=\"h a\" style=\"--i:1\">Owners want to get it right.<\/h2>\n<div class=\"row3\">\n<div class=\"stat a\" style=\"--i:2\"><svg aria-hidden=\"true\" class=\"icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z\"/><\/svg><p class=\"iconcap\">Runs a café, shop or salon<\/p><\/div>\n<div class=\"stat a\" style=\"--i:3\"><svg aria-hidden=\"true\" class=\"icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z\"/><\/svg><p class=\"iconcap\">No time for 279 pages of rules<\/p><\/div>\n<div class=\"stat a\" style=\"--i:4\"><svg aria-hidden=\"true\" class=\"icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z\"/><\/svg><p class=\"iconcap\">Can’t spend $2,000 on an inspection<\/p><\/div>\n<\/div>\n<p class=\"body lg a\" style=\"--i:5\">From 11 owner interviews: they need to be told <span class=\"y\">what to change<\/span>.<\/p>\n<\/section>", "notes": "Our customer is the small-shop owner in California: restaurants, cafés, salons and shops open to the public. We start with restaurants, where tables move and paths get blocked; California has 88,649 of them. In 11 interviews, Will, who manages Tap in Lounge, couldn’t untangle where local, state and federal rules overlap; he needed to be told what to change. Nathan at Popbar asked why he should trust the measurements, so now every pilot scan is checked against a tape measure, and we’re within about 5.5 mm.", "title": "Our customer", "lines": [{"speaker": "Lauren", "text": "Our customer is the owner of a café, shop or salon in California. We're starting with the state's 88,649 restaurants. An owner has no time to read 279 pages of ADA standards. A state-certified inspection costs about $2,000. We interviewed 11 owners and managers. They kept asking us to just tell them what to change."}]}, {"html": "<section id=\"vvp\" data-transition=\"fade\">\n<p class=\"label a\">Value proposition<\/p>\n<h2 class=\"h a\" style=\"--i:1\">Scan for $5. Know what to fix.<\/h2>\n<div class=\"split\">\n<div class=\"draw\">\n<div class=\"floor f\" style=\"--i:2\"><\/div>\n<div class=\"counter a\" style=\"--i:2\"><\/div>\n<svg class=\"dim f\" style=\"--i:3\" aria-label=\"Dimension line showing the counter height\" width=\"40\" height=\"376\" viewBox=\"0 0 40 376\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"20\" y1=\"6\" x2=\"20\" y2=\"370\" stroke=\"#060061\" stroke-width=\"3\"/><path d=\"M8 20 L20 4 L32 20\" fill=\"none\" stroke=\"#060061\" stroke-width=\"3\"/><path d=\"M8 356 L20 372 L32 356\" fill=\"none\" stroke=\"#060061\" stroke-width=\"3\"/><\/svg>\n<p class=\"dimlab a\" style=\"--i:4\">47 in<\/p>\n<div class=\"adaline r\" style=\"--i:5\"><\/div>\n<p class=\"adalab r\" style=\"--i:5\">36 in max<\/p>\n<\/div>\n<div class=\"card a\" style=\"--i:3\">\n<p class=\"ct\">Scan results · Happy Lemon, San Jose<\/p>\n<div class=\"res\"><p class=\"rk\">Counter height<\/p><p class=\"rv\">47 in<\/p><p class=\"chip\">FAIL<\/p><\/div>\n<div class=\"res\"><p class=\"rk\">ADA limit<\/p><p class=\"rv\">36 in<\/p><\/div>\n<div class=\"res fix\"><p class=\"rk\">Fix: move the card reader<\/p><p class=\"rv\">$0<\/p><\/div>\n<\/div>\n<\/div>\n<p class=\"wm\">⟵ Standard Physics ⟶<\/p>\n<\/section>", "notes": "For small restaurant, café and shop owners in California: walk the shop with an iPhone Pro for about three minutes, and get back what breaks the ADA and how to fix it. At Happy Lemon in San Jose the pay counter was 47 inches, 11 over the 36-inch limit in ADA Standards § 904.4.1. The fix, moving the card reader to the lower counter, cost nothing. We find violations before a demand letter does, nobody has to read the ADA Standards, and it costs $5 instead of about $2,000.", "title": "Value proposition", "lines": [{"speaker": "Lauren", "text": "For $5, an owner scans the shop and learns exactly what to fix. At Sara's Happy Lemon, the scan finds the pay counter 11 inches over the limit. The fix costs nothing. Sara moves the card reader to the lower counter."}]}, {"html": "<section id=\"solution\" class=\"navy\" data-transition=\"fade\">\n<p class=\"label a\">How it works<\/p>\n<h2 class=\"h a\" style=\"--i:1\">Walk. Measure. Fix. Re-check.<\/h2>\n<div class=\"steps\">\n<div class=\"step r\" style=\"--i:2\"><p class=\"sn\">01<\/p><h3 class=\"st\">Walk<\/h3><p class=\"sd\">Follow the app around the shop<\/p><\/div>\n<div class=\"step r\" style=\"--i:3\"><p class=\"sn\">02<\/p><h3 class=\"st\">Measure<\/h3><p class=\"sd\">LiDAR builds a measured 3D model<\/p><\/div>\n<div class=\"step r\" style=\"--i:4\"><p class=\"sn\">03<\/p><h3 class=\"st\">Fix<\/h3><p class=\"sd\">Tested fixes the owner approves<\/p><\/div>\n<div class=\"step r\" style=\"--i:5\"><p class=\"sn\">04<\/p><h3 class=\"st y\">Re-check<\/h3><p class=\"sd\">A second scan confirms it<\/p><\/div>\n<\/div>\n<\/section>", "notes": "The owner walks the shop once with any iPhone Pro since the 12 Pro. The app says where to point next. LiDAR and Apple RoomPlan record every wall, counter and table in about three minutes. A fix agent tests changes and only keeps those that pass a re-measure; nothing changes in the shop until the owner approves. At Sharetea in Berkeley both counters were too high (42 and 41.5 inches) and stools blocked the pull-up space. The plan rebuilt the counter at 34 inches with 49.2 inches to pull up, and the re-check found nothing left.", "title": "How it works", "lines": [{"speaker": "Matthew", "text": "The owner walks the shop for about three minutes with any iPhone Pro. The iPhone's LiDAR sensor builds a measured 3D model. Then a fix agent tests changes on that model. It keeps a change only when a second measurement proves the change worked. Nothing in the shop moves until the owner approves."}, {"speaker": "Matthew", "text": "At Sharetea in Berkeley, both ordering counters were too high. Our plan rebuilds the counter at 34 inches and moves the stools. When we checked again, nothing was left to fix."}]}, {"html": "<section id=\"uvp\" data-transition=\"fade\">\n<div class=\"scan\"><\/div>\n<p class=\"label a\">Why it’s different<\/p>\n<h2 class=\"h a\" style=\"--i:1\">Measured, not guessed.<\/h2>\n<div class=\"row3\">\n<div class=\"stat a\" style=\"--i:2\"><div class=\"flag\"><\/div><p class=\"big\">0.972<\/p><p class=\"cap\">precision on 38 labelled test cases<\/p><\/div>\n<div class=\"stat a\" style=\"--i:3\"><p class=\"big\">5.5 mm<\/p><p class=\"cap\">from a tape measure in pilot shops<\/p><\/div>\n<div class=\"stat a\" style=\"--i:4\"><p class=\"big\">$0.01<\/p><p class=\"cap\">our cost to run one scan<\/p><\/div>\n<\/div>\n<p class=\"body a\" style=\"--i:5\">The AI names each object. The LiDAR scan measures it.<\/p>\n<p class=\"wm\">⟵ Standard Physics ⟶<\/p>\n<\/section>", "notes": "Every number comes from a measurement, never from the AI’s guess. The pipeline: LiDAR walk, measured 3D model, AI names each object, ADA rules stored as data and each threshold checked by a person against the standard’s text, then a fix agent that keeps only moves that pass a re-measure. 0.972 precision and 0.924 recall on 38 labelled cases (evaluation run, Sept. 28, 2026). In our tape-measure checks, scans land about 5.5 mm from the tape, which puts us at the state of the art against Apple’s ARKit. We are the only option that measures, writes up findings and re-measures the fix, for $5.", "title": "Why it's different", "lines": [{"speaker": "Matthew", "text": "Every number we report comes from a measurement. The AI names each object, but the LiDAR scan measures it. On 38 labelled test cases, 97 percent of the problems we flagged were real. In our pilot shops, scans land within about 5.5 millimeters of a tape measure."}]}, {"html": "<section id=\"market\" class=\"navy\" data-transition=\"fade\">\n<p class=\"label a\">Market<\/p>\n<h2 class=\"h a\" style=\"--i:1\">A $5.6B market, starting in San Francisco.<\/h2>\n<div class=\"mkt\">\n<div class=\"legend\">\n<div class=\"lrow a\" style=\"--i:2\"><div class=\"sw tam\"><\/div><p class=\"lk\">TAM<\/p><p class=\"lv\">$5.61B<\/p><p class=\"ld\">36.2M US small businesses<\/p><\/div>\n<div class=\"lrow a\" style=\"--i:3\"><div class=\"sw sam\"><\/div><p class=\"lk\">SAM<\/p><p class=\"lv\">$673M<\/p><p class=\"ld\">4.34M in California<\/p><\/div>\n<div class=\"lrow a\" style=\"--i:4\"><div class=\"sw som\"><\/div><p class=\"lk\">SOM<\/p><p class=\"lv\">$19.5M<\/p><p class=\"ld\">126K in San Francisco<\/p><\/div>\n<\/div>\n<div class=\"circles\">\n<div class=\"c1 f\" style=\"--i:2\"><x-shape kind=\"ellipse\" class=\"e1\"><\/x-shape><\/div>\n<div class=\"c2 f\" style=\"--i:3\"><x-shape kind=\"ellipse\" class=\"e2\"><\/x-shape><\/div>\n<div class=\"c3 f\" style=\"--i:4\"><x-shape kind=\"ellipse\" class=\"e3\"><\/x-shape><\/div>\n<\/div>\n<\/div>\n<\/section>", "notes": "Circle areas are to scale. Each business is worth one $5 scan and one $150 license of its 3D scan a year, and licensing is 97% of it. California gets more than a third of ADA suits, so it is our first state; San Francisco is our first city. The same scan works for salons, clinics, gyms and retail. Sources: SBA Office of Advocacy 2022 and 2025; Seyfarth Shaw 2026.", "title": "Market", "lines": [{"speaker": "Michelle", "text": "There are 36.2 million small businesses in the US. Each one is worth a $5 scan plus a $150 yearly license of its 3D scan. That adds up to a $5.6 billion market every year. California's 4.34 million small businesses are worth $673 million a year. Our first city is San Francisco, at $19.5 million."}]}, {"html": "<section id=\"competition\" data-transition=\"fade\">\n<p class=\"label a\">Competition<\/p>\n<h2 class=\"h a\" style=\"--i:1\">$5, not $2,000.<\/h2>\n<table class=\"comp a\" style=\"--i:2\">\n<tr><th style=\"width:26%\">Option<\/th><th style=\"width:22%\">Cost to the owner<\/th><th style=\"width:20%\">Who measures<\/th><th style=\"width:16%\">Written findings<\/th><th style=\"width:16%\">Re-checks the fix<\/th><\/tr>\n<tr><td>Wait for a lawsuit<\/td><td>$4,000 + fees<\/td><td>Nobody<\/td><td>No<\/td><td>No<\/td><\/tr>\n<tr><td>Free ADA checklist<\/td><td>Hours of work<\/td><td>Owner, by hand<\/td><td>No<\/td><td>No<\/td><\/tr>\n<tr><td>3D scan apps<\/td><td>Free to paid plans<\/td><td>Owner, iPhone<\/td><td>Sizes only<\/td><td>No<\/td><\/tr>\n<tr><td>CASp inspector<\/td><td>About $2,000<\/td><td>State inspector<\/td><td>Yes<\/td><td>No<\/td><\/tr>\n<tr class=\"us\"><td>Standard Physics<\/td><td>$5 a scan<\/td><td>Owner, iPhone<\/td><td>Yes<\/td><td>Yes<\/td><\/tr>\n<\/table>\n<p class=\"wm\">⟵ Standard Physics ⟶<\/p>\n<\/section>", "notes": "3D scan apps means Polycam and magicplan: they measure but don’t check the ADA. A CASp inspector can issue a state certificate and we can’t; one of us plans to sit the CASp exam. For the everyday job of finding and fixing problems, we are the only option that writes up findings and re-measures the fix, at about 1/400th of an inspection. Sources: Cal. Civil Code § 52(a); ADA Checklist for Existing Facilities 2016; Polycam and magicplan product pages; CCDA Five Steps for Business Accessibility.", "title": "Competition", "lines": [{"speaker": "Michelle", "text": "Today an owner has four options. They can wait for a lawsuit. They can measure by hand with a free checklist. A 3D scan app like Polycam gives them sizes, but it doesn't check any rules. A state inspector writes up the problems for about $2,000. We're the only option that writes up the problems and re-measures the fix, and we charge $5."}]}, {"html": "<section id=\"model\" class=\"navy\" data-transition=\"fade\">\n<p class=\"label a\">Business model<\/p>\n<h2 class=\"h a\" style=\"--i:1\">Owners pay $5. We license the data.<\/h2>\n<div class=\"flow\">\n<div class=\"node r\" style=\"--i:2\"><p class=\"big sm\">$5<\/p><p class=\"cap\">per scan, paid by shop owners. A scan costs us a cent.<\/p><\/div>\n<div class=\"arrowbox r\" style=\"--i:3\"><x-shape kind=\"arrow-right\" class=\"arw\"><\/x-shape><\/div>\n<div class=\"node r\" style=\"--i:3\"><svg aria-hidden=\"true\" class=\"db\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M128,24C74.17,24,32,48.6,32,80v96c0,31.4,42.17,56,96,56s96-24.6,96-56V80C224,48.6,181.83,24,128,24Zm80,104c0,9.62-7.88,19.43-21.61,26.92C170.93,163.35,150.19,168,128,168s-42.93-4.65-58.39-13.08C55.88,147.43,48,137.62,48,128V111.36c17.06,15,46.23,24.64,80,24.64s62.94-9.68,80-24.64ZM69.61,53.08C85.07,44.65,105.81,40,128,40s42.93,4.65,58.39,13.08C200.12,60.57,208,70.38,208,80s-7.88,19.43-21.61,26.92C170.93,115.35,150.19,120,128,120s-42.93-4.65-58.39-13.08C55.88,99.43,48,89.62,48,80S55.88,60.57,69.61,53.08ZM186.39,202.92C170.93,211.35,150.19,216,128,216s-42.93-4.65-58.39-13.08C55.88,195.43,48,185.62,48,176V159.36c17.06,15,46.23,24.64,80,24.64s62.94-9.68,80-24.64V176C208,185.62,200.12,195.43,186.39,202.92Z\"/><\/svg><p class=\"nt\">3D library<\/p><p class=\"cap\">every scan adds a measured interior, with permission<\/p><\/div>\n<div class=\"arrowbox r\" style=\"--i:4\"><x-shape kind=\"arrow-right\" class=\"arw\"><\/x-shape><\/div>\n<div class=\"node r\" style=\"--i:4\"><p class=\"big sm y\">$150–$400<\/p><p class=\"cap\">per room, licensed to mapping, AI and robotics teams<\/p><\/div>\n<\/div>\n<\/section>", "notes": "Owners pay $5 a scan, and a scan costs us about a cent. With the owner’s permission, every scan adds a measured 3D model of a real commercial interior to our library. We license that library at $150 to $400 a room to mapping companies like Google Maps, AI labs and robotics teams. At 5,000 scans the library rivals Apple’s ARKitScenes, one of the largest indoor scan datasets, and we plan our first license deal. Government contracts with city and state accessibility programs are being explored with our Head of Policy.", "title": "Business model", "lines": [{"speaker": "Michelle", "text": "Owners pay $5 a scan. With the owner's permission, each scan adds a measured 3D interior to our library. We license that library at $150 to $400 a room to mapping companies, AI labs and robotics teams. Apple's ARKitScenes has about 5,000 scans. When our library reaches that size, we plan to sign our first license."}]}, {"html": "<section id=\"traction\" data-transition=\"fade\">\n<p class=\"label a\">Traction<\/p>\n<h2 class=\"h a\" style=\"--i:1\">Working in real shops in eight weeks.<\/h2>\n<div class=\"row3\">\n<div class=\"stat a\" style=\"--i:2\"><p class=\"big md\">40,000+<\/p><p class=\"cap\">square feet scanned<\/p><\/div>\n<div class=\"stat a\" style=\"--i:3\"><p class=\"big md\">~15<\/p><p class=\"cap\">shops on the waitlist<\/p><\/div>\n<div class=\"stat a\" style=\"--i:4\"><p class=\"big md\">$2,000<\/p><p class=\"cap\">non-dilutive funding, plus the USC Ignite Grant<\/p><\/div>\n<\/div>\n<div class=\"tape r\" style=\"--i:4\">\n<div class=\"tk\"><div class=\"tick\"><\/div><p class=\"td\">Sept 12<\/p><p class=\"tw\">First commit<\/p><\/div>\n<div class=\"tk\"><div class=\"tick\"><\/div><p class=\"td\">Sept 28<\/p><p class=\"tw\">First partner shop<\/p><\/div>\n<div class=\"tk\"><div class=\"tick\"><\/div><p class=\"td\">Oct 1<\/p><p class=\"tw\">Most Production Ready award<\/p><\/div>\n<div class=\"tk\"><div class=\"tick now\"><\/div><p class=\"td\">Nov 9 · now<\/p><p class=\"tw\">Pilot, 8 Berkeley shops<\/p><\/div>\n<div class=\"tk\"><div class=\"tick\"><\/div><p class=\"td\">Dec 1 · next<\/p><p class=\"tw\">App Store launch<\/p><\/div>\n<div class=\"tk\"><div class=\"tick\"><\/div><p class=\"td\">5,000 scans<\/p><p class=\"tw\">First data license<\/p><\/div>\n<\/div>\n<p class=\"wm\">⟵ Standard Physics ⟶<\/p>\n<\/section>", "notes": "First commit on Sept 12 at CoreWeave Hacks; first partner shop, Sharetea, on Sept 28; Most Production Ready at Fully Connected 2026 on Oct 1; pilot with eight Berkeley shops from Nov 9, with tape-measure checks. Next: App Store launch and Berkeley demo day on Dec 1, then 100 scans across 50 shops by March 1, 2027, through ads and small business groups like the SBA and chambers of commerce. We also won the USC Iovine and Young Academy Ignite Grant. Coming up: a meeting with Apple’s developer team, a meeting with Microsoft’s FDE Delta team, Harvard IOP GovLab and USC Innovation Quest applications.", "title": "Traction", "lines": [{"speaker": "Riya", "text": "We wrote our first line of code on September 12. Eight weeks later, the product worked in real shops. We've scanned more than 40,000 square feet. Eight Berkeley shops are in our pilot right now. About 15 more shops are on the waitlist. We won Most Production Ready at Fully Connected 2026. This month we also won the USC Ignite Grant. Our App Store launch is December 1."}]}, {"html": "<section id=\"financials\" data-transition=\"fade\">\n<p class=\"label a\">Financials · base case<\/p>\n<h2 class=\"h a\" style=\"--i:1\">$3.1M in revenue by 2028.<\/h2>\n<div class=\"fin\">\n<div>\n<div class=\"bars\">\n<div class=\"bcol a\" style=\"--i:2\"><p class=\"bv\">$2.5K<\/p><div class=\"bar\" style=\"height:4px\"><\/div><\/div>\n<div class=\"bcol a\" style=\"--i:3\"><p class=\"bv\">$976K<\/p><div class=\"bar\" style=\"height:108px\"><\/div><\/div>\n<div class=\"bcol a\" style=\"--i:4\"><p class=\"bv\">$3.06M<\/p><div class=\"bar y\" style=\"height:340px\"><\/div><\/div>\n<\/div>\n<div class=\"years\"><p class=\"yr\">2026<\/p><p class=\"yr\">2027<\/p><p class=\"yr\">2028<\/p><\/div>\n<\/div>\n<div class=\"side\">\n<div class=\"stat a\" style=\"--i:4\"><p class=\"big md\">97%<\/p><p class=\"cap\">of 2028 revenue from data licenses<\/p><\/div>\n<div class=\"stat a\" style=\"--i:5\"><p class=\"big md\">$1.4M<\/p><p class=\"cap\">2028 net income, after costs<\/p><\/div>\n<\/div>\n<\/div>\n<p class=\"wm\">⟵ Standard Physics ⟶<\/p>\n<\/section>", "notes": "Assumptions from our projections: $5 a scan, $0.01 cost, one scan per shop per year, 500 shops by end of 2026, shops growing 23.5% a month in 2027 and 10% a month in 2028 (benchmarks: Paul Graham’s Startup = Growth and ChartMogul), first license after 5,000 scans. Shops: 500, 6,295, 19,756. Base-case revenue at $150 a room: $2,500, $975,725, $3,062,180. High case at $400 a room: $8,001,180 in 2028. Net income from the pro forma (costs are team estimates): −$1,105 in 2026, $428,407 in 2027, $1,407,806 in 2028.", "title": "Financials", "lines": [{"speaker": "Riya", "text": "In our base case, revenue reaches $3.1 million by 2028. Data licenses bring in 97 percent of it. After servers, ads, salaries and taxes, that leaves $1.4 million in net income."}]}, {"html": "<section id=\"funds\" class=\"navy\" style=\"gap:36px\">\n<p class=\"label a\">Use of funds<\/p>\n<h2 class=\"h a\" style=\"--i:1\">How we’re spending our $3,000 Ignite Grant.<\/h2>\n<div class=\"fbar\">\n<div class=\"seg ads r\" style=\"--i:2\"><\/div>\n<div class=\"seg gpu r\" style=\"--i:3\"><\/div>\n<div class=\"seg srv r\" style=\"--i:4\"><\/div>\n<\/div>\n<div class=\"row3\">\n<div class=\"stat a\" style=\"--i:3\"><div class=\"fkey\"><div class=\"fsw ads\"><\/div><p class=\"cap\">60% · Customers<\/p><\/div><p class=\"big sm\">$1,800<\/p><p class=\"cap\">Ads that get owners scanning<\/p><\/div>\n<div class=\"stat a\" style=\"--i:4\"><div class=\"fkey\"><div class=\"fsw gpu\"><\/div><p class=\"cap\">33% · Product<\/p><\/div><p class=\"big sm\">$1,000<\/p><p class=\"cap\">GPU time and the CASp exam<\/p><\/div>\n<div class=\"stat a\" style=\"--i:5\"><div class=\"fkey\"><div class=\"fsw srv\"><\/div><p class=\"cap\">7% · Operations<\/p><\/div><p class=\"big sm\">$200<\/p><p class=\"cap\">Server, about 8 months<\/p><\/div>\n<\/div>\n<div class=\"end a\" style=\"--i:6\">\n<img class=\"logo\" src=\"assets/mark-yellow.png\" alt=\"Standard Physics SP mark\">\n<p class=\"url\">standardphysics.app<\/p>\n<p class=\"tag\">Find out from a scan, not a lawsuit.<\/p>\n<\/div>\n<\/section>", "notes": "We won the USC Iovine and Young Academy Ignite Grant, and it paid $3,000. $1,800 goes to ads that bring owners in to scan, to fill the pilot and the waitlist on the way to 500 shops by the end of 2026; every scan is pilot data. $1,000 pays for GPU time to train better detection models and for CASp exam fees, so one of us can become a certified inspector. $200 runs our production server, about $25 a month, for 8 months. In 2027 the pro forma needs a pre-seed raise of about $300,000 to pay the team until the first data license in November 2027. Close on the mission: let any shop owner check their own shop for $5, before a lawsuit does it for them.", "title": "Use of funds", "lines": [{"speaker": "Riya", "text": "The Ignite Grant gave us $3,000. Eighteen hundred dollars buys ads that bring owners in to scan. A thousand pays for GPU time and the CASp exam, so one of us can become a certified inspector. Two hundred runs our server for eight months. In 2027, a $300,000 pre-seed round pays our team until the first data license in November."}, {"speaker": "Brendan", "text": "Let's make accessibility more accessible, for Sara and for the 36 million small businesses like hers. Thank you!"}]}]</script>
+
+<template id="audience">
+  <main class="frame" aria-roledescription="slide deck"><div class="stage" data-role="now"></div></main>
+  <nav class="bar" aria-label="Slide controls">
+    <button type="button" data-act="prev" aria-label="Previous slide"><svg aria-hidden="true" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg></button>
+    <span class="count" data-role="count"></span>
+    <button type="button" data-act="next" aria-label="Next slide"><svg aria-hidden="true" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></button>
+    <button type="button" data-act="speaker" aria-label="Open speaker view (S)"><svg aria-hidden="true" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,40H136V24a8,8,0,0,0-16,0V40H40A16,16,0,0,0,24,56V176a16,16,0,0,0,16,16H79.36L57.75,219a8,8,0,0,0,12.5,10l29.59-37h56.32l29.59,37a8,8,0,1,0,12.5-10l-21.61-27H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,136H40V56H216V176ZM104,120v24a8,8,0,0,1-16,0V120a8,8,0,0,1,16,0Zm32-16v40a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm32-16v56a8,8,0,0,1-16,0V88a8,8,0,0,1,16,0Z"/></svg>Speaker view</button>
+    <button type="button" data-act="full" aria-label="Full screen (F)"><svg aria-hidden="true" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,48V88a8,8,0,0,1-16,0V56H168a8,8,0,0,1,0-16h40A8,8,0,0,1,216,48ZM88,200H56V168a8,8,0,0,0-16,0v40a8,8,0,0,0,8,8H88a8,8,0,0,0,0-16Zm120-40a8,8,0,0,0-8,8v32H168a8,8,0,0,0,0,16h40a8,8,0,0,0,8-8V168A8,8,0,0,0,208,160ZM88,40H48a8,8,0,0,0-8,8V88a8,8,0,0,0,16,0V56H88a8,8,0,0,0,0-16Z"/></svg></button>
+  </nav>
+  <div class="progress" data-role="progress"></div>
+</template>
+
+<template id="speaker">
+  <div class="sv">
+    <div class="frame now"><div class="stage" data-role="now"></div></div>
+    <aside class="side" aria-label="Timer and next slide">
+      <div class="clock" role="timer"><p class="t" data-role="clock">0:00</p><p class="of">of 5:00</p></div>
+      <div class="svbtns">
+        <button type="button" data-act="prev">Previous</button>
+        <button type="button" data-act="next">Next</button>
+        <button type="button" data-act="reset">Restart timer</button>
+      </div>
+      <div><p class="nextlab" data-role="nextlab"></p><div class="frame next still"><div class="stage" data-role="next"></div></div></div>
+    </aside>
+    <main class="talk" data-role="talk"></main>
+  </div>
+</template>
+
+<p class="sr" role="status" data-role="status"></p>
+
+<script>
+const deck = JSON.parse(document.getElementById("deck").textContent);
+const isSpeaker = new URLSearchParams(location.search).has("speaker");
+const channel = "BroadcastChannel" in window ? new BroadcastChannel("standard-physics-deck") : null;
+const TALK_SECONDS = 300;
+let current = clampIndex(parseInt(location.hash.slice(1), 10) - 1 || 0);
+let timerStart = null;
+
+document.body.className = isSpeaker ? "speaker" : "audience";
+document.body.append(document.getElementById(isSpeaker ? "speaker" : "audience").content.cloneNode(true));
+const role = (name) => document.querySelector(`[data-role="${name}"]`);
+
+function clampIndex(i) { return Math.max(0, Math.min(deck.length - 1, Number.isFinite(i) ? i : 0)); }
+
+function fitStages() {
+  document.querySelectorAll(".frame").forEach((frame) => {
+    const stage = frame.querySelector(".stage");
+    const scale = Math.min(frame.clientWidth / 1920, frame.clientHeight / 1080);
+    const x = (frame.clientWidth - 1920 * scale) / 2;
+    const y = (frame.clientHeight - 1080 * scale) / 2;
+    stage.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+  });
+}
+
+function paint(stage, i) {
+  stage.innerHTML = i < deck.length ? deck[i].html : "";
+  stage.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+}
+
+function renderTalk(i) {
+  const slide = deck[i];
+  const talk = role("talk");
+  talk.replaceChildren();
+  const h = document.createElement("h1");
+  h.innerHTML = `<span>${i + 1} of ${deck.length}</span> ${slide.title}`;
+  talk.append(h);
+  slide.lines.forEach(({ speaker, text }) => {
+    const block = document.createElement("div");
+    block.className = "line";
+    block.innerHTML = `<span class="who"></span><p></p>`;
+    block.querySelector(".who").textContent = speaker;
+    block.querySelector("p").textContent = text;
+    talk.append(block);
+  });
+  const facts = document.createElement("details");
+  facts.className = "facts";
+  facts.innerHTML = "<summary>Sources and backup facts</summary><p></p>";
+  facts.querySelector("p").textContent = slide.notes;
+  talk.append(facts);
+  talk.scrollTop = 0;
+  const next = deck[i + 1];
+  role("nextlab").textContent = next ? `Next: ${next.title}` : "Last slide";
+  paint(role("next"), i + 1);
+}
+
+function show(i, { broadcast = true } = {}) {
+  current = clampIndex(i);
+  paint(role("now"), current);
+  history.replaceState(null, "", `${location.search}#${current + 1}`);
+  role("status").textContent = `Slide ${current + 1} of ${deck.length}: ${deck[current].title}`;
+  if (isSpeaker) renderTalk(current);
+  else updateBar();
+  fitStages();
+  if (broadcast && channel) channel.postMessage({ slide: current });
+}
+
+function updateBar() {
+  role("count").textContent = `${current + 1} / ${deck.length}`;
+  role("progress").style.width = `${((current + 1) / deck.length) * 100}%`;
+  document.querySelector('[data-act="prev"]').disabled = current === 0;
+  document.querySelector('[data-act="next"]').disabled = current === deck.length - 1;
+}
+
+function step(delta) {
+  if (isSpeaker && timerStart === null) timerStart = Date.now();
+  show(current + delta);
+}
+
+function toggleFullscreen() {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen?.();
+}
+
+function openSpeakerView() {
+  window.open(`${location.pathname}?speaker#${current + 1}`, "standard-physics-speaker", "width=1280,height=800");
+}
+
+function tickClock() {
+  const seconds = timerStart === null ? 0 : Math.floor((Date.now() - timerStart) / 1000);
+  const clock = role("clock");
+  clock.textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+  clock.classList.toggle("over", seconds > TALK_SECONDS);
+}
+
+const ACTIONS = {
+  prev: () => step(-1),
+  next: () => step(1),
+  full: toggleFullscreen,
+  speaker: openSpeakerView,
+  reset: () => { timerStart = null; tickClock(); },
+};
+
+const KEYS = {
+  ArrowRight: "next", ArrowDown: "next", PageDown: "next", " ": "next", Enter: "next",
+  ArrowLeft: "prev", ArrowUp: "prev", PageUp: "prev", Backspace: "prev",
+  f: "full", F: "full", s: "speaker", S: "speaker",
+};
+
+document.addEventListener("keydown", (event) => {
+  if (event.metaKey || event.ctrlKey || event.altKey) return;
+  if (event.target.closest("button, summary") && (event.key === " " || event.key === "Enter")) return;
+  if (event.key === "Home") return show(0);
+  if (event.key === "End") return show(deck.length - 1);
+  const action = KEYS[event.key];
+  if (!action || (isSpeaker && action === "speaker")) return;
+  event.preventDefault();
+  ACTIONS[action]();
+});
+
+document.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-act]");
+  if (button) return ACTIONS[button.dataset.act]();
+  if (isSpeaker || !event.target.closest(".frame")) return;
+  step(event.clientX < window.innerWidth * 0.25 ? -1 : 1);
+});
+
+let touchX = null;
+document.addEventListener("touchstart", (event) => { touchX = event.touches[0].clientX; }, { passive: true });
+document.addEventListener("touchend", (event) => {
+  const dx = event.changedTouches[0].clientX - touchX;
+  if (Math.abs(dx) > 48 && event.target.closest(".frame")) { event.preventDefault(); step(dx < 0 ? 1 : -1); }
+});
+
+let idleTimer;
+function wake() {
+  document.body.classList.add("awake");
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(() => document.body.classList.remove("awake"), 2500);
+}
+if (!isSpeaker) document.addEventListener("pointermove", wake);
+
+if (channel) channel.onmessage = ({ data }) => { if (data.slide !== current) show(data.slide, { broadcast: false }); };
+window.addEventListener("hashchange", () => show(parseInt(location.hash.slice(1), 10) - 1));
+new ResizeObserver(fitStages).observe(document.body);
+if (isSpeaker) setInterval(tickClock, 500);
+show(current, { broadcast: !isSpeaker });
+</script>
+</body>
+</html>
