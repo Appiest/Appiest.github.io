@@ -347,9 +347,6 @@ kbd{font:700 14px/1 Karla,Arial,sans-serif;padding:4px 7px;border-radius:6px;bac
 .fb-head{display:flex;align-items:center;justify-content:space-between;gap:8px;}
 .fb-head h2{margin:0;font:700 16px/1.3 var(--franklin);}
 .fb-head h2 span{display:block;font:500 14px/1.3 var(--karla);color:var(--muted);}
-.fb-kinds{display:flex;flex-wrap:wrap;gap:6px;}
-.fb-kinds button{min-height:36px;padding:0 12px;border:0;border-radius:999px;background:var(--paper-sunken);color:var(--ink);font:700 14px/1 var(--karla);cursor:pointer;transition-property:background-color,color,scale;transition-duration:150ms;transition-timing-function:var(--ease);}
-.fb-kinds button[aria-pressed="true"]{background:var(--limit);color:#fff;}
 .fb textarea{display:block;box-sizing:border-box;width:100%;min-height:80px;max-height:192px;field-sizing:content;resize:none;padding:8px 12px;border:0;border-radius:10px;background:var(--paper-sunken);color:var(--ink);font:400 16px/1.45 var(--karla);}
 .fb textarea::placeholder{color:var(--faint);}
 .fb-guess{margin:4px 4px 0;font-size:14px;font-style:italic;color:var(--muted);}
@@ -370,8 +367,8 @@ kbd{font:700 14px/1 Karla,Arial,sans-serif;padding:4px 7px;border-radius:6px;bac
 .fb-sent{display:flex;align-items:center;gap:12px;padding:20px 0;margin:0;font-weight:700;}
 .fb-sent svg{width:28px;height:28px;flex-shrink:0;color:var(--pass);}
 .fb-sent span{display:block;font-weight:400;font-size:14px;color:var(--muted);}
-.fb-open:active,.fb-kinds button:active,.fb-mic:active,.fb-send:not(:disabled):active{scale:0.96;}
-@media (hover:hover){.fb-open:hover,.fb-kinds button[aria-pressed="false"]:hover,.fb-mic[aria-pressed="false"]:hover{background:var(--paper-sunken);filter:brightness(0.96);}}
+.fb-open:active,.fb-mic:active,.fb-send:not(:disabled):active{scale:0.96;}
+@media (hover:hover){.fb-open:hover,.fb-mic[aria-pressed="false"]:hover{background:var(--paper-sunken);filter:brightness(0.96);}}
 .fb :focus-visible,.fb-open:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
 
 
@@ -449,7 +446,6 @@ kbd{font:700 14px/1 Karla,Arial,sans-serif;padding:4px 7px;border-radius:6px;bac
     </div>
     <p class="fb-sent" role="status" data-role="fb-sent" hidden><svg aria-hidden="true" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></svg><span><b>Sent to Claude Code</b><span>A pull request with the change appears on GitHub in a few minutes.</span></span></p>
     <div class="fb-form" data-role="fb-form">
-      <div class="fb-kinds" role="group" aria-label="Kind of feedback" data-role="fb-kinds"></div>
       <div>
         <label for="fb-text" class="sr">A few words</label>
         <textarea id="fb-text" rows="3" data-role="fb-text" placeholder="What should change, or what works?"></textarea>
@@ -488,13 +484,9 @@ kbd{font:700 14px/1 Karla,Arial,sans-serif;padding:4px 7px;border-radius:6px;bac
 <script>
 /*
  * Deck feedback rules for the presenter page (build.py inlines this file). Built to the gssc-hub page feedback
- * (components/review/PageFeedback.tsx, lib/review/feedbackRules.ts, lib/review/dictation.ts): the same three kinds,
- * the same check for personal details and the same speech to text.
+ * (components/review/PageFeedback.tsx, lib/review/feedbackRules.ts, lib/review/dictation.ts): the same check for
+ * personal details and the same speech to text.
  */
-
-const REVIEW_KINDS = ["idea", "problem", "works"];
-
-const REVIEW_KIND_LABELS = { idea: "Idea", problem: "Problem", works: "What works" };
 
 const REVIEW_TEXT_MAX = 2000;
 
@@ -692,7 +684,7 @@ function closeTopLayer() {
 /* feedback, built to the gssc-hub page feedback (review links only, ?review=<key>): Send posts the note to the relay Worker, which starts the Claude Code routine that opens a pull request */
 const CLOSE_AFTER_SENT_MS = 4000;
 const DETAIL_WORDS = { email: "an email address", phone: "a phone number", name: "a name" };
-const feedback = { open: false, kind: "idea", status: "editing", details: [], recognition: null, pending: "" };
+const feedback = { open: false, status: "editing", details: [], recognition: null, pending: "" };
 
 function listedDetails(details) {
   const words = details.map((detail) => DETAIL_WORDS[detail]);
@@ -715,7 +707,6 @@ function renderFeedback() {
   role("fb-dot").hidden = !text.trim();
   role("fb-sent").hidden = feedback.status !== "sent";
   role("fb-form").hidden = feedback.status === "sent";
-  role("fb-kinds").querySelectorAll("button").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.kind === feedback.kind)));
   role("fb-send").disabled = !text.trim() || feedback.status !== "editing";
   role("fb-send-label").textContent = feedback.status === "sending" ? "Sending…" : "Send";
   const listening = feedback.recognition !== null;
@@ -779,7 +770,7 @@ function startDictation() {
 function feedbackPayload(text) {
   const { index, beat } = position;
   const spoken = linesForBeat(index, beat).map((line) => `${line.speaker}: ${line.text}`).join(" ");
-  return { key: REVIEW_KEY, slide: index + 1, beat, beats: deck[index].beats, slideTitle: deck[index].title, kind: feedback.kind, script: spoken, text };
+  return { key: REVIEW_KEY, slide: index + 1, beat, beats: deck[index].beats, slideTitle: deck[index].title, script: spoken, text };
 }
 
 async function postFeedback(payload) {
@@ -813,7 +804,6 @@ async function sendFeedback(skipCheck) {
     return renderFeedback();
   }
   box.value = "";
-  feedback.kind = "idea";
   feedback.status = "sent";
   renderFeedback();
   setTimeout(() => { feedback.status = "editing"; setFeedbackOpen(false); }, CLOSE_AFTER_SENT_MS);
@@ -834,13 +824,6 @@ function wireFeedback() {
   document.body.classList.add("reviewing");
   document.body.append(document.getElementById("feedback").content.cloneNode(true));
   document.querySelectorAll("[data-review-only]").forEach((el) => { el.hidden = false; });
-  role("fb-kinds").append(...REVIEW_KINDS.map((kind) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.dataset.kind = kind;
-    button.textContent = REVIEW_KIND_LABELS[kind];
-    return button;
-  }));
   role("fb-text").maxLength = REVIEW_TEXT_MAX;
   role("fb-mic").hidden = !(window.SpeechRecognition ?? window.webkitSpeechRecognition);
   role("fb-open").addEventListener("click", () => setFeedbackOpen(true));
@@ -854,8 +837,6 @@ function wireFeedback() {
   const card = role("fb");
   card.addEventListener("keydown", onFeedbackKey);
   card.addEventListener("click", (event) => {
-    const kind = event.target.closest("[data-kind]")?.dataset.kind;
-    if (kind) { feedback.kind = kind; renderFeedback(); }
     if (event.target.closest('[data-role="fb-anyway"]')) sendFeedback(true);
   });
   renderFeedback();
