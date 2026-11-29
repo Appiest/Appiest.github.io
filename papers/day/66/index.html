@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en" class="antialiased">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1117">
+<title>Day 66: Speak When You See It: Proactive Task Assistants Should Wait for Evidence, Not the Clock</title>
+<meta name="description" content="A simple timer that never looks at the camera beats every published AI on a leading benchmark for smart-glasses cooking coaches, so the author draws a &quot;video-blind frontier&quot; to expose the trick and trains a small 2B model on matched pairs (same kitchen, same clock, different evidence) until it genuinely watches the video, doubling on-time step confirmations versus a published model built on the same backbone.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/papers/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/papers/assets/papers.css">
+</head>
+<body class="min-h-dvh bg-surface font-sans text-text">
+<main class="mx-auto max-w-5xl px-4 pb-24 pt-8 sm:px-8">
+<a href="/papers/" class="inline-flex items-center gap-2 rounded-md py-2 text-meta font-semibold text-text-muted transition-colors hover:text-text">
+<span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span>All papers
+</a>
+<div class="mt-4">
+<div class="relative aspect-[16/10] overflow-hidden rounded-card bg-surface-sunken shadow-lift sm:aspect-[3/1]">
+  <div aria-hidden="true" class="grid-paper absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_85%)]"></div>
+  <div class="absolute inset-x-0 top-[50%] sm:top-[56%]">
+    <span class="absolute h-px bg-text-muted/35" style="left:7%;width:18.02%"></span><span class="absolute h-px bg-text-muted/35" style="left:26.82%;width:66.18%"></span>
+    <span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:7%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:18.35%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:34.3%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:38.5%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:42.69%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:46.88%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:55.27%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:59.46%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:67.84%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:72.04%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:76.23%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:80.42%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:93%"></span>
+    <span class="absolute -translate-x-1/2 -translate-y-1/2 scale-[2.25]" style="left:93%"><span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span></span>
+    <span class="absolute bottom-5 text-title tabular-nums -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-2" style="left:7%">1950</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-1/2" style="left:25.92%">2010</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+  </div>
+  
+</div>
+</div>
+<article class="mx-auto mt-10 max-w-[68ch]">
+<h1 class="text-title">Speak When You See It: Proactive Task Assistants Should Wait for Evidence, Not the Clock</h1>
+<dl class="mt-6 grid grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-4"><div><dt class="text-meta text-text-muted">Day</dt><dd class="text-meta font-semibold">66</dd></div><div><dt class="text-meta text-text-muted">Authors</dt><dd class="text-meta font-semibold">Bohe Chen (Beijing University of Posts and Telecommunications; Queen Mary University of London)</dd></div><div><dt class="text-meta text-text-muted">Year</dt><dd class="text-meta font-semibold">2026</dd></div><div><dt class="text-meta text-text-muted">Track</dt><dd class="text-meta font-semibold">Frontier</dd></div></dl>
+<a href="https://arxiv.org/abs/2611.30895" class="mt-8 inline-flex items-center gap-2 rounded-lg bg-surface-raised px-4 py-2.5 font-semibold shadow-lift transition-colors hover:bg-line">
+<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 text-accent"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg>Read the paper
+</a>
+<p class="mt-10 text-lead text-accent">A simple timer that never looks at the camera beats every published AI on a leading benchmark for smart-glasses cooking coaches, so the author draws a &quot;video-blind frontier&quot; to expose the trick and trains a small 2B model on matched pairs (same kitchen, same clock, different evidence) until it genuinely watches the video, doubling on-time step confirmations versus a published model built on the same backbone.</p>
+<div class="notes mt-10">
+<h2 id="tl-dr">TL;DR</h2>
+<p>An AI coach watching you cook through smart glasses has to decide, every few seconds, &quot;is this step done?&quot; and &quot;did something go wrong?&quot;, and this paper shows that today&#39;s benchmarks for that job can be beaten by a stopwatch that never looks at the video, then fixes it by training the model on pairs of moments that share the same kitchen and the same elapsed time but differ in what the camera shows, so the only way to answer correctly is to actually look.</p>
+
+<h2 id="what-it-builds-on">What it builds on</h2>
+<p>From the foundations track: <strong>Transformers (Day 9)</strong> are the engine inside every model here. <strong>CLIP (Day 15)</strong> started the line of vision-language models that read images and text together, which is what these coaches are. <strong>InstructGPT (Day 16)</strong> made &quot;fine-tune a model on the exact questions you want answered&quot; the standard recipe, and this paper is a careful version of that.</p>
+<p>From the frontier track: <strong>StreamVibe (Day 33)</strong> and <strong>NightWatch (Day 63)</strong> were about proactive agents that watch a stream and decide when to step in. <strong>Full-duplex voice (Day 50)</strong> and <strong>Duo (Day 52)</strong> were about when a voice AI should talk. <strong>The Memory Trap (Day 47)</strong> warned that agents learn shortcuts from benign patterns; this paper catches a benchmark rewarding exactly such a shortcut.</p>
+
+<h2 id="the-world-before-this-paper">The world before this paper</h2>
+<p>The dream is an assistant in your glasses that coaches you through a recipe, an IKEA build or a repair: it says &quot;nice, next step&quot; when you finish, and &quot;wait, that&#39;s salt, not sugar&quot; when you slip. Researchers built benchmarks for this using real head-camera cooking videos. The two used here are <strong>QICD</strong> (Qualcomm Interactive Cooking Dataset, from Qualcomm AI Research, built on the CaptainCook4D recordings) and <strong>Ego-MC-Bench</strong> (also from Qualcomm, accepted at NeurIPS 2026, with a human coach giving live feedback). The best published model on Ego-MC-Bench was trained on about 25,000 synthetic &quot;what if they&#39;d made a mistake&quot; video examples using eight H100 GPUs. Yet scores were low across the board, and nobody had checked a basic question: how much of a good score actually comes from watching the video? Timing matters a lot in this job. Speak too early and you send someone to the next step before they&#39;re ready; raise a false alarm and you interrupt work that was going fine, and people start ignoring the assistant (a well-known effect in alarm research the paper cites).</p>
+
+<h2 id="core-ideas">Core ideas</h2>
+<p><strong>Some terms first.</strong></p>
+<ul>
+<li><strong>Vision-language model (VLM)</strong>: an AI that takes images or video frames plus text and answers in text. Here: &quot;Is the step complete?&quot; given the frames so far.</li>
+<li><strong>Egocentric video</strong>: video shot from the wearer&#39;s point of view, like from a head camera or smart glasses.</li>
+<li><strong>Check</strong>: one question the benchmark asks the model. Every 5 seconds, the model gets all frames since the current step began and is asked if the step is complete and, if not, whether a mistake has happened.</li>
+<li><strong>Completion accuracy (IC-Acc)</strong>: the share of mistake-free steps the model confirms as done within 15 seconds of when the step really ended. Any false alarm during that step voids it.</li>
+<li><strong>Mistake F1</strong>: a single score (0 to 1) combining how many real mistakes the model flagged and how many of its alarms were real, again within a 15-second window.</li>
+<li><strong>Zero-shot</strong>: using a model as-is, with no training for this task.</li>
+</ul>
+
+<h3 id="1-the-stopwatch-that-beats-every-ai">1. The stopwatch that beats every AI</h3>
+<p><strong>What it is.</strong> A rule that never looks at a single frame: 25 seconds into every step, say &quot;mistake!&quot;; at 30 seconds, say &quot;done.&quot; On Ego-MC-Bench this rule gets a mistake F1 of <strong>0.373</strong>. The best published AI result was <strong>0.27</strong>.</p>
+<p><strong>Why a dumb rule wins.</strong> Not because elapsed time predicts any single check (it barely does; its accuracy at ranking checks is about 0.52, where 0.50 is a coin flip). It wins because of how the scoring works, step by step:</p>
+<ol>
+<li><strong>Only the first answer matters.</strong> A step ends at the first &quot;done,&quot; and it counts if it lands within 15 seconds of the real end. So a rule doesn&#39;t have to be right at every check, only to pick roughly the right moment to speak first.</li>
+<li><strong>Labels sit where a clock can find them.</strong> In QICD, 91% of the mistake feedback is marked exactly at the end of a step. A clock that fires near typical step lengths lands in those windows a lot.</li>
+<li><strong>Recipes repeat.</strong> In QICD the same instructions appear in training and testing, so a model can learn &quot;whisking usually takes about 40 seconds&quot; and just wait that long.</li>
+</ol>
+<p><strong>Why real models do worse than the clock.</strong> They panic early. The protocol asks every 5 seconds, and one false alarm voids a step. In 83% of the steps where zero-shot Qwen3-VL-2B raised a false alarm, it did so at the very first check. Both it and the giant Qwen3.8-Max lost more than half of the mistake-free steps to false alarms. Models fine-tuned the plain way had the opposite problem: they said &quot;done&quot; before steps had ended.</p>
+<p><strong>Analogy.</strong> A driving examiner who passes anyone who signals at roughly the right second, whether or not there&#39;s a turn. If you train student drivers against that examiner, you&#39;ll get great scores and bad drivers.</p>
+
+<h3 id="2-the-video-blind-frontier-a-fair-no-peeking-baseline">2. The video-blind frontier: a fair &quot;no peeking&quot; baseline</h3>
+<p><strong>What it is.</strong> Instead of one stopwatch, the author builds the best possible set of policies that are not allowed to see the video, and draws the line they make on a chart. Any AI below that line has not proven it watches anything.</p>
+<p><strong>How it works, step by step.</strong></p>
+<ol>
+<li>Two scores trade off against each other: completion accuracy (left to right) and mistake F1 (bottom to top). Never raising alarms protects completion accuracy but scores zero on mistakes; alarming often does the reverse. So you can&#39;t judge a model by one number.</li>
+<li>Build many &quot;blind&quot; policies that may use only the elapsed time, the step number, the instruction text and statistics from the training data. Three families: fixed delays (&quot;confirm at A seconds, alarm at B&quot;); confirm at a multiple of how long this instruction usually takes; alarm only on instructions that often go wrong. Plus a learned blind model (gradient-boosted trees) that predicts each step&#39;s duration and mistake chance from the text.</li>
+<li>To be generous to the blind side, tune all of them on the test set itself.</li>
+<li>Plot every policy&#39;s (completion accuracy, mistake F1) point and draw the upper boundary around them. That boundary is the <strong>video-blind frontier</strong>. A model&#39;s <strong>margin</strong> is how far above (positive) or below (negative) the frontier it sits.</li>
+</ol>
+<p><strong>What it found.</strong> Every one of the 18 published per-step results on Ego-MC-Bench sits inside the frontier. So do all twelve zero-shot models the author ran on QICD, from 2B-parameter models up to Qwen3.8-Max. Bigger was not reliably better, and most small models never raised an alarm at all. Only Qwen3.8-Max crossed the line, on one benchmark, by a hair (+0.025). The same pattern held on a third benchmark, GuideMe, where never speaking at all matched or beat 11 of 13 published results.</p>
+<p><strong>Analogy.</strong> Before praising a psychic&#39;s hit rate, you measure what a good guesser with the same background facts would get. The frontier is the good guesser.</p>
+
+<h3 id="3-evidence-contrastive-training-ect-same-kitchen-same-clock-different-truth">3. Evidence-Contrastive Training (ECT): same kitchen, same clock, different truth</h3>
+<p><strong>What it is.</strong> A simple fine-tuning recipe that makes it impossible for the model to answer correctly from the clock alone.</p>
+<p><strong>How it works, step by step.</strong></p>
+<ol>
+<li><strong>Train on the exact questions the benchmark asks.</strong> Each training example, called a <strong>situation</strong>, is one check: the frames since the step began, the official prompt and the right answer. &quot;YES&quot; examples come from moments right at a step&#39;s end (and 5 seconds later) and right at an annotated mistake (and 5 and 10 seconds later). Checks where nothing should be said are &quot;NO.&quot;</li>
+<li><strong>Pair each YES with a matched NO.</strong> For a YES at, say, 20.5 seconds into a step, find another step from the <strong>same recording</strong> also checked at <strong>20.5 seconds</strong> where the answer is NO. Same person, same kitchen, same camera, same clock reading, same number of frames. The only thing that differs is what&#39;s happening on screen (and the instruction).</li>
+<li><strong>Two kinds of matched NOs.</strong> A <strong>&quot;not done&quot; negative</strong> pairs a finished step with a step that still has at least 20 seconds to go; it teaches the model not to confirm early. A <strong>&quot;clean&quot; negative</strong> pairs a mistake moment with a mistake-free step that still has at least 15 seconds to go; it teaches the model not to cry wolf. They found 4,068 &quot;not done&quot; partners for 4,563 completion moments, and 1,159 &quot;clean&quot; partners for 1,938 mistake moments.</li>
+<li><strong>Cheap training.</strong> Fine-tune Qwen3-VL-2B (a small open model from Alibaba) using <strong>LoRA</strong>, a lightweight method that trains a small add-on instead of the whole model, for 2,400 steps on just 209 QICD videos. About 15 GPU-hours on a single A100. No synthetic data, no hand-tuned decision threshold: the model just answers yes or no.</li>
+</ol>
+<p><strong>Worked example (the paper&#39;s Figure 1).</strong> One recording, two steps, both checked 20.5 seconds after they began. Step A, &quot;Slice with floss to make one more pinwheel,&quot; ended 5 seconds ago; pinwheels are on the plate and the cook is reaching for the tablet. Step B, &quot;Trim the ends of the tortilla roll,&quot; has 87 seconds of work left. A clock gives both the same answer. The zero-shot model gets them backwards (0.28 &quot;done&quot; for A, 0.82 for B). ECT gets them right (0.69 for A, 0.20 for B).</p>
+<p><strong>Analogy.</strong> Teaching a new sous-chef to call &quot;plated!&quot; by showing them two cooks at the same minute mark, one finished and one not. They can&#39;t learn &quot;call it at four minutes,&quot; because both cooks are at four minutes. They have to look at the plate.</p>
+
+<h3 id="4-proving-the-model-really-watches">4. Proving the model really watches</h3>
+<p>A good score could still be a smarter shortcut, so the author runs four tests.</p>
+<ol>
+<li><strong>Time-matched test pairs.</strong> 931 pairs from test videos, same recording and same elapsed time, opposite answers. Any clock-only policy scores exactly 0.50. Knowing how long each instruction usually takes gets 0.65. Zero-shot gets 0.66. ECT gets <strong>0.90 to 0.92</strong> on &quot;is it done?&quot; pairs and 0.75 to 0.77 on mistake pairs.</li>
+<li><strong>Video swap.</strong> Replace each test video with a different recording of the same recipe, keeping instructions and timing. A clock-follower wouldn&#39;t notice. ECT&#39;s completion accuracy falls from 41.2 to 13.4 (by two thirds). Figure 4 shows one step: on the right video it confirms on time; on the wrong video it simply waits, 129 seconds past the end, without raising a false alarm.</li>
+<li><strong>Fake timestamps.</strong> Qwen3-VL writes a timestamp between frames. Doubling or halving every stamp leaves ECT essentially unchanged (0.945, 0.942, 0.943), while the model trained without matched pairs drops from 0.971 to about 0.79 on the same test, showing it had been leaning on the stamps.</li>
+<li><strong>Black frames.</strong> Trained and tested on black video, ECT says nothing at all. The version without matched pairs still raised 109 false alarms on black screens.</li>
+</ol>
+<p><strong>Where the gain comes from.</strong> Replaying every check showed the matched pairs mostly work by <strong>cutting false alarms</strong>: per check on mistake-free steps, 7.3% for ECT versus 18.3% without the pairs. Fewer false alarms means fewer voided steps, which explains most of the jump in completion accuracy.</p>
+
+<h2 id="what-they-showed">What they showed</h2>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>QICD completion</th>
+<th>QICD mistake F1</th>
+<th>Ego-MC completion</th>
+<th>Ego-MC mistake F1</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Stopwatch (alarm 25 s, confirm 30 s)</td>
+<td>0.0</td>
+<td>0.316</td>
+<td>0.0</td>
+<td>0.373</td>
+</tr>
+<tr>
+<td>Best blind completion rule</td>
+<td>46.6</td>
+<td>0</td>
+<td>56.1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Qwen3-VL-2B zero-shot, with memory prompt</td>
+<td>10.5</td>
+<td>0.146</td>
+<td>14.4</td>
+<td>0.215</td>
+</tr>
+<tr>
+<td>Qwen3.8-Max zero-shot</td>
+<td>23.9</td>
+<td>0.189</td>
+<td>37.9</td>
+<td>0.324</td>
+</tr>
+<tr>
+<td>Published: same 2B backbone, ~25k synthetic examples</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>30.4</td>
+<td>0.16</td>
+</tr>
+<tr>
+<td>Published: best Qwen3.5-2B</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>37.1</td>
+<td>0.20</td>
+</tr>
+<tr>
+<td>ECT, Qwen3-VL-2B (4 seeds)</td>
+<td>40.8</td>
+<td>0.247</td>
+<td>59.0</td>
+<td>0.246</td>
+</tr>
+</tbody></table>
+<p><strong>The headline numbers.</strong></p>
+<ul>
+<li><strong>ECT beat the frontier on both benchmarks in all four training runs</strong> (seeds). On held-out halves of the test set, it stayed beyond the frontier in 87 to 97% of 500 random splits on QICD and 99 to 100% on Ego-MC-Bench.</li>
+<li><strong>Transfer without retraining.</strong> ECT never saw Ego-MC-Bench in training, yet it confirmed <strong>59%</strong> of mistake-free steps on time there, versus <strong>30%</strong> for the published model with the same backbone trained on about 25,000 synthetic examples on eight H100s.</li>
+<li><strong>Versus the same model zero-shot</strong>, completion accuracy went from 10.5 to 40.8 on QICD and from 14.4 to 59.0 on Ego-MC-Bench.</li>
+<li><strong>Alarms became trustworthier.</strong> On Ego-MC-Bench, 43% of ECT&#39;s alarms were real, against 20% zero-shot and 32% for Qwen3.8-Max.</li>
+<li><strong>Works on other models.</strong> The same recipe moved InternVL3.5-2B and LLaVA-OneVision-7B past the frontier on QICD.</li>
+</ul>
+<p><strong>Why it&#39;s convincing.</strong> The blind baselines were tuned on the test set, which tilts the contest against the paper&#39;s own method. Results are averaged over four seeds with statistical tests. And the &quot;does it really watch?&quot; tests attack the claim from four directions instead of trusting one score.</p>
+
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li><strong>Only cooking, only two benchmarks</strong>, and Ego-MC-Bench is tested by transfer only.</li>
+<li><strong>A smarter blind policy narrows the win.</strong> If the blind side may also see how long the earlier steps in the same video took (which the protocol reveals), ECT&#39;s QICD margin shrinks to roughly zero (between -0.028 and +0.029). It stays positive on Ego-MC-Bench.</li>
+<li><strong>Better timing, not better mistake spotting.</strong> ECT catches few mistakes (recall 0.18 on Ego-MC-Bench). In a hand check of 25 of its mistake detections, only 9 named the actual mistake, 3 named it partly, and 13 named a different one. The scoring credits an alarm by its timing, not its content.</li>
+<li><strong>It still uses typical durations</strong>, like a human coach would. The matched pairs remove the clock, not the &quot;this step usually takes a while&quot; cue.</li>
+<li><strong>Per-step protocol only.</strong> In the harder streaming setting (no hint of when each step starts), blind rules are weak anyway; ECT&#39;s completion beats the published LiveMamba model (16.4 to 22.3 versus 12.6) but its mistake F1 is lower (0.13 to 0.18 versus 0.19).</li>
+<li><strong>Preprint, single author, code not out yet.</strong></li>
+</ul>
+
+<h2 id="where-this-is-today">Where this is today</h2>
+<h3 id="how-it-is-used">How it IS used</h3>
+<ul>
+<li><strong>The product category is real and shipping.</strong> Meta&#39;s Ray-Ban glasses got <strong>Live AI</strong> in December 2024: the glasses see what you see and hold a running conversation, with meal prep as a headline use. Meta said then that it would &quot;eventually&quot; give &quot;useful suggestions before you even ask,&quot; which is exactly the proactive decision this paper studies. Meta&#39;s site now markets &quot;hands-free cooking with AI glasses&quot; with step-by-step cooking help. At Meta Connect 2026, NYT Cooking was presented as converting its recipes into spoken steps on Meta glasses and visual step cards on Meta Ray-Ban Display, with a hands-free mode due later in fall 2026 (per a secondhand report).</li>
+<li><strong>Google is entering too.</strong> At Google I/O on May 19, 2026, Google announced Android XR &quot;intelligent eyewear&quot; with Samsung, Qualcomm, Warby Parker and Gentle Monster, with audio glasses launching first &quot;later this fall&quot; and features like &quot;ask about what you see.&quot; I found no announced proactive step-tracking feature.</li>
+<li><strong>The research pipeline is industry-backed.</strong> Both benchmarks come from Qualcomm AI Research, which has released the datasets, evaluation code and models (LiveMamba, then Ego-MC-Bench with its synthetic Ego-CoMist data) on Hugging Face and GitHub. Qualcomm also supplies the chips for many of these glasses.</li>
+<li><strong>A cautionary real example.</strong> In September 2025, during Meta&#39;s live Connect cooking demo, the glasses assistant twice told the chef he had &quot;already combined the base ingredients&quot; when nothing had been touched. Meta blamed Wi-Fi at the time, and a later report says it was attributed to many glasses in the room waking at once, so this was not necessarily a timing shortcut. But it is the exact failure this paper is about: a premature &quot;done&quot; that the video doesn&#39;t support, in front of an audience.</li>
+</ul>
+
+<h3 id="how-it-isn-t-used-yet">How it ISN&#39;T used (yet)</h3>
+<ul>
+<li><strong>No shipped product I could find tracks steps and flags mistakes proactively.</strong> Today&#39;s glasses assistants answer when asked; the &quot;speak first, at the right moment&quot; behavior is still described as future.</li>
+<li><strong>Leaderboard numbers on these benchmarks are now suspect.</strong> This paper suggests that published per-step scores on Ego-MC-Bench did not demonstrate video understanding, and it recommends reporting the margin over the video-blind frontier from now on. Whether the community adopts that is open.</li>
+<li><strong>Big synthetic datasets weren&#39;t needed.</strong> The published approach of generating about 25,000 synthetic counterfactual videos was beaten by 209 real videos and smart pairing, at least on this measure.</li>
+</ul>
+
+<h3 id="lineage">Lineage</h3>
+<p>&quot;Make the V in VQA matter&quot; style balanced pairs for image questions (2017) -&gt; vision-language models and egocentric datasets like Ego4D and HoloAssist (2021 to 2023) -&gt; live guidance benchmarks QICD and Ego-MC-Bench (2025 to 2026) -&gt; this paper: a no-peeking frontier plus clock-matched training pairs (November 2026) -&gt; what you&#39;ll use: smart glasses like Ray-Ban Meta and Android XR that speak up on their own, ideally only when they&#39;ve seen proof.</p>
+
+<h2 id="why-it-matters-for-brendan">Why it matters for Brendan</h2>
+<p><strong>Unstall.</strong> A voice-first chief of staff lives or dies by when it interrupts. This paper gives you two portable tools. First, build a &quot;blind baseline&quot; for every proactive feature: before trusting that Unstall reminds an agent at the right moment because it understood the situation, check what a calendar-and-clock rule would score (&quot;ping 10 minutes after every showing ends&quot;). If your model can&#39;t beat that, it isn&#39;t adding intelligence yet. Second, the fix is about training data: pair &quot;should speak&quot; moments with &quot;should stay quiet&quot; moments that look identical on every shallow cue (same time of day, same client, same type of meeting), so the model has to use the real signal. The paper&#39;s finding that false alarms do the most damage matches what users feel: one bad interruption costs more trust than one missed nudge.</p>
+<p><strong>Standard Physics.</strong> You&#39;re building a camera-based checker (ADA compliance from a phone scan). The video-blind frontier is a great habit for any visual AI: ask what a model would score using only metadata (building type, year, square footage) and never the scan. If your accessibility checker&#39;s accuracy is mostly explained by &quot;older buildings tend to fail,&quot; the scan isn&#39;t doing the work, and the paired-example trick (same building type, different actual ramp slope) is how you&#39;d train past it.</p>
+<p><strong>AR/XR and filmmaking.</strong> If you ever direct or design an XR experience that guides people step by step (a training sim, an interactive cooking show), &quot;speak when you see it&quot; is a design rule as much as a modeling one. The paper&#39;s Figure 4 behavior, waiting silently when unsure instead of guessing, is what you want from a coach in someone&#39;s ear.</p>
+
+<h2 id="key-terms">Key terms</h2>
+<dl class="definitions grid gap-3"><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Proactive assistant</dt><dd class="mt-3 [&>*+*]:mt-3"><p>An AI that decides on its own when to speak, rather than waiting to be asked.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Video-blind frontier</dt><dd class="mt-3 [&>*+*]:mt-3"><p>The best trade-off any policy can reach without seeing the video; a model below it hasn&#39;t shown it uses the video.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Shortcut</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A cue that predicts the right answer on a benchmark without the skill the benchmark is meant to test (here, elapsed time).</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Paired (contrastive) negative</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A &quot;no&quot; example chosen to match a &quot;yes&quot; example on every shallow cue, so only the real evidence separates them.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">LoRA</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A cheap way to fine-tune a big model by training a small add-on instead of all its weights.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Mistake F1</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A 0 to 1 score that rewards flagging real mistakes and penalizes false alarms.</p>
+</dd></div></dl>
+<h2 id="if-you-only-have-10-more-minutes">If you only have 10 more minutes</h2>
+<p>Look at <strong>Figure 1</strong> (the two-step &quot;same clock, different evidence&quot; example, which is the whole idea in one picture) and <strong>Figure 2</strong> (the gray video-blind region with every published result inside it). Then read <strong>Section 3, &quot;Why the clock scores&quot;</strong>, which is a short, sharp lesson in how benchmarks get gamed by accident. Skip the supplement and the bootstrap statistics unless you plan to build an evaluation yourself.</p>
+
+<h2 id="one-question-to-think-about">One question to think about</h2>
+<p>The paper&#39;s coach is rewarded for waiting silently when it isn&#39;t sure. For Unstall or Amelia, where is silence the right default, and where is a missed reminder worse than an unnecessary one? How would you measure that trade-off with your own &quot;blind baseline&quot;?</p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2611.30895">Speak When You See It (arXiv 2611.30895)</a></li>
+<li><a href="https://arxiv.org/pdf/2611.30895">Speak When You See It, PDF</a></li>
+<li><a href="https://arxiv.org/html/2511.21998v1">Qualcomm AI Research: Can Multi-Modal LLMs Provide Live Step-by-Step Task Guidance? (QICD)</a></li>
+<li><a href="https://neurips.cc/virtual/2026/poster/138994">NeurIPS 2026: Streaming Interventions, Can Video LLMs Correct Mistakes as They Occur? (Ego-MC-Bench)</a></li>
+<li><a href="https://apratimbh.github.io/livecookv2/">Streaming Interventions project page</a></li>
+<li><a href="https://www.macrumors.com/2024/12/16/meta-smart-glasses-live-ai">MacRumors: Meta&#39;s Smart Glasses Gain Live AI and Live Translation (December 2024)</a></li>
+<li><a href="https://www.mediapost.com/publications/article/401944/meta-rolls-out-live-ai-features-on-ray-ban-glasses.html">MediaPost: Meta Rolls Out Live AI Features On Ray-Ban Glasses</a></li>
+<li><a href="https://www.meta.com/ai-glasses/cooking/">Meta: Hands-free cooking with AI glasses</a></li>
+<li><a href="https://www.remio.ai/post/nyt-cooking-on-meta-glasses-turns-a-failed-demo-into-a-real-kitchen-test">remio: NYT Cooking on Meta glasses (secondhand report, September 2026)</a></li>
+<li><a href="https://spilled.gg/metas-ai-smart-glasses-demo-fails-assistant-starts-describing-cooking-steps-havent-happened-yet">Spilled: Meta&#39;s AI smart glasses live demo fails (September 2025)</a></li>
+<li><a href="https://blog.google/products-and-platforms/platforms/android/android-xr-io-2026/">Google: Intelligent eyewear is coming this fall (I/O 2026)</a></li>
+<li><a href="https://www.popsci.com/gear/google-gemini-smart-glasses-announcement-details/">Popular Science: Google&#39;s Android XR smart glasses (May 2026)</a></li>
+</ul>
+
+</div>
+</article>
+<nav aria-label="More papers" class="mt-20 grid gap-3 sm:grid-cols-2">
+<a href="/papers/day/65/" class="group rounded-card bg-surface-raised p-5 shadow-lift transition-colors hover:bg-line">
+<span class="inline-flex items-center gap-1.5 text-meta text-text-muted"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 transition-transform group-hover:-translate-x-0.5"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg> Day 65</span>
+<span class="mt-1 block font-semibold">Agentic LongLive (a continuity supervisor that keeps live AI video consistent, without ever pausing it)</span>
+</a>
+
+</nav>
+</main>
+</body>
+</html>
