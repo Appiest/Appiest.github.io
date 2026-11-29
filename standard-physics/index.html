@@ -430,7 +430,7 @@ kbd{font:700 14px/1 Karla,Arial,sans-serif;padding:4px 7px;border-radius:6px;bac
       <button type="button" role="menuitem" data-act="label">Slide and beat label <kbd>B</kbd></button>
       <button type="button" role="menuitem" data-act="print">Print all slides <kbd>P</kbd></button>
       <button type="button" role="menuitem" data-act="feedback" data-review-only hidden>Feedback on this slide <kbd>C</kbd></button>
-      <button type="button" role="menuitem" data-act="inbox" data-review-only hidden>Changes from feedback</button>
+      <button type="button" role="menuitem" data-act="inbox" data-review-only hidden>Recent changes</button>
       <hr>
       <button type="button" role="menuitem" data-act="notes">Hide notes <kbd>N</kbd></button>
     </div>
@@ -444,7 +444,7 @@ kbd{font:700 14px/1 Karla,Arial,sans-serif;padding:4px 7px;border-radius:6px;bac
       <h2 id="fb-heading">Feedback <span data-role="fb-where"></span></h2>
       <button type="button" class="nb" data-role="fb-close" aria-label="Close feedback"><svg aria-hidden="true" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
     </div>
-    <p class="fb-sent" role="status" data-role="fb-sent" hidden><svg aria-hidden="true" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></svg><span><b>Sent to Claude Code</b><span>A pull request with the change appears on GitHub in a few minutes.</span></span></p>
+    <p class="fb-sent" role="status" data-role="fb-sent" hidden><svg aria-hidden="true" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></svg><span><b>Sent to Claude Code</b><span>The deck changes in a few minutes. Reload to see it.</span></span></p>
     <div class="fb-form" data-role="fb-form">
       <div>
         <label for="fb-text" class="sr">A few words</label>
@@ -548,7 +548,6 @@ const REVIEW_KEY = params.get("review") || "";
 const REVIEWING = REVIEW_KEY.length > 0;
 const FEEDBACK_REPO = "lt-young/standard-physics-pitch";
 const FEEDBACK_ENDPOINT = "https://standard-physics-deck-feedback.brendan-7a3.workers.dev/feedback";
-const FEEDBACK_LABEL = "deck-feedback";
 const MODE = params.has("print") ? "print" : params.has("speaker") ? "speaker" : "audience";
 const channel = "BroadcastChannel" in window ? new BroadcastChannel("standard-physics-deck") : null;
 const TALK_SECONDS = 300;
@@ -681,7 +680,7 @@ function closeTopLayer() {
   toggleNotes(false);
 }
 
-/* feedback, built to the gssc-hub page feedback (review links only, ?review=<key>): Send posts the note to the relay Worker, which starts the Claude Code routine that opens a pull request */
+/* feedback, built to the gssc-hub page feedback (review links only, ?review=<key>): Send posts the note to the relay Worker, which starts the Claude Code routine that puts the change live */
 const CLOSE_AFTER_SENT_MS = 4000;
 const DETAIL_WORDS = { email: "an email address", phone: "a phone number", name: "a name" };
 const feedback = { open: false, status: "editing", details: [], recognition: null, pending: "" };
@@ -842,7 +841,7 @@ function wireFeedback() {
   renderFeedback();
 }
 
-function openInbox() { window.open(`https://github.com/${FEEDBACK_REPO}/pulls?q=label%3A${FEEDBACK_LABEL}`, "_blank", "noopener"); }
+function openInbox() { window.open(`https://github.com/${FEEDBACK_REPO}/commits/main`, "_blank", "noopener"); }
 
 /* speaker view */
 function nextPosition({ index, beat }) {
