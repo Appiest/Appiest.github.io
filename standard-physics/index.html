@@ -433,7 +433,7 @@ kbd{font:700 14px/1 Karla,Arial,sans-serif;padding:4px 7px;border-radius:6px;bac
       <button type="button" role="menuitem" data-act="label">Slide and beat label <kbd>B</kbd></button>
       <button type="button" role="menuitem" data-act="print">Print all slides <kbd>P</kbd></button>
       <button type="button" role="menuitem" data-act="feedback" data-review-only hidden>Feedback on this slide <kbd>C</kbd></button>
-      <button type="button" role="menuitem" data-act="inbox" data-review-only hidden>All feedback on GitHub</button>
+      <button type="button" role="menuitem" data-act="inbox" data-review-only hidden>Changes from feedback</button>
       <hr>
       <button type="button" role="menuitem" data-act="notes">Hide notes <kbd>N</kbd></button>
     </div>
@@ -447,7 +447,7 @@ kbd{font:700 14px/1 Karla,Arial,sans-serif;padding:4px 7px;border-radius:6px;bac
       <h2 id="fb-heading">Feedback <span data-role="fb-where"></span></h2>
       <button type="button" class="nb" data-role="fb-close" aria-label="Close feedback"><svg aria-hidden="true" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
     </div>
-    <p class="fb-sent" role="status" data-role="fb-sent" hidden><svg aria-hidden="true" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></svg><span><b>Opened on GitHub</b><span>Press Create there, and Claude Code makes the change.</span></span></p>
+    <p class="fb-sent" role="status" data-role="fb-sent" hidden><svg aria-hidden="true" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></svg><span><b>Sent to Claude Code</b><span>A pull request with the change appears on GitHub in a few minutes.</span></span></p>
     <div class="fb-form" data-role="fb-form">
       <div class="fb-kinds" role="group" aria-label="Kind of feedback" data-role="fb-kinds"></div>
       <div>
@@ -457,10 +457,11 @@ kbd{font:700 14px/1 Karla,Arial,sans-serif;padding:4px 7px;border-radius:6px;bac
         <p class="fb-say bad" data-role="fb-dictation" hidden></p>
       </div>
       <p class="fb-say" role="alert" data-role="fb-check" hidden></p>
+      <p class="fb-say bad" role="alert" data-role="fb-error" hidden></p>
       <div class="fb-foot">
         <button type="button" class="fb-mic" data-role="fb-mic" aria-pressed="false" aria-label="Speak instead of typing" title="Speak" hidden><svg aria-hidden="true" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,176a48.05,48.05,0,0,0,48-48V64a48,48,0,0,0-96,0v64A48.05,48.05,0,0,0,128,176ZM96,64a32,32,0,0,1,64,0v64a32,32,0,0,1-64,0Zm40,143.6V240a8,8,0,0,1-16,0V207.6A80.11,80.11,0,0,1,48,128a8,8,0,0,1,16,0,64,64,0,0,0,128,0,8,8,0,0,1,16,0A80.11,80.11,0,0,1,136,207.6Z"/></svg></button>
-        <small>Opens a GitHub issue for Claude Code.</small>
-        <button type="button" class="fb-send" data-role="fb-send" disabled><svg aria-hidden="true" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M231.87,114l-168-95.89A16,16,0,0,0,40.92,37.34L71.55,128,40.92,218.67A16,16,0,0,0,56,240a16.15,16.15,0,0,0,7.93-2.1l167.92-96.05a16,16,0,0,0,.05-27.89ZM56,224a.56.56,0,0,0,0-.12L85.74,136H144a8,8,0,0,0,0-16H85.74L56.06,32.16A.46.46,0,0,0,56,32l168,95.83Z"/></svg>Send</button>
+        <small>Claude Code makes the change.</small>
+        <button type="button" class="fb-send" data-role="fb-send" disabled><svg aria-hidden="true" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M231.87,114l-168-95.89A16,16,0,0,0,40.92,37.34L71.55,128,40.92,218.67A16,16,0,0,0,56,240a16.15,16.15,0,0,0,7.93-2.1l167.92-96.05a16,16,0,0,0,.05-27.89ZM56,224a.56.56,0,0,0,0-.12L85.74,136H144a8,8,0,0,0,0-16H85.74L56.06,32.16A.46.46,0,0,0,56,32l168,95.83Z"/></svg><span data-role="fb-send-label">Send</span></button>
       </div>
     </div>
   </section>
@@ -551,8 +552,10 @@ function dictationProblem(error) {
 <script>
 const deck = JSON.parse(document.getElementById("deck").textContent);
 const params = new URLSearchParams(location.search);
-const REVIEWING = params.has("review");
+const REVIEW_KEY = params.get("review") || "";
+const REVIEWING = REVIEW_KEY.length > 0;
 const FEEDBACK_REPO = "lt-young/standard-physics-pitch";
+const FEEDBACK_ENDPOINT = "https://standard-physics-deck-feedback.brendan-7a3.workers.dev/feedback";
 const FEEDBACK_LABEL = "deck-feedback";
 const MODE = params.has("print") ? "print" : params.has("speaker") ? "speaker" : "audience";
 const channel = "BroadcastChannel" in window ? new BroadcastChannel("standard-physics-deck") : null;
@@ -686,7 +689,7 @@ function closeTopLayer() {
   toggleNotes(false);
 }
 
-/* feedback, built to the gssc-hub page feedback (review links only, ?review): Send opens a GitHub issue, and a Claude Code routine turns it into a pull request */
+/* feedback, built to the gssc-hub page feedback (review links only, ?review=<key>): Send posts the note to the relay Worker, which starts the Claude Code routine that opens a pull request */
 const CLOSE_AFTER_SENT_MS = 4000;
 const DETAIL_WORDS = { email: "an email address", phone: "a phone number", name: "a name" };
 const feedback = { open: false, kind: "idea", status: "editing", details: [], recognition: null, pending: "" };
@@ -714,6 +717,7 @@ function renderFeedback() {
   role("fb-form").hidden = feedback.status === "sent";
   role("fb-kinds").querySelectorAll("button").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.kind === feedback.kind)));
   role("fb-send").disabled = !text.trim() || feedback.status !== "editing";
+  role("fb-send-label").textContent = feedback.status === "sending" ? "Sending…" : "Send";
   const listening = feedback.recognition !== null;
   role("fb-mic").setAttribute("aria-pressed", String(listening));
   role("fb-mic").setAttribute("aria-label", listening ? "Stop speaking" : "Speak instead of typing");
@@ -772,27 +776,26 @@ function startDictation() {
   renderFeedback();
 }
 
-function issueUrl(text) {
+function feedbackPayload(text) {
   const { index, beat } = position;
-  const slide = deck[index];
   const spoken = linesForBeat(index, beat).map((line) => `${line.speaker}: ${line.text}`).join(" ");
-  const words = text.trim().split(/\s+/);
-  const title = `${REVIEW_KIND_LABELS[feedback.kind]} on slide ${index + 1}, beat ${beat}: ${words.slice(0, 8).join(" ")}${words.length > 8 ? "…" : ""}`;
-  const body = [
-    `**Slide:** ${index + 1}, ${slide.title} (beat ${beat} of ${slide.beats})`,
-    `**Kind:** ${REVIEW_KIND_LABELS[feedback.kind]}`,
-    `**Script on this beat:** ${spoken}`,
-    "",
-    text.trim(),
-    "",
-    `<!-- deck-feedback slide=${index + 1} beat=${beat} kind=${feedback.kind} -->`,
-  ].join("\n");
-  const query = new URLSearchParams({ title, body, labels: FEEDBACK_LABEL });
-  return `https://github.com/${FEEDBACK_REPO}/issues/new?${query}`;
+  return { key: REVIEW_KEY, slide: index + 1, beat, beats: deck[index].beats, slideTitle: deck[index].title, kind: feedback.kind, script: spoken, text };
 }
 
-function sendFeedback(skipCheck) {
+async function postFeedback(payload) {
+  let response;
+  try {
+    response = await fetch(FEEDBACK_ENDPOINT, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
+  } catch {
+    throw new Error("Couldn't reach Claude Code. Check the connection and try again.");
+  }
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(body.error ?? "Something went wrong. Try again.");
+}
+
+async function sendFeedback(skipCheck) {
   stopDictation();
+  show("fb-error", null);
   const box = role("fb-text");
   const found = personalDetailsIn(box.value);
   if (!skipCheck && found.length > 0) {
@@ -800,7 +803,15 @@ function sendFeedback(skipCheck) {
     feedback.status = "checking";
     return renderFeedback();
   }
-  window.open(issueUrl(box.value), "_blank", "noopener");
+  feedback.status = "sending";
+  renderFeedback();
+  try {
+    await postFeedback(feedbackPayload(box.value.trim()));
+  } catch (error) {
+    feedback.status = "editing";
+    show("fb-error", error.message);
+    return renderFeedback();
+  }
   box.value = "";
   feedback.kind = "idea";
   feedback.status = "sent";
@@ -850,7 +861,7 @@ function wireFeedback() {
   renderFeedback();
 }
 
-function openInbox() { window.open(`https://github.com/${FEEDBACK_REPO}/issues?q=label%3A${FEEDBACK_LABEL}`, "_blank", "noopener"); }
+function openInbox() { window.open(`https://github.com/${FEEDBACK_REPO}/pulls?q=label%3A${FEEDBACK_LABEL}`, "_blank", "noopener"); }
 
 /* speaker view */
 function nextPosition({ index, beat }) {
