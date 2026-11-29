@@ -333,6 +333,47 @@ kbd{font:700 14px/1 Karla,Arial,sans-serif;padding:4px 7px;border-radius:6px;bac
 .menu button{display:flex;align-items:center;justify-content:space-between;gap:12px;height:36px;padding:0 6px 0 10px;border:0;border-radius:8px;background:transparent;color:#1B1C1E;font:500 15px/1 Karla,Arial,sans-serif;cursor:pointer;text-align:left;}
 @media (hover:hover){.menu button:hover{background:#E2E1DC;}}
 .menu hr{border:0;border-top:1px solid #E2E1DC;margin:4px 6px;}
+.menu [hidden]{display:none;}
+
+/* feedback (review links only): a button in the bottom-right corner that opens a small card in the same corner */
+.reviewing .beatlabel{bottom:104px;}
+.fb-open,.fb{position:fixed;right:16px;bottom:16px;z-index:5;font-family:var(--karla);color:var(--ink);cursor:auto;user-select:text;-webkit-user-select:text;}
+.fb-open{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--paper-raised);color:var(--limit);font:700 16px/1 var(--karla);box-shadow:var(--float);cursor:pointer;transition-property:background-color,scale;transition-duration:150ms;transition-timing-function:var(--ease);}
+.fb-open svg{width:20px;height:20px;}
+.fb-open .dot{width:8px;height:8px;border-radius:50%;background:var(--limit);}
+.fb{width:min(352px,calc(100vw - 32px));box-sizing:border-box;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:16px;background:var(--paper-raised);box-shadow:var(--float);}
+.fb-form{display:contents;}
+.fb[hidden],.fb-open[hidden],.fb [hidden]{display:none;}
+.fb-head{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.fb-head h2{margin:0;font:700 16px/1.3 var(--franklin);}
+.fb-head h2 span{display:block;font:500 14px/1.3 var(--karla);color:var(--muted);}
+.fb-kinds{display:flex;flex-wrap:wrap;gap:6px;}
+.fb-kinds button{min-height:36px;padding:0 12px;border:0;border-radius:999px;background:var(--paper-sunken);color:var(--ink);font:700 14px/1 var(--karla);cursor:pointer;transition-property:background-color,color,scale;transition-duration:150ms;transition-timing-function:var(--ease);}
+.fb-kinds button[aria-pressed="true"]{background:var(--limit);color:#fff;}
+.fb textarea{display:block;box-sizing:border-box;width:100%;min-height:80px;max-height:192px;field-sizing:content;resize:none;padding:8px 12px;border:0;border-radius:10px;background:var(--paper-sunken);color:var(--ink);font:400 16px/1.45 var(--karla);}
+.fb textarea::placeholder{color:var(--faint);}
+.fb-guess{margin:4px 4px 0;font-size:14px;font-style:italic;color:var(--muted);}
+.fb-say{margin:0;font-size:14px;line-height:1.4;}
+.fb-say.bad{color:var(--problem);font-weight:500;}
+.fb-say button{padding:0;border:0;background:none;color:var(--limit);font:700 14px/1.4 var(--karla);text-decoration:underline;cursor:pointer;}
+.fb-foot{display:flex;align-items:center;gap:8px;}
+.fb-foot small{flex:1;font-size:13px;color:var(--muted);}
+.fb-mic{position:relative;display:grid;place-items:center;width:44px;height:44px;flex-shrink:0;border:0;border-radius:50%;background:var(--paper-sunken);color:var(--ink);cursor:pointer;transition-property:background-color,color,scale;transition-duration:150ms;}
+.fb-mic svg{position:relative;width:20px;height:20px;}
+.fb-mic[aria-pressed="true"]{background:var(--problem);color:#fff;}
+.fb-mic[aria-pressed="true"]::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--problem);opacity:0.4;}
+@media (prefers-reduced-motion:no-preference){.fb-mic[aria-pressed="true"]::before{animation:fb-ping 1s cubic-bezier(0,0,0.2,1) infinite;}}
+@keyframes fb-ping{75%,100%{scale:2;opacity:0;}}
+.fb-send{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--limit);color:#fff;font:700 16px/1 var(--karla);cursor:pointer;transition-property:opacity,scale;transition-duration:150ms;}
+.fb-send svg{width:20px;height:20px;}
+.fb-send:disabled{opacity:0.4;cursor:default;}
+.fb-sent{display:flex;align-items:center;gap:12px;padding:20px 0;margin:0;font-weight:700;}
+.fb-sent svg{width:28px;height:28px;flex-shrink:0;color:var(--pass);}
+.fb-sent span{display:block;font-weight:400;font-size:14px;color:var(--muted);}
+.fb-open:active,.fb-kinds button:active,.fb-mic:active,.fb-send:not(:disabled):active{scale:0.96;}
+@media (hover:hover){.fb-open:hover,.fb-kinds button[aria-pressed="false"]:hover,.fb-mic[aria-pressed="false"]:hover{background:var(--paper-sunken);filter:brightness(0.96);}}
+.fb :focus-visible,.fb-open:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+
 
 /* speaker view (S) */
 .sv{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);grid-template-rows:auto minmax(0,1fr);gap:20px;height:100%;box-sizing:border-box;padding:20px;}
@@ -391,10 +432,38 @@ kbd{font:700 14px/1 Karla,Arial,sans-serif;padding:4px 7px;border-radius:6px;bac
       <button type="button" role="menuitem" data-act="facts">Facts behind this slide <kbd>D</kbd></button>
       <button type="button" role="menuitem" data-act="label">Slide and beat label <kbd>B</kbd></button>
       <button type="button" role="menuitem" data-act="print">Print all slides <kbd>P</kbd></button>
+      <button type="button" role="menuitem" data-act="feedback" data-review-only hidden>Feedback on this slide <kbd>C</kbd></button>
+      <button type="button" role="menuitem" data-act="inbox" data-review-only hidden>All feedback on GitHub</button>
       <hr>
       <button type="button" role="menuitem" data-act="notes">Hide notes <kbd>N</kbd></button>
     </div>
   </aside>
+</template>
+
+<template id="feedback">
+  <button type="button" class="fb-open" data-role="fb-open" data-interactive><svg aria-hidden="true" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,58.34l-32-32a8,8,0,0,0-11.32,0l-96,96A8,8,0,0,0,88,128v32a8,8,0,0,0,8,8h32a8,8,0,0,0,5.66-2.34l96-96A8,8,0,0,0,229.66,58.34ZM124.69,152H104V131.31l64-64L188.69,88ZM200,76.69,179.31,56,192,43.31,212.69,64ZM224,128v80a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V48A16,16,0,0,1,48,32h80a8,8,0,0,1,0,16H48V208H208V128a8,8,0,0,1,16,0Z"/></svg>Feedback<span class="dot" data-role="fb-dot" aria-label="(draft kept)" hidden></span></button>
+  <section class="fb" aria-labelledby="fb-heading" data-role="fb" data-interactive hidden>
+    <div class="fb-head">
+      <h2 id="fb-heading">Feedback <span data-role="fb-where"></span></h2>
+      <button type="button" class="nb" data-role="fb-close" aria-label="Close feedback"><svg aria-hidden="true" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
+    </div>
+    <p class="fb-sent" role="status" data-role="fb-sent" hidden><svg aria-hidden="true" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></svg><span><b>Opened on GitHub</b><span>Press Create there, and Claude Code makes the change.</span></span></p>
+    <div class="fb-form" data-role="fb-form">
+      <div class="fb-kinds" role="group" aria-label="Kind of feedback" data-role="fb-kinds"></div>
+      <div>
+        <label for="fb-text" class="sr">A few words</label>
+        <textarea id="fb-text" rows="3" data-role="fb-text" placeholder="What should change, or what works?"></textarea>
+        <p class="fb-guess" data-role="fb-guess" hidden></p>
+        <p class="fb-say bad" data-role="fb-dictation" hidden></p>
+      </div>
+      <p class="fb-say" role="alert" data-role="fb-check" hidden></p>
+      <div class="fb-foot">
+        <button type="button" class="fb-mic" data-role="fb-mic" aria-pressed="false" aria-label="Speak instead of typing" title="Speak" hidden><svg aria-hidden="true" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,176a48.05,48.05,0,0,0,48-48V64a48,48,0,0,0-96,0v64A48.05,48.05,0,0,0,128,176ZM96,64a32,32,0,0,1,64,0v64a32,32,0,0,1-64,0Zm40,143.6V240a8,8,0,0,1-16,0V207.6A80.11,80.11,0,0,1,48,128a8,8,0,0,1,16,0,64,64,0,0,0,128,0,8,8,0,0,1,16,0A80.11,80.11,0,0,1,136,207.6Z"/></svg></button>
+        <small>Opens a GitHub issue for Claude Code.</small>
+        <button type="button" class="fb-send" data-role="fb-send" disabled><svg aria-hidden="true" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M231.87,114l-168-95.89A16,16,0,0,0,40.92,37.34L71.55,128,40.92,218.67A16,16,0,0,0,56,240a16.15,16.15,0,0,0,7.93-2.1l167.92-96.05a16,16,0,0,0,.05-27.89ZM56,224a.56.56,0,0,0,0-.12L85.74,136H144a8,8,0,0,0,0-16H85.74L56.06,32.16A.46.46,0,0,0,56,32l168,95.83Z"/></svg>Send</button>
+      </div>
+    </div>
+  </section>
 </template>
 
 <template id="speaker">
@@ -416,8 +485,75 @@ kbd{font:700 14px/1 Karla,Arial,sans-serif;padding:4px 7px;border-radius:6px;bac
 <p class="sr" role="status" data-role="status"></p>
 
 <script>
+/*
+ * Deck feedback rules for the presenter page (build.py inlines this file). Built to the gssc-hub page feedback
+ * (components/review/PageFeedback.tsx, lib/review/feedbackRules.ts, lib/review/dictation.ts): the same three kinds,
+ * the same check for personal details and the same speech to text.
+ */
+
+const REVIEW_KINDS = ["idea", "problem", "works"];
+
+const REVIEW_KIND_LABELS = { idea: "Idea", problem: "Problem", works: "What works" };
+
+const REVIEW_TEXT_MAX = 2000;
+
+
+const EMAIL = /[^\s@]+@[^\s@]+\.[^\s@]+/;
+const PHONE = /\+?\d[\d\s().-]{6,}\d/;
+const NAME = /\b(my name is|i am|i'm|this is|ask|contact|email|call)\s+[A-Z][a-z]+/i;
+
+/**
+ * What in the text looks like a personal detail ("email", "phone", "name"), so the card can ask the writer to
+ * check before sending. A hint, not a filter: the writer may send anyway.
+ */
+function personalDetailsIn(text) {
+  const found = [];
+  if (EMAIL.test(text)) found.push("email");
+  if (PHONE.test(text.replace(EMAIL, ""))) found.push("phone");
+  if (NAME.test(text) && /\s[A-Z][a-z]+/.test(text)) found.push("name");
+  return found;
+}
+
+/** Splits one speech recognition event into the words it settled on and the words it is still guessing. */
+function transcriptOf(event) {
+  let settled = "";
+  let guess = "";
+  for (let index = event.resultIndex; index < event.results.length; index += 1) {
+    const result = event.results[index];
+    if (result.isFinal) settled += result[0].transcript;
+    else guess += result[0].transcript;
+  }
+  return { settled: settled.trim(), guess: guess.trim() };
+}
+
+/** Adds spoken words to what is already typed, with one space between, and capitalizes the start of a sentence. */
+function appendSpoken(typed, spoken) {
+  const words = spoken.trim();
+  if (!words) return typed;
+  const before = typed.replace(/\s+$/, "");
+  const startsSentence = before === "" || /[.!?]$/.test(before);
+  const next = startsSentence ? words.charAt(0).toUpperCase() + words.slice(1) : words;
+  return before === "" ? next : `${before} ${next}`;
+}
+
+/** What to tell the person when speech recognition stops with an error, or null when it simply ended. */
+function dictationProblem(error) {
+  if (error === "not-allowed" || error === "service-not-allowed") {
+    return "The browser didn't allow the microphone. Allow it in the address bar, or type instead.";
+  }
+  if (error === "audio-capture") return "No microphone was found. Type instead.";
+  if (error === "network") return "Speech needs an internet connection. Type instead.";
+  if (error === "no-speech" || error === "aborted") return null;
+  return "Speech stopped. Try again, or type instead.";
+}
+
+</script>
+<script>
 const deck = JSON.parse(document.getElementById("deck").textContent);
 const params = new URLSearchParams(location.search);
+const REVIEWING = params.has("review");
+const FEEDBACK_REPO = "lt-young/standard-physics-pitch";
+const FEEDBACK_LABEL = "deck-feedback";
 const MODE = params.has("print") ? "print" : params.has("speaker") ? "speaker" : "audience";
 const channel = "BroadcastChannel" in window ? new BroadcastChannel("standard-physics-deck") : null;
 const TALK_SECONDS = 300;
@@ -541,6 +677,7 @@ function toggleFacts() {
 }
 
 function closeTopLayer() {
+  if (feedback.open) return setFeedbackOpen(false);
   if (role("menu") && !role("menu").hidden) {
     setMenu(false);
     role("menu-button").focus();
@@ -548,6 +685,172 @@ function closeTopLayer() {
   }
   toggleNotes(false);
 }
+
+/* feedback, built to the gssc-hub page feedback (review links only, ?review): Send opens a GitHub issue, and a Claude Code routine turns it into a pull request */
+const CLOSE_AFTER_SENT_MS = 4000;
+const DETAIL_WORDS = { email: "an email address", phone: "a phone number", name: "a name" };
+const feedback = { open: false, kind: "idea", status: "editing", details: [], recognition: null, pending: "" };
+
+function listedDetails(details) {
+  const words = details.map((detail) => DETAIL_WORDS[detail]);
+  return words.length > 1 ? `${words.slice(0, -1).join(", ")} or ${words.at(-1)}` : words[0];
+}
+
+function show(name, text) {
+  const el = role(name);
+  el.hidden = text == null;
+  if (text != null) el.textContent = text;
+}
+
+function renderFeedback() {
+  if (!REVIEWING || MODE !== "audience") return;
+  const { index, beat } = position;
+  const text = role("fb-text").value;
+  role("fb-where").textContent = `Slide ${index + 1}, beat ${beat}: ${deck[index].title}`;
+  role("fb-open").hidden = feedback.open;
+  role("fb").hidden = !feedback.open;
+  role("fb-dot").hidden = !text.trim();
+  role("fb-sent").hidden = feedback.status !== "sent";
+  role("fb-form").hidden = feedback.status === "sent";
+  role("fb-kinds").querySelectorAll("button").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.kind === feedback.kind)));
+  role("fb-send").disabled = !text.trim() || feedback.status !== "editing";
+  const listening = feedback.recognition !== null;
+  role("fb-mic").setAttribute("aria-pressed", String(listening));
+  role("fb-mic").setAttribute("aria-label", listening ? "Stop speaking" : "Speak instead of typing");
+  role("fb-mic").title = listening ? "Stop" : "Speak";
+  role("fb-text").placeholder = listening ? "Listening…" : "What should change, or what works?";
+  const check = role("fb-check");
+  check.hidden = feedback.status !== "checking";
+  if (!check.hidden) {
+    check.innerHTML = 'This may contain <span></span>. Please check it, or <button type="button" data-role="fb-anyway">send anyway</button>.';
+    check.querySelector("span").textContent = listedDetails(feedback.details);
+  }
+}
+
+function setFeedbackOpen(open) {
+  if (!REVIEWING || MODE !== "audience") return;
+  if (!open) stopDictation();
+  feedback.open = open;
+  if (open) setMenu(false);
+  renderFeedback();
+  if (open && feedback.status === "editing") role("fb-text").focus();
+  if (!open) role("fb-open").focus();
+}
+
+function addSpokenWords(words) {
+  const box = role("fb-text");
+  box.value = appendSpoken(box.value, words);
+  renderFeedback();
+}
+
+function stopDictation() { feedback.recognition?.stop(); }
+
+function startDictation() {
+  const Recognition = window.SpeechRecognition ?? window.webkitSpeechRecognition;
+  if (!Recognition) return;
+  const next = new Recognition();
+  next.lang = document.documentElement.lang || navigator.language || "en-US";
+  next.continuous = true;
+  next.interimResults = true;
+  next.onresult = (event) => {
+    const { settled, guess } = transcriptOf(event);
+    if (settled) addSpokenWords(settled);
+    feedback.pending = guess;
+    show("fb-guess", guess ? `${guess}…` : null);
+  };
+  next.onerror = (event) => show("fb-dictation", dictationProblem(event.error));
+  next.onend = () => {
+    if (feedback.pending) addSpokenWords(feedback.pending);
+    feedback.pending = "";
+    feedback.recognition = null;
+    show("fb-guess", null);
+    renderFeedback();
+  };
+  show("fb-dictation", null);
+  feedback.recognition = next;
+  next.start();
+  renderFeedback();
+}
+
+function issueUrl(text) {
+  const { index, beat } = position;
+  const slide = deck[index];
+  const spoken = linesForBeat(index, beat).map((line) => `${line.speaker}: ${line.text}`).join(" ");
+  const words = text.trim().split(/\s+/);
+  const title = `${REVIEW_KIND_LABELS[feedback.kind]} on slide ${index + 1}, beat ${beat}: ${words.slice(0, 8).join(" ")}${words.length > 8 ? "…" : ""}`;
+  const body = [
+    `**Slide:** ${index + 1}, ${slide.title} (beat ${beat} of ${slide.beats})`,
+    `**Kind:** ${REVIEW_KIND_LABELS[feedback.kind]}`,
+    `**Script on this beat:** ${spoken}`,
+    "",
+    text.trim(),
+    "",
+    `<!-- deck-feedback slide=${index + 1} beat=${beat} kind=${feedback.kind} -->`,
+  ].join("\n");
+  const query = new URLSearchParams({ title, body, labels: FEEDBACK_LABEL });
+  return `https://github.com/${FEEDBACK_REPO}/issues/new?${query}`;
+}
+
+function sendFeedback(skipCheck) {
+  stopDictation();
+  const box = role("fb-text");
+  const found = personalDetailsIn(box.value);
+  if (!skipCheck && found.length > 0) {
+    feedback.details = found;
+    feedback.status = "checking";
+    return renderFeedback();
+  }
+  window.open(issueUrl(box.value), "_blank", "noopener");
+  box.value = "";
+  feedback.kind = "idea";
+  feedback.status = "sent";
+  renderFeedback();
+  setTimeout(() => { feedback.status = "editing"; setFeedbackOpen(false); }, CLOSE_AFTER_SENT_MS);
+}
+
+function onFeedbackKey(event) {
+  if (event.key === "Escape") {
+    event.stopPropagation();
+    setFeedbackOpen(false);
+  }
+  if (event.key === "Enter" && (event.metaKey || event.ctrlKey) && role("fb-text").value.trim()) {
+    event.preventDefault();
+    sendFeedback(false);
+  }
+}
+
+function wireFeedback() {
+  document.body.classList.add("reviewing");
+  document.body.append(document.getElementById("feedback").content.cloneNode(true));
+  document.querySelectorAll("[data-review-only]").forEach((el) => { el.hidden = false; });
+  role("fb-kinds").append(...REVIEW_KINDS.map((kind) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.kind = kind;
+    button.textContent = REVIEW_KIND_LABELS[kind];
+    return button;
+  }));
+  role("fb-text").maxLength = REVIEW_TEXT_MAX;
+  role("fb-mic").hidden = !(window.SpeechRecognition ?? window.webkitSpeechRecognition);
+  role("fb-open").addEventListener("click", () => setFeedbackOpen(true));
+  role("fb-close").addEventListener("click", () => setFeedbackOpen(false));
+  role("fb-mic").addEventListener("click", () => (feedback.recognition ? stopDictation() : startDictation()));
+  role("fb-send").addEventListener("click", () => sendFeedback(false));
+  role("fb-text").addEventListener("input", () => {
+    if (feedback.status === "checking") feedback.status = "editing";
+    renderFeedback();
+  });
+  const card = role("fb");
+  card.addEventListener("keydown", onFeedbackKey);
+  card.addEventListener("click", (event) => {
+    const kind = event.target.closest("[data-kind]")?.dataset.kind;
+    if (kind) { feedback.kind = kind; renderFeedback(); }
+    if (event.target.closest('[data-role="fb-anyway"]')) sendFeedback(true);
+  });
+  renderFeedback();
+}
+
+function openInbox() { window.open(`https://github.com/${FEEDBACK_REPO}/issues?q=label%3A${FEEDBACK_LABEL}`, "_blank", "noopener"); }
 
 /* speaker view */
 function nextPosition({ index, beat }) {
@@ -584,6 +887,7 @@ function render({ repaint }) {
   else {
     renderBeatLabel();
     if (notesOpen()) renderNotes();
+    if (feedback.open) renderFeedback();
   }
   fitStages();
 }
@@ -637,6 +941,8 @@ const ACTIONS = {
   label: toggleBeatLabel,
   speaker: openSpeakerView,
   print: openPrintView,
+  feedback: () => setFeedbackOpen(true),
+  inbox: openInbox,
   reset: () => { timerStart = null; tickClock(); },
 };
 
@@ -644,14 +950,16 @@ const KEYS = {
   ArrowRight: "next", ArrowDown: "next", PageDown: "next", " ": "next", Enter: "next",
   ArrowLeft: "prev", ArrowUp: "prev", PageUp: "prev", Backspace: "prev",
   Home: "first", End: "last", Escape: "closeNotes",
-  n: "notes", f: "full", b: "label", d: "facts", s: "speaker", p: "print",
+  n: "notes", f: "full", b: "label", d: "facts", s: "speaker", p: "print", c: "feedback",
 };
 const SPEAKER_KEYS = new Set(["next", "prev", "first", "last", "full", "reset"]);
 
 function actionFor(event) {
   if (event.metaKey || event.ctrlKey || event.altKey) return null;
+  if (event.target.closest?.("textarea, input, select")) return null;
   if (event.target.closest?.("button, summary, a") && (event.key === " " || event.key === "Enter")) return null;
   const action = KEYS[event.key] ?? KEYS[event.key.toLowerCase()];
+  if (action === "feedback" && !REVIEWING) return null;
   if (MODE === "speaker" && !SPEAKER_KEYS.has(action)) return null;
   return action;
 }
@@ -709,6 +1017,7 @@ function start() {
     if (!event.target.closest('[data-role="menu"]')) setMenu(false);
   });
   if (MODE === "audience") wireAudience();
+  if (MODE === "audience" && REVIEWING) wireFeedback();
   if (MODE === "speaker") setInterval(tickClock, 500);
   if (channel) channel.onmessage = ({ data }) => goTo(data, { broadcast: false });
   window.addEventListener("hashchange", () => goTo({ index: parseInt(location.hash.slice(1), 10) - 1, beat: 1 }));
