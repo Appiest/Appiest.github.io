@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en" class="antialiased">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1117">
+<title>Day 67: Letting Models Manage Their Own Context: Where We Stand</title>
+<meta name="description" content="NVIDIA handed four frontier models a simple tool for folding parts of their own working history into summaries (instead of letting the software around them do it automatically when memory runs out), and found that models that actually use the tool can nearly triple their score on a tight memory budget, that models differ wildly in whether and when they use it, and that a serving trick can make these edits up to 15% cheaper.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/papers/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/papers/assets/papers.css">
+</head>
+<body class="min-h-dvh bg-surface font-sans text-text">
+<main class="mx-auto max-w-5xl px-4 pb-24 pt-8 sm:px-8">
+<a href="/papers/" class="inline-flex items-center gap-2 rounded-md py-2 text-meta font-semibold text-text-muted transition-colors hover:text-text">
+<span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span>All papers
+</a>
+<div class="mt-4">
+<div class="relative aspect-[16/10] overflow-hidden rounded-card bg-surface-sunken shadow-lift sm:aspect-[3/1]">
+  <div aria-hidden="true" class="grid-paper absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_85%)]"></div>
+  <div class="absolute inset-x-0 top-[50%] sm:top-[56%]">
+    <span class="absolute h-px bg-text-muted/35" style="left:7%;width:18.02%"></span><span class="absolute h-px bg-text-muted/35" style="left:26.82%;width:66.18%"></span>
+    <span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:7%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:18.35%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:34.3%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:38.5%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:42.69%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:46.88%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:55.27%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:59.46%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:67.84%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:72.04%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:76.23%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:80.42%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:93%"></span>
+    <span class="absolute -translate-x-1/2 -translate-y-1/2 scale-[2.25]" style="left:93%"><span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span></span>
+    <span class="absolute bottom-5 text-title tabular-nums -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-2" style="left:7%">1950</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-1/2" style="left:25.92%">2010</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+  </div>
+  
+</div>
+</div>
+<article class="mx-auto mt-10 max-w-[68ch]">
+<h1 class="text-title">Letting Models Manage Their Own Context: Where We Stand</h1>
+<dl class="mt-6 grid grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-4"><div><dt class="text-meta text-text-muted">Day</dt><dd class="text-meta font-semibold">67</dd></div><div><dt class="text-meta text-text-muted">Authors</dt><dd class="text-meta font-semibold">Alessio Devoto, Avinash Vem, Tara Safavi, Sanjay Kariyappa, Yu-Hsuan Tseng, Paul Furgale, Ricardo Silveira Cabral (NVIDIA)</dd></div><div><dt class="text-meta text-text-muted">Year</dt><dd class="text-meta font-semibold">2026</dd></div><div><dt class="text-meta text-text-muted">Track</dt><dd class="text-meta font-semibold">Frontier</dd></div></dl>
+<a href="https://arxiv.org/abs/2611.34147" class="mt-8 inline-flex items-center gap-2 rounded-lg bg-surface-raised px-4 py-2.5 font-semibold shadow-lift transition-colors hover:bg-line">
+<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 text-accent"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg>Read the paper
+</a>
+<p class="mt-10 text-lead text-accent">NVIDIA handed four frontier models a simple tool for folding parts of their own working history into summaries (instead of letting the software around them do it automatically when memory runs out), and found that models that actually use the tool can nearly triple their score on a tight memory budget, that models differ wildly in whether and when they use it, and that a serving trick can make these edits up to 15% cheaper.</p>
+<div class="notes mt-10">
+<h2 id="tl-dr">TL;DR</h2>
+<p>When an AI agent works on a long task, its &quot;working memory&quot; fills up, and today the software wrapped around the model squeezes that memory automatically by summarizing old history; this paper tests letting the model decide for itself what to fold up and when, finds that it can work much better (GPT-6.1 Sol went from 21% to 56% on a research task with a small memory budget), but only for models that are comfortable with the tool, and shows how the servers running these models can make that kind of self-editing cheaper.</p>
+
+<h2 id="what-it-builds-on">What it builds on</h2>
+<p>From the foundations track: <strong>Transformers (Day 9)</strong> are why context is precious: every word the model reads costs computation, and the window has a hard size limit. <strong>GPT-3 (Day 11)</strong> showed that whatever sits in the prompt steers the model, which is why what stays in context matters so much. <strong>RAG (Day 14)</strong> introduced fetching stored text back into context on demand, which is exactly how this paper&#39;s &quot;archive&quot; works. <strong>ReAct (Day 18)</strong> gave us the agent loop (think, act with a tool, read the result, repeat) whose growing history is the problem here.</p>
+<p>From the frontier track: <strong>Cortex (Day 23)</strong>, <strong>MemoryTax (Day 28)</strong>, <strong>The components of agent memory (Day 45)</strong>, <strong>Discovering Effective Agent Memory Designs (Day 51)</strong> and <strong>Leto (Day 62)</strong> all asked how agents should remember. Most of those were about long-term memory across sessions. This paper is about short-term working memory inside one long task, and about who gets to manage it.</p>
+
+<h2 id="the-world-before-this-paper">The world before this paper</h2>
+<p>A language model can only &quot;see&quot; a fixed amount of text at once, called its <strong>context window</strong>. An agent doing real work (searching documents, running code, reading results) piles up history fast: every tool call and every page it reads stays in the window. Two things go wrong. First, the window simply fills up. Second, even before it fills, a crowded window makes the model worse at finding what matters, an effect researchers call <strong>context rot</strong>. The standard fix, used by most agent software today, is <strong>compaction</strong>: when the window hits a threshold (say 80% full), the surrounding software, called the <strong>harness</strong>, asks the model to summarize the older history and swaps the summary in. It&#39;s simple and it works, but it&#39;s blunt. The harness picks the moment and the range based on a fixed rule, not on what the task needs, so key details can be summarized away. Meanwhile, a few research groups and products had started letting models edit their own context (OpenAI&#39;s Codex added an experimental mode in September 2026), but nobody had compared the two approaches head to head across several frontier models.</p>
+
+<h2 id="core-ideas">Core ideas</h2>
+<p><strong>Some terms first.</strong></p>
+<ul>
+<li><strong>Context window</strong>: the maximum amount of text (measured in tokens) the model can take in on one request. Think of it as the model&#39;s desk: everything it can look at right now.</li>
+<li><strong>Token</strong>: a chunk of text, roughly three quarters of a word. &quot;8K&quot; means about 8,000 tokens, roughly 6,000 words.</li>
+<li><strong>Agent harness</strong>: the program around the model that runs the loop: sends the prompt, executes the tools the model asks for, feeds back the results and manages the history. NOOA is NVIDIA&#39;s open-source harness.</li>
+<li><strong>Compaction</strong>: replacing a stretch of history with a shorter summary.</li>
+<li><strong>Event</strong>: one entry in the agent&#39;s history, such as a tool call, a tool result or a model message. NOOA tags each one with a number.</li>
+<li><strong>Context budget</strong>: the hard cap on how big a request may be in an experiment. The authors shrink it on purpose to simulate very long tasks.</li>
+</ul>
+
+<h3 id="1-two-ways-to-manage-memory-the-harness-decides-or-the-model-decides">1. Two ways to manage memory: the harness decides, or the model decides</h3>
+<p><strong>What it is.</strong> The paper compares two strategies on the same tasks, with the same models.</p>
+<p><strong>Harness-driven (today&#39;s default), step by step.</strong></p>
+<ol>
+<li>The agent works and history grows: task, event 1, event 2, and so on.</li>
+<li>When usage crosses 80% of the budget, the harness steps in.</li>
+<li>It keeps the original instructions and the 10 most recent events word for word.</li>
+<li>It asks the model to summarize everything in between, and replaces that stretch with the summary.</li>
+<li>The model has no say in when this happens or what gets folded.</li>
+</ol>
+<p><strong>Model-driven (what the paper tests), step by step.</strong></p>
+<ol>
+<li>The model gets a <strong>context API</strong>, a small tool for editing its own history. The key call is <code>collapse</code>: &quot;replace events 3 through 17 with this summary I just wrote.&quot;</li>
+<li>The model also sees a live <strong>usage indicator</strong> (&quot;context at 85%&quot;), an instruction to consider compacting only once usage reaches 85%, and a warning when it gets close to the limit.</li>
+<li>The model picks the range itself. It might fold a long, finished detour (events 3 to 9) while keeping earlier events that are still relevant (events 1 and 2).</li>
+<li>Folded events are <strong>archived, not deleted</strong>. Each keeps its tag, so the model can pull the original back later (<code>self.events[&quot;9&quot;]</code>) if it turns out to need a detail.</li>
+</ol>
+<p><strong>Analogy.</strong> Picture a researcher at a small desk covered in papers. Harness-driven is an assistant who, whenever the desk is 80% covered, sweeps everything except the newest ten sheets into one page of notes, no questions asked. Model-driven hands the researcher a stapler and a filing cabinet: &quot;When you&#39;re done with a pile, write a cover note, staple it, and file it. You can pull any original back out.&quot;</p>
+<p><strong>Worked example (the paper&#39;s Figure 1).</strong> Twelve events, desk 85% full. The harness version would summarize events 1 and 2 (the oldest) and keep 3 through 12. The model, knowing that events 3 to 9 were a dead-end search and events 1 and 2 hold the key numbers it found, collapses 3 to 9 instead and keeps 1, 2, 10, 11 and 12. Same space saved, but the useful evidence survives.</p>
+
+<h3 id="2-when-it-works-it-works-a-lot-especially-on-a-small-desk">2. When it works, it works a lot, especially on a small desk</h3>
+<p><strong>How they tested.</strong> Two kinds of work:</p>
+<ul>
+<li><strong>OfficeQA Pro v2</strong> (from Databricks): 90 questions about U.S. federal receipts and spending, answered by searching and reading a big document collection. Reading documents fills the window quickly, so this is a test of holding on to evidence.</li>
+<li><strong>MLE-bench Lite</strong> (from OpenAI): 22 Kaggle machine-learning competitions, where the agent inspects data, writes and debugs code, and submits predictions.</li>
+</ul>
+<p>They swept the context budget from 8K to 512K tokens. A smaller budget raises <strong>context pressure</strong>: the ratio of what the task needs to what the window holds. Squeezing the window is a stand-in for much longer tasks. Four models: GPT-6.1 Sol (OpenAI), Kimi K3 (Moonshot AI), DeepSeek V4 Pro and Claude Opus 5.5 (Anthropic). No model was trained for this API; they just got the tool and instructions.</p>
+<p><strong>What happened.</strong> GPT-6.1 Sol nearly tripled its score at a 32K budget on the document task, from 21% to 56%. Gains were biggest at tight budgets and shrank as the budget grew, because with a big enough desk there&#39;s little to manage. On the machine-learning task the effect was small and showed only at the tightest budgets, probably because those tasks need far less context.</p>
+<p><strong>Analogy.</strong> A good filing habit barely matters in a huge office. In a closet-sized office, it&#39;s the difference between finding your notes and drowning in paper.</p>
+
+<h3 id="3-models-differ-wildly-in-whether-and-how-they-use-the-tool">3. Models differ wildly in whether and how they use the tool</h3>
+<p>Same tool, same instructions, very different habits. This is the part that surprised the authors most.</p>
+<p><strong>How often they use it.</strong> GPT, Kimi and DeepSeek compacted in 42 to 53% of tasks. Claude Opus 5.5 did so in only 4%.</p>
+<p><strong>How hard they squeeze.</strong> When GPT compacts, the next request is a median 3.7 times smaller. Kimi: 2.1 times. DeepSeek: 1.8 times. Opus: 1.5 times.</p>
+<p><strong>Whether they go back to the archive.</strong> GPT pulls archived originals back after 19% of its compactions, Kimi after 7%, DeepSeek after 3%. That&#39;s a sign GPT uses the archive the way it was meant to be used: squeeze hard, retrieve when needed. (Opus&#39;s 14% is noisy because it compacts so rarely.)</p>
+<p><strong>What they do under pressure.</strong> At a 64K budget, the authors watched what each model did after its first &quot;you&#39;re nearly full&quot; warning. Opus mostly treated the warning as a signal to wrap up and give its answer (88% of episodes). GPT read the API documentation and then compacted (69%). DeepSeek often inspected its history first (46%). Kimi often compacted straight away (49%).</p>
+<p><strong>Why the differences?</strong> The authors guess, and say clearly it&#39;s a guess, that GPT may have been trained for this kind of tool, since OpenAI&#39;s Codex has shipped a similar mode. The broader lesson: working inside a harness that compacts automatically does not teach a model when to compact, what to drop, or how to keep the useful bits. That has to be trained.</p>
+<p><strong>Analogy.</strong> Hand four new employees the same filing cabinet. One files aggressively and checks the files later, two file moderately, and one mostly finishes the job before the desk overflows instead of filing at all.</p>
+
+<h3 id="4-context-anxiety-compacting-too-early">4. &quot;Context anxiety&quot;: compacting too early</h3>
+<p><strong>What it is.</strong> Some models fold their history long before they need to, keeping the desk nearly empty while there&#39;s plenty of room. The paper borrows the name <strong>context anxiety</strong> from earlier work on models that misjudge how much room they have left.</p>
+<p><strong>How they measured it.</strong> They recorded how full the window was at each task&#39;s first compaction, with and without the &quot;wait until 85%&quot; instruction.</p>
+<p><strong>What they found.</strong> Remove the instruction and Kimi&#39;s first compaction drops from about 84% full to 29% (at 128K), and DeepSeek&#39;s from 83% to 40% (at 256K). Opus, which almost never compacted with the instruction, compacts regularly and early without it, at a median of 16% full. GPT barely changes.</p>
+<p><strong>Does it hurt?</strong> Sometimes it saves money: at a 32K budget, Kimi processed 41% fewer total input tokens (36 million versus 62 million) than the harness approach and scored slightly higher (43% versus 41%). But at large budgets, the early-compacting versions of Kimi and DeepSeek scored about 8 points below the harness baseline. Throwing away context you had room for can lose information. One plausible cause the authors point to: some models, like Kimi K3, are trained with penalties for long outputs, which may teach them to economize even when they don&#39;t need to.</p>
+<p><strong>Analogy.</strong> A traveler so worried about luggage limits that they leave half their clothes at home on a trip with plenty of allowance.</p>
+
+<h3 id="5-making-self-editing-cheap-on-the-server">5. Making self-editing cheap on the server</h3>
+<p><strong>The problem.</strong> Servers that run these models avoid re-reading the whole prompt each turn by saving their intermediate computation, called the <strong>KV cache</strong> (short for key-value cache: the model&#39;s saved &quot;notes&quot; on text it has already processed). The standard trick, <strong>prefix caching</strong>, reuses those notes for the part of the prompt that hasn&#39;t changed since last time, but only up to the first change. So if a model edits something in the middle of its history, everything after the edit must be recomputed, even text that didn&#39;t change. A shorter context is not automatically a cheaper one.</p>
+<p><strong>The fix, step by step.</strong></p>
+<ol>
+<li>Before the edit, the prompt is A, then B, then C, all cached.</li>
+<li>The model compacts B into a summary.</li>
+<li>Standard caching keeps A, but recomputes the summary and all of C.</li>
+<li><strong>Suffix KV reuse</strong> also keeps C&#39;s cached notes, so only the new summary needs fresh work. (It&#39;s an approximation: C&#39;s notes were made when B was there, not the summary. The bet is that this barely matters.)</li>
+</ol>
+<p><strong>Result.</strong> In a prototype built into the SGLang serving engine, with the open Qwen3.6-27B model, this cut the prompt-processing work (called <strong>prefill</strong>) by 4 to 15% per request across three benchmarks, with no measurable change in accuracy. Savings were biggest on the document task, where the unchanged text after an edit averaged about 10,000 tokens, roughly 60% of the prompt.</p>
+<p><strong>Analogy.</strong> You replace chapter 2 of a book with a one-page summary. A strict editor makes you retypeset chapters 3 through 10. A practical one just reprints the new page and keeps the rest.</p>
+
+<h2 id="what-they-showed">What they showed</h2>
+<table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Number</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GPT-6.1 Sol, document task, 32K budget</td>
+<td>21% (harness) to 56% (model-driven)</td>
+</tr>
+<tr>
+<td>Share of tasks with at least one self-compaction</td>
+<td>DeepSeek 53%, Kimi 45%, GPT 42%, Opus 4%</td>
+</tr>
+<tr>
+<td>Median shrink per compaction</td>
+<td>GPT 3.7x, Kimi 2.1x, DeepSeek 1.8x, Opus 1.5x</td>
+</tr>
+<tr>
+<td>Kimi K3, 32K budget</td>
+<td>41% fewer input tokens, score 43% vs. 41%</td>
+</tr>
+<tr>
+<td>Kimi K3, 64K budget</td>
+<td>about 11% fewer input tokens, score 57% vs. 52%</td>
+</tr>
+<tr>
+<td>Early compaction without timing instruction (Kimi, 128K)</td>
+<td>first compaction at 29% full instead of about 84%</td>
+</tr>
+<tr>
+<td>Suffix KV reuse, prefill saved per request</td>
+<td>4% to 15%, no measurable accuracy change</td>
+</tr>
+</tbody></table>
+<p><strong>Why it&#39;s convincing.</strong> Same harness, same tasks, same tool, four very different models, and a sweep across seven budgets rather than one setting. The authors also report the uncomfortable parts (some models get worse, prompts change timing a lot) rather than only the headline.</p>
+<p><strong>Why it&#39;s surprising.</strong> The best result came from a model with no special training for this exact API. And a top model (Opus 5.5) mostly ignored the tool, which shows that being strong at tasks and being good at managing your own memory are different skills.</p>
+
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li><strong>Small benchmarks.</strong> 90 questions and 22 competitions, so small differences may not be meaningful.</li>
+<li><strong>Simulated pressure.</strong> Shrinking the budget stands in for long tasks but isn&#39;t the same thing. And when a request still overflowed, a fallback dropped the oldest events, which itself can affect scores.</li>
+<li><strong>Four models, unknown training.</strong> The explanation for GPT&#39;s strong results is explicitly a conjecture.</li>
+<li><strong>Prompt-sensitive.</strong> One instruction (&quot;wait until 85%&quot;) changes timing dramatically for three of four models, so results depend on wording.</li>
+<li><strong>KV reuse tested narrowly.</strong> One open model, one serving engine, and they measured compute, not real-world latency or cost.</li>
+<li><strong>It&#39;s a technical report from the harness&#39;s own makers,</strong> not a peer-reviewed paper. NOOA is NVIDIA&#39;s product, so read the framing with that in mind.</li>
+</ul>
+
+<h2 id="where-this-is-today">Where this is today</h2>
+<h3 id="how-it-is-used">How it IS used</h3>
+<ul>
+<li><strong>Harness-driven compaction is everywhere.</strong> Anthropic&#39;s Claude API offers server-side compaction (Claude writes the summary on the server), either on demand or automatically at a token threshold you set, plus <strong>context editing</strong> that clears old tool results or thinking blocks by rule. Anthropic introduced context editing and a memory tool in September 2025. These are the &quot;harness decides&quot; approach, with the developer setting the rules.</li>
+<li><strong>Model-driven management is shipping experimentally.</strong> OpenAI&#39;s Codex CLI added an experimental context-management mode (around version 0.153, September 2026), off by default. It gives the model a token budget, history notes, and a <code>new_context</code> tool to start a fresh window. One detailed write-up describes <code>new_context</code> as discarding history rather than summarizing it, with saved notes carrying continuity. Community users on OpenAI&#39;s forum are already asking for compaction itself to be exposed as a tool to the agent, which is exactly what this paper tests.</li>
+<li><strong>NOOA itself is open source.</strong> NVIDIA released NOOA (NVIDIA-labs Object-Oriented Agents) in July 2026 on GitHub and PyPI. NVIDIA&#39;s launch blog says that on SWE-bench Verified it often avoids compaction entirely, because tool results are passed &quot;by reference&quot; as live Python variables instead of being pasted into the context as text. That is a different, complementary way to keep the desk clear.</li>
+<li><strong>Self-managed memory has a startup lineage.</strong> MemGPT (2023), which treated the model like an operating system that pages memory in and out, became the company Letta, which now sells a platform for &quot;stateful agents&quot; with memory features.</li>
+<li><strong>Prefix caching is standard in serving engines</strong> like vLLM and SGLang. Suffix reuse (keeping cache after an edit) is still at the research and prototype stage.</li>
+</ul>
+
+<h3 id="how-it-isn-t-used-yet">How it ISN&#39;T used (yet)</h3>
+<ul>
+<li><strong>No major product lets the model fully run its own context by default.</strong> Codex&#39;s mode is experimental and off by default; Claude&#39;s compaction is configured by the developer, not chosen by the model.</li>
+<li><strong>Fixed-threshold summarizing is still the norm,</strong> despite being lossy. This paper is evidence it may not stay that way, but only once models are trained for self-management.</li>
+<li><strong>Suffix KV reuse is not in mainstream engines as a standard feature,</strong> as far as I could verify.</li>
+</ul>
+
+<h3 id="lineage">Lineage</h3>
+<p>MemGPT&#39;s &quot;the model pages its own memory&quot; (2023) -&gt; automatic compaction in agent harnesses (Claude, Codex, 2025 to 2026) -&gt; model-driven compaction with an archive, plus cache-aware serving (this paper, November 2026) -&gt; what you&#39;ll use next: agents trained to decide what to remember mid-task, on servers built to make those edits cheap.</p>
+
+<h2 id="why-it-matters-for-brendan">Why it matters for Brendan</h2>
+<p><strong>Unstall.</strong> A chief of staff for a real estate agent runs all day: calls, showings, texts, listing documents. That is exactly the long-horizon, document-heavy work where this paper found the biggest gains. Two practical takeaways. First, don&#39;t assume the model you pick will manage its memory well just because it&#39;s smart: test whether it actually uses whatever compaction or notes tool you give it, and when. Second, the &quot;archive, don&#39;t delete&quot; design matters for trust: if Unstall folds the morning&#39;s call with a client into a summary, it should still be able to pull up the exact words (&quot;she said $850K max, not $900K&quot;) when it matters.</p>
+<p><strong>Amelia and your relationship-continuity ideas.</strong> Per-person conversation memory faces the same choice: who decides what gets summarized and what stays verbatim? This paper suggests the answer is &quot;the model, if trained for it,&quot; and gives you three things to measure in your own system: how often it compacts, how much it squeezes, and how often it has to go back to the originals. A high &quot;reopen&quot; rate is a signal your summaries are dropping things people care about.</p>
+<p><strong>Arbor.</strong> Agents bidding in a marketplace carry context about the task, prior bids and other agents. The cost result is relevant if you ever run your own models: editing context in the middle can quietly make each turn more expensive, so where in the history you put summaries affects your serving bill.</p>
+
+<h2 id="key-terms">Key terms</h2>
+<dl class="definitions grid gap-3"><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Context window</dt><dd class="mt-3 [&>*+*]:mt-3"><p>The most text a model can read in one request; its working desk.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Compaction</dt><dd class="mt-3 [&>*+*]:mt-3"><p>Swapping a stretch of history for a shorter summary to free up space.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Harness-driven vs. model-driven</dt><dd class="mt-3 [&>*+*]:mt-3"><p>Whether the surrounding software or the model itself decides when and what to compact.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Context rot</dt><dd class="mt-3 [&>*+*]:mt-3"><p>The drop in a model&#39;s ability to use information as its context gets crowded.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Context anxiety</dt><dd class="mt-3 [&>*+*]:mt-3"><p>Compacting much earlier than needed, sometimes losing useful information.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">KV cache</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A server&#39;s saved computation for text already processed, reused so it doesn&#39;t redo work each turn.</p>
+</dd></div></dl>
+<h2 id="if-you-only-have-10-more-minutes">If you only have 10 more minutes</h2>
+<p>Look at <strong>Figure 1</strong> (the two strategies side by side, the whole idea in one picture) and <strong>Figure 7</strong> (what each model does when warned its desk is nearly full, the most revealing chart in the paper). Then read <strong>Section 5, &quot;Some Models Get It More Than Others&quot;</strong>, which is short and shows why &quot;smart model&quot; and &quot;good at managing its own memory&quot; are different things. Skip the token-usage scatter plots (Figures 10 and 11) unless you care about cost curves.</p>
+
+<h2 id="one-question-to-think-about">One question to think about</h2>
+<p>If your agent can choose what to forget, who should be able to see and override those choices? For Unstall or Amelia, would you show users &quot;here&#39;s what I summarized and here&#39;s what I kept word for word,&quot; and what would that do to their trust?</p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2611.34147">Letting Models Manage Their Own Context: Where We Stand (arXiv 2611.34147)</a></li>
+<li><a href="https://arxiv.org/pdf/2611.34147v1">Paper PDF</a></li>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/compaction">Claude API docs: Compaction overview</a></li>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/context-editing">Claude API docs: Context editing</a></li>
+<li><a href="https://www.anthropic.com/news/context-management">Anthropic: Managing context on the Claude Developer Platform (September 2025)</a></li>
+<li><a href="https://codex.danielvaughan.com/2026/09/06/codex-cli-v0153-context-management-token-budget-guardian-history-fencing/">Codex CLI v0.153.0: Three-tier context management (independent write-up)</a></li>
+<li><a href="https://community.openai.com/t/experimental-context-management-compaction-in-codex/1395578">OpenAI Developer Community: Experimental Context Management / Compaction in Codex</a></li>
+<li><a href="https://developer.nvidia.com/blog/six-agent-harness-capabilities-for-higher-model-performance/">NVIDIA Technical Blog: Six agent harness capabilities for higher model performance</a></li>
+<li><a href="https://github.com/NVIDIA-NeMo/labs-OO-Agents">NOOA on GitHub (NVIDIA-NeMo/labs-OO-Agents)</a></li>
+<li><a href="https://letta.com/blog/memgpt-and-letta">Letta: MemGPT and Letta</a></li>
+<li><a href="https://docs.letta.com/guides/agents/architectures/memgpt">Letta documentation</a></li>
+<li><a href="https://docs.vllm.ai/en/latest/design/prefix_caching/">vLLM docs: Automatic prefix caching</a></li>
+</ul>
+
+</div>
+</article>
+<nav aria-label="More papers" class="mt-20 grid gap-3 sm:grid-cols-2">
+<a href="/papers/day/66/" class="group rounded-card bg-surface-raised p-5 shadow-lift transition-colors hover:bg-line">
+<span class="inline-flex items-center gap-1.5 text-meta text-text-muted"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 transition-transform group-hover:-translate-x-0.5"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg> Day 66</span>
+<span class="mt-1 block font-semibold">Speak When You See It (an AI cooking coach that waits for proof, not the timer)</span>
+</a>
+
+</nav>
+</main>
+</body>
+</html>
