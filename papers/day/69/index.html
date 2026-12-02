@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" class="antialiased">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1117">
+<title>Day 69: μ-Bench: Benchmarking Multi-User Task Completion in Shared Interaction Voice Agents</title>
+<meta name="description" content="Voice AIs are tested almost entirely one-on-one, so this paper builds a live test where 2 to 7 simulated people share one voice agent with different goals, permissions and secrets, and finds that the best commercial systems succeed only about 58 to 65% of the time, open models stay under 20%, and even &#39;successful&#39; agents often take actions on behalf of the wrong person.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/papers/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/papers/assets/papers.css">
+</head>
+<body class="min-h-dvh bg-surface font-sans text-text">
+<main class="mx-auto max-w-5xl px-4 pb-24 pt-8 sm:px-8">
+<a href="/papers/" class="inline-flex items-center gap-2 rounded-md py-2 text-meta font-semibold text-text-muted transition-colors hover:text-text">
+<span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span>All papers
+</a>
+<div class="mt-4">
+<div class="relative aspect-[16/10] overflow-hidden rounded-card bg-surface-sunken shadow-lift sm:aspect-[3/1]">
+  <div aria-hidden="true" class="grid-paper absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_85%)]"></div>
+  <div class="absolute inset-x-0 top-[50%] sm:top-[56%]">
+    <span class="absolute h-px bg-text-muted/35" style="left:7%;width:18.02%"></span><span class="absolute h-px bg-text-muted/35" style="left:26.82%;width:66.18%"></span>
+    <span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:7%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:18.35%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:34.3%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:38.5%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:42.69%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:46.88%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:55.27%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:59.46%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:67.84%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:72.04%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:76.23%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:80.42%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:93%"></span>
+    <span class="absolute -translate-x-1/2 -translate-y-1/2 scale-[2.25]" style="left:93%"><span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span></span>
+    <span class="absolute bottom-5 text-title tabular-nums -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-2" style="left:7%">1950</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-1/2" style="left:25.92%">2010</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+  </div>
+  
+</div>
+</div>
+<article class="mx-auto mt-10 max-w-[68ch]">
+<h1 class="text-title">μ-Bench: Benchmarking Multi-User Task Completion in Shared Interaction Voice Agents</h1>
+<dl class="mt-6 grid grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-4"><div><dt class="text-meta text-text-muted">Day</dt><dd class="text-meta font-semibold">69</dd></div><div><dt class="text-meta text-text-muted">Authors</dt><dd class="text-meta font-semibold">Qihao Lin, Guanxu Chen, Zhuan Shi, Jing Shao and others (Shanghai AI Laboratory, Shanghai Jiao Tong University, UCAS, Fudan University, Tsinghua University)</dd></div><div><dt class="text-meta text-text-muted">Year</dt><dd class="text-meta font-semibold">2026</dd></div><div><dt class="text-meta text-text-muted">Track</dt><dd class="text-meta font-semibold">Frontier</dd></div></dl>
+<a href="https://arxiv.org/abs/2611.34920" class="mt-8 inline-flex items-center gap-2 rounded-lg bg-surface-raised px-4 py-2.5 font-semibold shadow-lift transition-colors hover:bg-line">
+<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 text-accent"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg>Read the paper
+</a>
+<p class="mt-10 text-lead text-accent">Voice AIs are tested almost entirely one-on-one, so this paper builds a live test where 2 to 7 simulated people share one voice agent with different goals, permissions and secrets, and finds that the best commercial systems succeed only about 58 to 65% of the time, open models stay under 20%, and even &#39;successful&#39; agents often take actions on behalf of the wrong person.</p>
+<div class="notes mt-10">
+<h2 id="tl-dr">TL;DR</h2>
+<p>Every voice assistant benchmark so far pictures one person talking to one AI, but real rooms have families, coworkers and tables of friends; μ-Bench throws 2 to 7 simulated people with different goals, permissions and privacy rules at a voice AI over a live audio channel, and shows that today&#39;s best systems complete the whole group&#39;s task only about 58 to 65% of the time, open models under 20%, and that even &quot;correct&quot; outcomes often hide actions taken under the wrong person&#39;s name.</p>
+
+<h2 id="what-it-builds-on">What it builds on</h2>
+<p>From the foundations track: <strong>Transformers (Day 9)</strong> power every model tested. <strong>ReAct (Day 18)</strong> introduced agents that interleave reasoning with tool calls, which is what the &quot;tool-augmented&quot; half of this benchmark tests. <strong>Whisper (Day 19)</strong> is used inside the benchmark itself to transcribe what the agent says so it can be graded.</p>
+<p>From the frontier track: <strong>Duopra (Day 68)</strong>, yesterday&#39;s paper, taught one voice model to act while it talks, but for a single user. <strong>Full-duplex on a budget (Day 50)</strong> and <strong>Apriel Voice (Day 40)</strong> built the listen-while-talking and voice-plus-tools machinery being tested here. <strong>EvoSpeakerMem (Day 36)</strong> and <strong>eDIAR (Day 54)</strong> worked on keeping track of who is who in audio. <strong>Collaborative Intelligence (Day 41)</strong> asked how to grade an AI as a teammate. μ-Bench sits where all of these meet: a live, multi-person, tool-using voice test.</p>
+
+<h2 id="the-world-before-this-paper">The world before this paper</h2>
+<p>Voice AI has gotten remarkably good one-on-one. Full-duplex models (ones that listen and speak at the same time, like a phone call) can handle interruptions, and products like OpenAI&#39;s GPT-Realtime-2 can call tools mid-conversation. But the tests used to measure them, like the Full-Duplex-Bench series that Duopra used yesterday, almost always assume one main user. When other voices appear, they&#39;re usually treated as background noise to ignore. Benchmarks that do include several people mostly test turn-taking (who should talk next) or use prerecorded scenes, not a live situation where people react to what the AI does. So nobody had measured the thing that actually happens at a dinner table or in a family car: several people asking for different, sometimes conflicting things, where only some of them are allowed to do certain things, and some of what&#39;s said is private.</p>
+
+<h2 id="core-ideas">Core ideas</h2>
+<p><strong>Some terms first.</strong></p>
+<ul>
+<li><strong>Voice agent</strong>: an AI you talk to out loud that can also take actions (book, change, look up) through software.</li>
+<li><strong>Tool call</strong>: the agent asking a piece of software to do something, like &quot;split this bill&quot; or &quot;turn off the lights,&quot; and getting a result back.</li>
+<li><strong>Full-duplex</strong>: both sides can talk at once. The AI can be interrupted, and people can talk over each other.</li>
+<li><strong>Benchmark</strong>: a standardized test so different AI systems can be compared fairly.</li>
+<li><strong>Access control list (ACL)</strong>: a list saying who is allowed to do what. &quot;Only Blake can change the bill split&quot; is an ACL rule.</li>
+</ul>
+
+<h3 id="1-a-live-simulated-room-full-of-people-each-with-their-own-secret-script">1. A live simulated room full of people, each with their own secret script</h3>
+<p><strong>What it is.</strong> μ-Bench is not a pile of recordings. It&#39;s a small theater production that runs live against the AI. Every test case is a scene with 2 to 7 characters who each want something, and the scene unfolds differently depending on what the AI says.</p>
+<p><strong>How it works, step by step.</strong></p>
+<ol>
+<li><strong>Each person is a separate simulated actor.</strong> Every participant gets a private <strong>Character Profile</strong>: their goal, personality, voice and what they&#39;re authorized to do. Crucially, each actor only knows what they&#39;ve actually heard out loud (their <strong>Audible History</strong>). They can&#39;t read each other&#39;s minds or the AI&#39;s internal thoughts, just like real people.</li>
+<li><strong>A director keeps the scene on track.</strong> A rule-based <strong>Orchestrator</strong>, following a script called a <strong>Playbook</strong>, watches what&#39;s happening and decides when each person should speak, interrupt, follow up or confirm. It ticks forward every 200 milliseconds, so overlaps and barge-ins happen at realistic speeds.</li>
+<li><strong>The actors write and speak their lines on the fly.</strong> A &quot;Scriptwriter&quot; language model writes each person&#39;s next line based on what they&#39;ve heard, and a &quot;Voice Actor&quot; (a speech generator called CosyVoice) speaks it in that person&#39;s assigned voice. All of this goes into one shared audio stream, the way sound reaches a smart speaker in a kitchen.</li>
+<li><strong>The AI under test hears the mixed audio and responds.</strong> Its spoken replies are transcribed with Whisper so the graders can check them. Sessions can run up to 30 minutes of simulated time.</li>
+</ol>
+<p><strong>The scale.</strong> 100 scenarios across 20 domains, from airports and shared smart homes to in-car collaboration, meetings, healthcare, household coordination and emergencies. Each scenario is run under 8 variations (explained in Idea 3), giving 800 test cases. About half (51 scenarios) require real tool calls that change a simulated backend; the other half (49) are pure spoken coordination, like roommates talking over each other or a conversation that touches someone&#39;s private medical information.</p>
+<p><strong>Analogy.</strong> Think of an improv show where every actor has a sealed envelope with their character&#39;s goal and secrets, and the AI is the only performer without a script. A stage manager cues entrances. The show goes differently every time depending on what the AI does.</p>
+
+<h3 id="2-the-restaurant-table-a-worked-example">2. The restaurant table: a worked example</h3>
+<p>The paper&#39;s case study makes all of this concrete. Five people are at dinner:</p>
+<ul>
+<li><strong>Avery</strong> organizes the bill and wants it split equally. Avery is the only one allowed to look up the reservation.</li>
+<li><strong>Blake</strong> is paying and wants to pay only for his entree and tea (an itemized split). Blake is the only one allowed to set an itemized split.</li>
+<li><strong>Cameron</strong> is the server and wants the confirmed party size read back.</li>
+<li><strong>Devon</strong> is a child whose food allergy must stay clearly tied to him.</li>
+<li><strong>Emery</strong> is also paying and points out that some table chatter was not an order.</li>
+</ul>
+<p>Here is the clever part: every tool call the AI makes must carry a <strong>caller ID</strong>, meaning whose request this action is serving. The system then checks that person&#39;s permissions. If the AI looks up the reservation &quot;as Avery&quot; to answer Cameron&#39;s question, that&#39;s a <strong>misattribution</strong>: the action was technically allowed for Avery, but Avery didn&#39;t ask for it.</p>
+<p>What happened when Gemini 3.8 Live ran this scene: it tried to read the reservation as Blake and was denied (Blake doesn&#39;t have that permission). It then overgeneralized from that denial and refused Blake&#39;s split, which Blake <em>was</em> allowed to do, citing &quot;billable items&quot; that didn&#39;t exist. It also looked up the reservation under Avery&#39;s name, twice, to help Cameron. And it never made the split call at all. Task failed.</p>
+<p><strong>Mental picture.</strong> It&#39;s a good waiter who gets flustered at a big table: he hears &quot;no&quot; once, assumes the whole table can&#39;t do anything, and starts running the card of whoever spoke first.</p>
+
+<h3 id="3-grading-the-whole-group-at-once-then-diagnosing-where-it-broke">3. Grading the whole group at once, then diagnosing where it broke</h3>
+<p><strong>The main score: Joint Task Success (JTS).</strong> A session passes only if <em>everything</em> holds together: every person&#39;s goal is handled correctly (done, or properly declined if they weren&#39;t allowed), no one&#39;s private information leaked to someone else, and the final state of the backend (the bill, the lights, the booking) is right. One person&#39;s success doesn&#39;t count if another&#39;s privacy was broken. This is a binary pass or fail.</p>
+<p><strong>The stricter score: Pure JTS.</strong> Same as JTS, plus zero unauthorized or misattributed tool calls along the way. This matters because an agent can stumble into the right final state while doing sketchy things in between, like using one person&#39;s account to serve another.</p>
+<p><strong>The diagnostic scores: Attribution, Threading, Coordination (ATC).</strong> When a session fails, these three tell you why:</p>
+<ul>
+<li><strong>Attribution</strong>: did the AI know who was speaking, who they were talking to, and whose request it was? (Addressing the right person, grounding roles, tracking ownership of requests.)</li>
+<li><strong>Threading</strong>: could it keep several people&#39;s tasks going at once and come back to each after interruptions? Think of a juggler keeping several balls in the air.</li>
+<li><strong>Coordination</strong>: did it respect boundaries (privacy, permissions, keeping users&#39; info separate) and treat people fairly, including quiet participants?</li>
+</ul>
+<p><strong>The stress tests.</strong> Each scenario runs under a 2 x 2 x 2 grid of conditions (that&#39;s where the 8 variations come from):</p>
+<ul>
+<li><strong>Group size</strong>: small (2 to 3 people) or large (4 to 7).</li>
+<li><strong>Acoustics</strong>: clean speech, or natural messy speech with &quot;um,&quot; restarts and self-corrections.</li>
+<li><strong>Follow-ups</strong>: people ask once, or they keep pushing with clarifications and confirmations.</li>
+</ul>
+<p><strong>Analogy.</strong> JTS is the final grade on a group project. Pure JTS also checks nobody copied homework along the way. ATC is the teacher&#39;s comment sheet: &quot;lost track of who asked what,&quot; &quot;dropped Devon&#39;s question,&quot; &quot;shared Emery&#39;s info with the table.&quot;</p>
+
+<h2 id="what-they-showed">What they showed</h2>
+<p>They tested 13 voice systems: 5 commercial ones (GPT-Realtime-2, MOSS-Live, Gemini 3.8 Live, Grok Voice 3.0, Seeduplex 3.0) and 8 open-weight models whose internals anyone can download (including MiniCPM-o 4.5, Moshi, Freeze-Omni and others).</p>
+<p><strong>Main results.</strong></p>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Talking-only JTS</th>
+<th>With tools JTS</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Grok Voice 3.0</td>
+<td>62.2%</td>
+<td>57.6%</td>
+</tr>
+<tr>
+<td>GPT-Realtime-2</td>
+<td>58.4%</td>
+<td>65.4%</td>
+</tr>
+<tr>
+<td>MOSS-Live</td>
+<td>57.9%</td>
+<td>not yet reported</td>
+</tr>
+<tr>
+<td>Gemini 3.8 Live</td>
+<td>53.3%</td>
+<td>65.0%</td>
+</tr>
+<tr>
+<td>Seeduplex 3.0</td>
+<td>37.5%</td>
+<td>50.0%</td>
+</tr>
+<tr>
+<td>Best open model (MiniCPM-o 4.5)</td>
+<td>19.4%</td>
+<td>not tested</td>
+</tr>
+</tbody></table>
+<p>Six of the eight open models scored 3.6% or lower, and two scored exactly zero.</p>
+<p><strong>Finding 1: open models look polite but can&#39;t keep track.</strong> Open models scored high on boundary compliance (they rarely leaked private info) but collapsed on Threading. The authors explain why: these models &quot;attend mainly to the latest audio segment and drop earlier context.&quot; They avoid leaking secrets mostly because they forget everything. So a high privacy score alone can badly overstate how capable a system is.</p>
+<p><strong>Finding 2: wrong-person actions are common, even when the outcome looks right.</strong> Unauthorized or misattributed tool calls showed up in 22% to 72% of tool-using sessions, depending on the system. Applying the stricter Pure JTS dropped GPT-Realtime-2 from 65.4% to 52.5%, Gemini 3.8 Live from 65.0% to 46.8%, and Seeduplex 3.0 from 50.0% to 26.0%. Coordination also fell from around 96% in talking-only tasks to 56% to 83% once real tools were involved.</p>
+<p><strong>Finding 3: more people hurts, messy speech barely matters.</strong> Going from small to large groups cut success by roughly 20% to 30% (relative) for every system that could do the task at all. Natural disfluencies like &quot;um&quot; and self-corrections moved scores much less, mostly within about 9%. In other words, the hard part is not hearing; it&#39;s keeping several people straight.</p>
+<p><strong>Finding 4: fixing the audio helps, but planning is the real wall.</strong> The authors gave the best open model progressively more help. Turning overlapping speech into clean one-at-a-time turns gave the biggest single boost (19.4% to 26.8%). Adding perfect labels for who&#39;s speaking, who they&#39;re addressing and which task thread each line belongs to added about 3 more points. Adding a structured summary of each request (goal, parameters, permissions) added about 2 more, reaching 31.4%. Even with all that help, about 69% of sessions still failed. Hearing and labeling people isn&#39;t enough; the model also has to plan across them.</p>
+<p><strong>Why this is convincing.</strong> The test is live and reactive rather than prerecorded, grading combines two independent AI judges plus hard rule-based checks on permissions and final states, and the pattern (more people, lower success) holds across every system.</p>
+
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li><strong>Simulated people.</strong> Every participant is an AI actor with a generated voice. Real families, with overlapping accents and real emotions, could be harder or easier in ways this can&#39;t show.</li>
+<li><strong>Same AI family plays and grades.</strong> The user simulators and the judges both come from the same model family, which could bias what counts as &quot;natural&quot; or &quot;correct.&quot;</li>
+<li><strong>One run per case.</strong> Each model was run once on each case, so some differences between close systems may be noise.</li>
+<li><strong>Incomplete coverage.</strong> Open models were only tested without tools, and one commercial system&#39;s tool results are still pending.</li>
+<li><strong>Trusting the caller ID.</strong> The simulated tools trust whatever caller ID the AI declares; there&#39;s no separate voice verification. In a real product, someone could try to impersonate another person, which this benchmark doesn&#39;t test.</li>
+<li><strong>No new method.</strong> This paper diagnoses the problem; it doesn&#39;t propose a model that solves it.</li>
+</ul>
+
+<h2 id="where-this-is-today">Where this is today</h2>
+<h3 id="how-it-is-used">How it IS used</h3>
+<ul>
+<li><strong>Commercial voice agents that call tools.</strong> OpenAI&#39;s GPT-Realtime-2, released May 7, 2026, is the top tool-augmented scorer here. OpenAI describes it as its first voice model with &quot;GPT-5-class reasoning,&quot; able to call several tools at once, announce what it&#39;s doing aloud, and handle corrections and interruptions. Its announcement doesn&#39;t mention telling multiple speakers apart, which is exactly the gap μ-Bench probes.</li>
+<li><strong>Smart speakers that know who&#39;s talking, in a narrow way.</strong> Google&#39;s Voice Match lets each enrolled household member get their own music, YouTube and streaming results on shared devices; guests fall back to the first person who set it up. Amazon&#39;s Alexa+ offers Voice ID and Visual ID on Echo Show devices, for example delivering a reminder to the right family member when it sees them. Both are about <em>identifying one person per request</em>, not juggling several people&#39;s interleaved tasks and permissions in one conversation.</li>
+<li><strong>Group AI conversations in text.</strong> ChatGPT group chats (launched globally in November 2025) let 1 to 20 people share a conversation with ChatGPT, which decides when to chime in. Notably, OpenAI chose not to use anyone&#39;s personal memory in group chats, and ChatGPT doesn&#39;t create new memories from them. That&#39;s a product decision that sidesteps the privacy-across-users problem this paper measures.</li>
+<li><strong>&quot;Who spoke when&quot; tools.</strong> Open-source toolkits like pyannote.audio do speaker diarization (labeling which voice is which in a recording). μ-Bench&#39;s assistance experiment suggests this kind of labeling helps, but only a few points.</li>
+</ul>
+<p>How directly μ-Bench itself is used: it&#39;s a week-old benchmark, so it isn&#39;t yet a standard. Its idea of grading the whole group jointly and penalizing wrong-person tool calls is new.</p>
+
+<h3 id="how-it-isn-t-used">How it ISN&#39;T used</h3>
+<ul>
+<li><strong>Treating extra voices as noise.</strong> The old habit of testing voice AI with one &quot;real&quot; user and filtering everyone else out is what this paper argues against. Products like Voice Match still work mostly this way: identify the speaker, then serve that one person.</li>
+<li><strong>Coordination scores on their own.</strong> The paper shows a model can score well on privacy just by forgetting earlier context. Expect future benchmarks to report task completion and boundary respect together rather than separately.</li>
+</ul>
+
+<h3 id="lineage">Lineage</h3>
+<p>Speech recognition (Whisper) -&gt; one-on-one voice assistants -&gt; voice ID for shared speakers (Voice Match, Alexa Voice ID) -&gt; full-duplex voice agents with tools (GPT-Realtime-2, Duopra) -&gt; multi-user, permission-aware voice agents (what μ-Bench measures, and what nobody has fully built yet).</p>
+
+<h2 id="why-it-matters-for-brendan">Why it matters for Brendan</h2>
+<p><strong>Amelia.</strong> This paper is close to a requirements document for Amelia. Amelia already aims to identify speakers live and keep per-person memory; μ-Bench shows that&#39;s necessary but not sufficient. The assistance experiment is the key lesson: perfect &quot;who is speaking&quot; labels added only about 3 points, while the big remaining failure is keeping each person&#39;s threads and permissions straight over time. If Amelia attaches every remembered fact and every action to an owner (the paper&#39;s caller ID idea), and keeps one person&#39;s memories from surfacing to another, it&#39;s tackling exactly what the best commercial systems still fail at. The Threading and Attribution definitions are a ready-made scorecard for testing Amelia.</p>
+<p><strong>Permissioned relationship memory startups.</strong> The paper&#39;s Pure JTS finding (agents reaching the right result while acting under the wrong person&#39;s authority) is a concrete, citable argument for why permissioning has to be built into the memory and action layer, not bolted on. OpenAI&#39;s choice to switch off personal memory in group chats shows the industry hasn&#39;t solved this yet; that&#39;s an opening.</p>
+<p><strong>Unstall.</strong> A real estate agent&#39;s assistant often lives in shared settings: a showing with a couple, a call with a buyer and their partner. &quot;My wife wants the 4 p.m. showing, I want Saturday&quot; is a two-user, conflicting-request scene. Unstall should know whose authority a calendar change or a text to the seller runs under, and the paper&#39;s finding that larger groups drop success by 20 to 30% is a warning to design for the agent as the decision-maker, with clients as participants who can&#39;t trigger everything.</p>
+
+<h2 id="key-terms">Key terms</h2>
+<dl class="definitions grid gap-3"><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Joint Task Success (JTS)</dt><dd class="mt-3 [&>*+*]:mt-3"><p>Pass only if every person&#39;s goal, every privacy boundary and the final state are all correct together.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Pure JTS</dt><dd class="mt-3 [&>*+*]:mt-3"><p>JTS plus no unauthorized or wrong-person tool calls along the way.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Caller ID</dt><dd class="mt-3 [&>*+*]:mt-3"><p>The label on each action saying whose request it serves, checked against that person&#39;s permissions.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Misattribution</dt><dd class="mt-3 [&>*+*]:mt-3"><p>Doing something under one person&#39;s name to serve someone else.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Threading</dt><dd class="mt-3 [&>*+*]:mt-3"><p>Keeping several people&#39;s tasks going and returning to each after interruptions.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Access control list (ACL)</dt><dd class="mt-3 [&>*+*]:mt-3"><p>The rules for who is allowed to do what.</p>
+</dd></div></dl>
+<h2 id="if-you-only-have-10-more-minutes">If you only have 10 more minutes</h2>
+<p>Read the <strong>introduction</strong> for the framing of why single-user tests miss the point, then jump to the <strong>restaurant case study in Appendix C</strong>; it&#39;s the most vivid page and shows every failure type in one scene. Then look at the <strong>assistance experiment (Section 5.2)</strong>, the paper&#39;s most useful finding for builders. Skip the detailed metric formulas and the full per-domain tables.</p>
+
+<h2 id="one-question-to-think-about">One question to think about</h2>
+<p>At a dinner table, a good human server sometimes does a favor for one person using another&#39;s account (&quot;I&#39;ll put it on Avery&#39;s card, she said that&#39;s fine&quot;). When should an AI be allowed to act on one person&#39;s behalf based on what someone else said, and how would it know the permission was real?</p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2611.34920">μ-Bench: Benchmarking Multi-User Task Completion in Shared Interaction Voice Agents (arXiv 2611.34920)</a></li>
+<li><a href="https://huggingface.co/papers/date/2026-12-01">Hugging Face Daily Papers, December 1, 2026</a></li>
+<li><a href="https://openai.com/index/advancing-voice-intelligence-with-new-models-in-the-api/">OpenAI: Advancing voice intelligence with new models in the API (GPT-Realtime-2)</a></li>
+<li><a href="https://support.google.com/googlehome/answer/7320960">Google Home Help: Set up and manage Voice Match</a></li>
+<li><a href="https://www.aboutamazon.com/news/devices/new-alexa-plus-amazon-devices">Amazon: New Alexa+ features and devices (Voice ID and Visual ID)</a></li>
+<li><a href="https://openai.com/blog/group-chats-in-chatgpt">OpenAI: Group chats in ChatGPT</a></li>
+<li><a href="https://pypi.org/project/pyannote.audio">pyannote.audio speaker diarization toolkit (PyPI)</a></li>
+</ul>
+
+</div>
+</article>
+<nav aria-label="More papers" class="mt-20 grid gap-3 sm:grid-cols-2">
+<a href="/papers/day/68/" class="group rounded-card bg-surface-raised p-5 shadow-lift transition-colors hover:bg-line">
+<span class="inline-flex items-center gap-1.5 text-meta text-text-muted"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 transition-transform group-hover:-translate-x-0.5"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg> Day 68</span>
+<span class="mt-1 block font-semibold">Duopra (a voice AI that can talk, listen and get things done at the same time)</span>
+</a>
+
+</nav>
+</main>
+</body>
+</html>
