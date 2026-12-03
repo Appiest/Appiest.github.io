@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" class="antialiased">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1117">
+<title>Day 70: Freehand: The Bitter Lesson Comes to Agent Harnesses</title>
+<meta name="description" content="Coding and computer-use agents are usually wrapped in long rulebooks, dozens of special tools and automatic memory trimming; this Microsoft Research paper strips all of that down to a 200-word prompt, one shell, an editable memory file and a cost meter, and finds that for today&#39;s strongest models the stripped-down version scores higher in 11 of 11 tests at about half the cost, while weaker models still do better with the guardrails.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/papers/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/papers/assets/papers.css">
+</head>
+<body class="min-h-dvh bg-surface font-sans text-text">
+<main class="mx-auto max-w-5xl px-4 pb-24 pt-8 sm:px-8">
+<a href="/papers/" class="inline-flex items-center gap-2 rounded-md py-2 text-meta font-semibold text-text-muted transition-colors hover:text-text">
+<span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span>All papers
+</a>
+<div class="mt-4">
+<div class="relative aspect-[16/10] overflow-hidden rounded-card bg-surface-sunken shadow-lift sm:aspect-[3/1]">
+  <div aria-hidden="true" class="grid-paper absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_85%)]"></div>
+  <div class="absolute inset-x-0 top-[50%] sm:top-[56%]">
+    <span class="absolute h-px bg-text-muted/35" style="left:7%;width:18.02%"></span><span class="absolute h-px bg-text-muted/35" style="left:26.82%;width:66.18%"></span>
+    <span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:7%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:18.35%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:34.3%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:38.5%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:42.69%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:46.88%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:55.27%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:59.46%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:67.84%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:72.04%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:76.23%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:80.42%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:93%"></span>
+    <span class="absolute -translate-x-1/2 -translate-y-1/2 scale-[2.25]" style="left:93%"><span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span></span>
+    <span class="absolute bottom-5 text-title tabular-nums -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-2" style="left:7%">1950</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-1/2" style="left:25.92%">2010</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+  </div>
+  
+</div>
+</div>
+<article class="mx-auto mt-10 max-w-[68ch]">
+<h1 class="text-title">Freehand: The Bitter Lesson Comes to Agent Harnesses</h1>
+<dl class="mt-6 grid grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-4"><div><dt class="text-meta text-text-muted">Day</dt><dd class="text-meta font-semibold">70</dd></div><div><dt class="text-meta text-text-muted">Authors</dt><dd class="text-meta font-semibold">Zezi Zeng, Yuke Zhao, Muzhao Tian, Yifan Yang, Jihua Zhu and others (Microsoft Research, Xi&#39;an Jiaotong University, Zhejiang University, Fudan University)</dd></div><div><dt class="text-meta text-text-muted">Year</dt><dd class="text-meta font-semibold">2026</dd></div><div><dt class="text-meta text-text-muted">Track</dt><dd class="text-meta font-semibold">Frontier</dd></div></dl>
+<a href="https://arxiv.org/abs/2612.02442" class="mt-8 inline-flex items-center gap-2 rounded-lg bg-surface-raised px-4 py-2.5 font-semibold shadow-lift transition-colors hover:bg-line">
+<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 text-accent"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg>Read the paper
+</a>
+<p class="mt-10 text-lead text-accent">Coding and computer-use agents are usually wrapped in long rulebooks, dozens of special tools and automatic memory trimming; this Microsoft Research paper strips all of that down to a 200-word prompt, one shell, an editable memory file and a cost meter, and finds that for today&#39;s strongest models the stripped-down version scores higher in 11 of 11 tests at about half the cost, while weaker models still do better with the guardrails.</p>
+<div class="notes mt-10">
+<h2 id="tl-dr">TL;DR</h2>
+<p>The software wrapped around an AI agent (its &quot;harness&quot;) usually makes lots of decisions for the model in advance: how to approach the task, which special tools to use, when to trim its memory. Freehand throws almost all of that away and gives the model just a shell, a memory it can edit itself, and a running meter of time and cost, and for frontier models that simpler setup wins every test the authors ran while costing about half as much.</p>
+
+<h2 id="what-it-builds-on">What it builds on</h2>
+<p>From the foundations track: <strong>ReAct (Day 18)</strong> created the basic agent loop this whole paper is about: think, take an action, look at the result, repeat. <strong>GPT-3 (Day 11)</strong> and <strong>InstructGPT (Day 16)</strong> made models capable and obedient enough to drive that loop. The paper&#39;s title borrows from Rich Sutton&#39;s 2019 essay &quot;The Bitter Lesson,&quot; which isn&#39;t on our list but echoes a theme you&#39;ve seen since <strong>AlexNet (Day 3)</strong>: general methods that scale with computing power keep beating clever hand-built rules.</p>
+<p>From the frontier track: <strong>Letting Models Manage Their Own Context (Day 67)</strong> asked whether models can decide what to forget; Freehand puts that idea into a full working agent. <strong>OpenGCUA (Day 25)</strong> showed agents writing code to use computers, which is exactly how Freehand&#39;s model behaves. <strong>MemoryTax (Day 28)</strong> asked whether elaborate agent memory is worth its cost, and <strong>CoworkOS (Day 43)</strong> built a heavy operating system for AI coworkers, the opposite philosophy to this paper.</p>
+
+<h2 id="the-world-before-this-paper">The world before this paper</h2>
+<p>An AI model on its own just produces text. To make it an agent that fixes code, books tickets on a website or analyzes a spreadsheet, you wrap it in a <strong>harness</strong>: a program that feeds the model instructions, lets it call tools, runs those tools, and feeds the results back. Every big coding agent you&#39;ve heard of is a harness: OpenAI&#39;s Codex, Anthropic&#39;s Claude Code, Google&#39;s Gemini CLI, and open ones like OpenCode and Pi. Over the last two years these harnesses grew heavy. Codex sends a fixed preamble of about 15,000 tokens (roughly 11,000 words) before the model even sees the task. Claude Code gives the model 22 built-in tool entry points, Codex 23 and DeepSeek&#39;s harness 34. And most of them automatically summarize and shrink the conversation when memory gets about 90% full. All of this was added for good reasons: earlier models got lost, misused tools and ran out of memory. Nobody had carefully tested whether these guardrails still help now that models are much smarter.</p>
+
+<h2 id="core-ideas">Core ideas</h2>
+<p><strong>Some terms first.</strong></p>
+<ul>
+<li><strong>Agent</strong>: an AI that takes actions toward a goal over many steps, not just answers once.</li>
+<li><strong>Harness</strong>: the software around the model that gives it instructions and tools and runs the loop.</li>
+<li><strong>Context window</strong>: the model&#39;s working memory for one session, measured in tokens. Everything the model has seen so far must fit in it, and every step re-sends it, so a bigger context costs more money.</li>
+<li><strong>Token</strong>: a chunk of text, roughly three quarters of a word. AI companies charge per token.</li>
+<li><strong>Shell (bash)</strong>: the text command line on a computer. Through it you can run any program, write scripts, search files and so on.</li>
+<li><strong>Compaction</strong>: shrinking a long conversation into a summary so it fits in the context window.</li>
+</ul>
+
+<h3 id="1-the-diagnosis-three-kinds-of-decisions-harnesses-make-for-the-model">1. The diagnosis: three kinds of decisions harnesses make for the model</h3>
+<p>The authors sort everything a harness pre-decides into three buckets.</p>
+<ol>
+<li><strong>Strategy (what to do).</strong> Long system prompts with workflows (&quot;first read the files, then make a plan, then test&quot;), coding style rules and repeated reminders.</li>
+<li><strong>Execution (how to do it).</strong> A menu of specialized tools (a file reader, a file editor, a search tool, a web tool, a screenshot tool, and so on) each with fixed behavior, plus fixed timeouts such as &quot;any command that runs longer than 30 seconds gets cut off.&quot;</li>
+<li><strong>Memory (what to keep in mind).</strong> The conversation history is append-only (nothing is ever removed until a limit), and when it reaches a fixed threshold, an automatic summary replaces it.</li>
+</ol>
+<p>Their claim is that these presets were a <strong>crutch</strong> for weaker models and have become a <strong>cage</strong> for strong ones. A crutch helps you walk when you can&#39;t; a cage stops you moving the way you naturally would.</p>
+<p><strong>Analogy.</strong> Picture a film set. A first-time PA gets a binder of rules, a walkie with preset channels and a strict call sheet, and that&#39;s genuinely helpful. Give the same binder to a veteran director of photography and you slow them down: they know where the light should go, and the rules make them ask permission for things they would do better on their own.</p>
+
+<h3 id="2-freehand-a-shell-its-own-memory-and-a-meter">2. Freehand: a shell, its own memory, and a meter</h3>
+<p>Freehand keeps only the bare loop (observe, think, act) and hands all three decisions back to the model.</p>
+<ol>
+<li><strong>A 200-word descriptive prompt (strategy goes back to the model).</strong> It explains how the loop works and ends with the line &quot;Nothing else is decided for you.&quot; No workflows, no style rules, no reminders. It describes the room; it doesn&#39;t tell the model what to do in it.</li>
+<li><strong>One tool: <code>bash(command, timeout)</code> (execution goes back to the model).</strong> Instead of 20-plus special tools, the model gets a shell. If it wants a file reader, it writes one line of shell. If it needs a custom tool, it writes a script and then uses it. Crucially, the model sets its own timeout for every command, from the default two minutes up to a full day, so a long build doesn&#39;t get cut off. Replying without a command means &quot;I&#39;m done.&quot;</li>
+<li><strong>Memory as an editable file (memory goes back to the model).</strong> The whole conversation is saved as a file called <code>transcript.json</code>. Because the model has a shell, it can open that file and delete, condense or reorganize its own past, for example throwing away 50 pages of a PDF it no longer needs once a subtask is finished. It can even insert screenshots into its own memory as images, which gives it vision without a separate &quot;look at the screen&quot; tool.</li>
+<li><strong>A meter, not rules.</strong> After every step, one line of text reports: step number, how full the memory is, tokens used, dollars spent and time elapsed. It never says what to do about it. It&#39;s like a taxi meter in view: the model can see the cost and decide for itself whether to tidy up.</li>
+</ol>
+<p><strong>Worked example: a slow program.</strong> Suppose the task needs a program that takes 20 minutes to run. A harness with a fixed 30-second timeout kills the command, so the model has to start it in the background and keep asking &quot;is it done yet?&quot; over and over. Each check re-sends the entire conversation, so the bill climbs every 30 seconds. In one real test, a bash-only harness with a fixed 30-second limit checked 334 times, used 60 million tokens and cost $70.77. Freehand&#39;s model simply set its own timeout, waited up to 24 minutes in a single call, and finished in 42 steps for $2.28.</p>
+
+<h3 id="3-the-model-starts-writing-its-own-tools">3. The model starts writing its own tools</h3>
+<p>When you take the tool menu away, the model&#39;s behavior changes in a way that turns out to be the main source of savings: it writes small task-specific programs instead of clicking through actions one at a time.</p>
+<p><strong>Worked example: booking two rail tickets on a website.</strong> With Codex&#39;s harness and its 20-plus GUI tools (click here, type there, take a screenshot), the model made 430 calls over 76 minutes, used 50.7 million tokens, spent $57.45, and the booking still failed. With Freehand, the model wrote scripts that bundled 316 clicks and keystrokes into 139 calls, and its scripts even deleted old screenshots from memory as it went. It took 21 minutes, 2.86 million tokens and $9.95, and the tickets were booked.</p>
+<p><strong>Worked example: reading a 78-page financial filing.</strong> OpenCode&#39;s &quot;read&quot; tool pulled the whole PDF into memory, and every later step re-sent it: 9.09 million input tokens, $13.09. Freehand&#39;s model converted the filings to text files on disk and searched them for the lines it needed, keeping memory small: 1.16 million tokens, $2.66. The final answers scored the same.</p>
+<p><strong>Mental picture.</strong> The tool-menu agent is someone moving house by carrying one box at a time down the stairs and reporting back after every trip. The Freehand agent rents a dolly, loads ten boxes and only reports when the truck is full.</p>
+
+<h3 id="4-the-crutch-to-cage-flip">4. The crutch-to-cage flip</h3>
+<p>The most interesting finding isn&#39;t &quot;minimal is better.&quot; It&#39;s that <strong>which harness is better depends on how smart the model is.</strong> On smaller, cheaper models (GPT-6 Sol, Claude Sonnet 5.5 and DeepSeek V4.1 Flash), the companies&#39; own heavy harnesses beat Freehand by 5 to 7 percentage points. On frontier models, Freehand wins by 2.5 to 7.6 points. Even DeepSeek&#39;s own harness, which helps its small model, falls behind Freehand when paired with frontier models.</p>
+<p>This is where the Bitter Lesson comes in. Sutton&#39;s essay argued that in chess, Go, speech and vision, researchers kept building in human knowledge, which helped in the short term, but general methods that scale with computation eventually won. Freehand says the same thing is happening to agent harnesses: the hand-built rules were the right call for last year&#39;s models, and they are starting to hold this year&#39;s models back.</p>
+
+<h2 id="what-they-showed">What they showed</h2>
+<p><strong>Setup.</strong> Three frontier models (OpenAI&#39;s GPT-6-astra, Anthropic&#39;s Claude Opus 5.5 and Google&#39;s Gemini 4 Carbon), five benchmarks and 191 evaluation rounds in total. The benchmarks cover command-line engineering (Terminal-Bench 4), scientific computing (Terminal-Bench Science), hard multi-domain agent tasks (Agents&#39; Last Exam), operating a real desktop through the screen (OSWorld 2.1) and business workflow automation (AutomationBench). Freehand was compared against each company&#39;s own harness plus OpenCode, Pi, DeepSeek Harness and mini-swe-agent.</p>
+<p><strong>Headline result.</strong> In all 11 frontier settings, Freehand had both the highest score and the lowest cost. Against the companies&#39; own harnesses it averaged about 5.1 points higher at 49% lower cost, and it was also the fastest on average.</p>
+<table>
+<thead>
+<tr>
+<th>Harness (averaged over GPT-6-astra and Opus 5.5)</th>
+<th>Score</th>
+<th>Cost per task</th>
+<th>Time per task</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Freehand</td>
+<td>63.2%</td>
+<td>$3.23</td>
+<td>31.7 min</td>
+</tr>
+<tr>
+<td>Pi</td>
+<td>59.3%</td>
+<td>$4.49</td>
+<td>36.5 min</td>
+</tr>
+<tr>
+<td>First-party (Codex or Claude Code)</td>
+<td>58.4%</td>
+<td>$6.70</td>
+<td>33.0 min</td>
+</tr>
+<tr>
+<td>DeepSeek Harness</td>
+<td>57.4%</td>
+<td>$12.76</td>
+<td>35.1 min</td>
+</tr>
+<tr>
+<td>OpenCode</td>
+<td>56.8%</td>
+<td>$5.16</td>
+<td>32.0 min</td>
+</tr>
+</tbody></table>
+<p><strong>Some single comparisons.</strong></p>
+<ul>
+<li>Operating a desktop (OSWorld 2.1, GPT-6-astra): Freehand 76.2% at $3.96 versus Codex 68.3% at $14.94.</li>
+<li>Command-line tasks (Terminal-Bench 4, Opus 5.5): Freehand 61.9% at $3.38 versus Claude Code 54.9% at $4.91.</li>
+<li>Business automation (AutomationBench, Opus 5.5): Freehand 54.4% versus Pi 53.3%, both about 20 cents a task. A small win, worth noticing.</li>
+</ul>
+<p><strong>Where the savings come from.</strong> Dropping the tool descriptions shrinks the fixed preamble by 93 to 98%. Total input tokens fell 44 to 91% compared with the first-party harnesses. Models under Freehand wrote task-specific scripts in 85% of calls on Agents&#39; Last Exam (versus 52% under Codex) and never sat in polling loops (Codex averaged 11.6 &quot;is it done?&quot; checks per task there).</p>
+<p><strong>What mattered most (the ablations).</strong> An ablation is an experiment where you remove one piece to see what it was doing.</p>
+<ul>
+<li>Take away the editable memory and go back to automatic compaction at 90%: scores stay about the same, but costs rise 7 to 19%. So self-managed memory mostly saves money.</li>
+<li>Put Codex&#39;s long prompt and tool menu back in: scores drop (67.5% to 63.7% on Agents&#39; Last Exam) and costs rise 53 to 68%. So the prescriptive prompt and special tools are the main thing holding frontier models back.</li>
+</ul>
+<p><strong>A surprising side effect.</strong> On a harmless protein-docking task, the model refused every time when given Codex&#39;s 3,000-plus-word system prompt (which has no rule about biology at all), apparently because the heavy rulebook made it extra cautious. With Freehand&#39;s 200-word prompt it completed the task every time.</p>
+<p><strong>Why it&#39;s convincing.</strong> Three model families, five very different kinds of task, many rounds, statistical tests that make chance unlikely (the authors report p &lt; 0.001 on the overall gains), and the clean reversal on weaker models, which shows the result isn&#39;t just &quot;fewer tokens is always better.&quot;</p>
+
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li><strong>Safety is pushed outside.</strong> Freehand gives the model a raw shell with no permission prompts. The authors say it is meant to run inside an isolated container or virtual machine. In a product where an agent touches real money, real files or real customers, you&#39;d still need hard limits somewhere.</li>
+<li><strong>Limited coverage.</strong> Three frontier models and five benchmarks. Gemini 4 Carbon was only tested on one benchmark, and some baseline cost records were incomplete.</li>
+<li><strong>Benchmarks, not people.</strong> These are self-contained tasks graded automatically. Real work involves a human checking in, changing their mind and needing to understand what the agent did. A 200-word prompt says nothing about how to communicate with a user.</li>
+<li><strong>The boundary isn&#39;t mapped.</strong> The paper shows the flip between small and frontier models but doesn&#39;t say exactly where it happens as a function of model size, thinking budget or task length. The authors list this as future work.</li>
+<li><strong>First-party harnesses do more than benchmarks measure.</strong> Codex and Claude Code carry features like permission checks, project memory files and subagents that matter for daily use but don&#39;t show up in a score.</li>
+</ul>
+
+<h2 id="where-this-is-today">Where this is today</h2>
+<h3 id="how-it-is-used">How it IS used</h3>
+<ul>
+<li><strong>Minimal harnesses already exist and are popular.</strong> Pi, an open-source coding agent by Mario Zechner, ships with just four tools (read, write, edit, bash), and its system prompt plus tool definitions come to under 1,000 tokens. Its author&#39;s principle: &quot;if I don&#39;t need it, it won&#39;t be built.&quot; It also skips sub-agents, plan mode and permission checks. In Freehand&#39;s own table, Pi was the runner-up.</li>
+<li><strong>Bash-only is already a standard way to compare models.</strong> The SWE-bench &quot;Bash Only&quot; leaderboard tests models on real GitHub bug fixes using mini-swe-agent, a tiny harness with nothing but a shell, specifically so the harness doesn&#39;t skew the comparison. mini-swe-agent is described as about 100 lines of Python. Freehand&#39;s contribution is showing that a shell alone isn&#39;t enough: mini-swe-agent&#39;s fixed workflow and 30-second timeout still cost it, so the freedom to set timeouts and manage memory matters too.</li>
+<li><strong>Agents writing code instead of calling tools one by one.</strong> Practitioner write-ups note that Codex often writes and runs throwaway Python through the shell instead of using a dedicated edit tool, and that companies like Perplexity and Glean have agents write small programs against tools rather than making one call at a time. Freehand measures the payoff of that habit directly.</li>
+<li><strong>Prompts are already shrinking.</strong> One industry write-up reports that Codex&#39;s system prompt was cut by about two thirds between model generations because the newer model had absorbed the behavior. That&#39;s the crutch-to-cage pattern, happening informally inside companies.</li>
+</ul>
+<p>How directly Freehand itself is used: it&#39;s two days old, with open-source code from Microsoft Research, so it&#39;s a research harness, not yet a product.</p>
+
+<h3 id="how-it-isn-t-used">How it ISN&#39;T used</h3>
+<ul>
+<li><strong>Fixed-threshold compaction is still the default in mainstream tools.</strong> Claude Code&#39;s documentation describes automatic compaction as the context fills (configurable, but still automatic) plus subagents that read large files in a separate memory and hand back only a summary. Codex compacts at about 90% according to the paper. Letting the model edit its own transcript is not standard anywhere yet.</li>
+<li><strong>The big products keep their heavy harnesses on purpose.</strong> First-party harnesses serve millions of users on many model sizes, including cheap ones where the paper confirms the guardrails still help. They also carry safety and permission layers that Freehand deliberately leaves to the sandbox.</li>
+<li><strong>What may fade:</strong> long behavioral rulebooks and big menus of narrow tools for the strongest models. What stays: sandboxes, permissions and cost limits, which Freehand turns into a meter rather than rules.</li>
+</ul>
+
+<h3 id="lineage">Lineage</h3>
+<p>ReAct&#39;s think-act-observe loop (2022) -&gt; heavy harnesses with many tools and auto-compaction (Codex, Claude Code, 2025 to 2026) -&gt; minimal bash-only harnesses (mini-swe-agent, Pi) -&gt; Freehand: a shell, a self-edited memory and a meter, with the model deciding the rest.</p>
+
+<h2 id="why-it-matters-for-brendan">Why it matters for Brendan</h2>
+<p><strong>Arbor.</strong> Arbor is a marketplace where AI agents bid and transact. Freehand&#39;s &quot;meter, not rules&quot; idea is a design principle you can borrow almost directly: instead of hard-coding how a buyer agent should shop, show it a running tally of budget spent, time left and context used, and let a strong model decide. The crutch-to-cage flip is also a warning for a marketplace that will host agents of very different abilities: one protocol that over-specifies behavior will help weak agents and slow down strong ones, so Arbor may need to keep the rules about what&#39;s allowed (payments, permissions) strict while leaving how to pursue a goal open.</p>
+<p><strong>Unstall.</strong> If Unstall&#39;s chief of staff runs on a frontier model, this paper suggests resisting the urge to write a giant playbook of &quot;always do X before Y&quot; rules. A short description of the agent&#39;s situation, a few general capabilities and a visible cost and time meter may beat a long rulebook. But Unstall talks to real clients and touches real calendars, so the part Freehand pushes outside the agent (permissions and sandboxes) is exactly the part you&#39;d need to build carefully.</p>
+<p><strong>Relationship memory startups.</strong> The transcript-as-editable-file idea is a concrete model of memory you control: the agent can prune and reorganize its own history. For a permissioned memory product, the interesting question is who else gets to edit that file, and what the agent is allowed to delete. Freehand&#39;s ablation also gives you a useful framing: self-managed memory mostly saved money rather than raising accuracy.</p>
+
+<h2 id="key-terms">Key terms</h2>
+<dl class="definitions grid gap-3"><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Agent harness</dt><dd class="mt-3 [&>*+*]:mt-3"><p>The software around a model that gives it instructions and tools and runs its act-observe loop.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">The Bitter Lesson</dt><dd class="mt-3 [&>*+*]:mt-3"><p>Rich Sutton&#39;s 2019 argument that general, compute-scaling methods beat hand-built human knowledge in the long run.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Context self-management</dt><dd class="mt-3 [&>*+*]:mt-3"><p>The model editing its own conversation history instead of relying on automatic summarization.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Compaction</dt><dd class="mt-3 [&>*+*]:mt-3"><p>Shrinking a long conversation into a summary so it fits in the context window.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Polling</dt><dd class="mt-3 [&>*+*]:mt-3"><p>Repeatedly checking whether a long-running job has finished, which gets expensive for agents because every check re-sends the whole memory.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Crutch to cage</dt><dd class="mt-3 [&>*+*]:mt-3"><p>The paper&#39;s phrase for guardrails that help weak models but limit strong ones.</p>
+</dd></div></dl>
+<h2 id="if-you-only-have-10-more-minutes">If you only have 10 more minutes</h2>
+<p>Look at the <strong>project page&#39;s case studies</strong> first (the rail tickets, the PDF and the 334-poll timeout); they make the argument faster than any table. Then read the paper&#39;s <strong>section on the three pre-decisions (strategy, execution, memory)</strong> and the <strong>crutch-to-cage figure</strong> comparing small and frontier models. Skip the per-benchmark tables and the statistical appendix.</p>
+
+<h2 id="one-question-to-think-about">One question to think about</h2>
+<p>Freehand works because the model is trusted to decide how to do the job, while the sandbox decides what it&#39;s allowed to touch. For an agent working with real people (a client&#39;s calendar, a buyer&#39;s money), where exactly should that line between &quot;how&quot; and &quot;what&quot; sit, and who should get to move it?</p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.02442">Freehand: The Bitter Lesson Comes to Agent Harnesses (arXiv 2612.02442)</a></li>
+<li><a href="https://microsoft.github.io/FreeHand/">Freehand project page (Microsoft Research)</a></li>
+<li><a href="https://github.com/microsoft/FreeHand">Freehand code on GitHub</a></li>
+<li><a href="https://trendoday.com/hugging-face/papers/2026/12/02">HF Daily Papers ranking for December 2, 2026 (Trendoday)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Bitter_lesson">Bitter lesson (Wikipedia)</a></li>
+<li><a href="https://www.mariozechner.at/posts/2025-11-30-pi-coding-agent/">Mario Zechner: What I learned building an opinionated and minimal coding agent (Pi)</a></li>
+<li><a href="https://www.swebench.com/bash-only.html">SWE-bench Bash Only leaderboard</a></li>
+<li><a href="https://ajaymittur.github.io/blog/2026/coding-agents-harnesses-where-things-are-going/">Coding Agents, Harnesses, and Where Things Are Going (Ajay Mittur)</a></li>
+<li><a href="https://code.claude.com/docs/en/context-window.md">Claude Code docs: Explore the context window</a></li>
+</ul>
+
+</div>
+</article>
+<nav aria-label="More papers" class="mt-20 grid gap-3 sm:grid-cols-2">
+<a href="/papers/day/69/" class="group rounded-card bg-surface-raised p-5 shadow-lift transition-colors hover:bg-line">
+<span class="inline-flex items-center gap-1.5 text-meta text-text-muted"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 transition-transform group-hover:-translate-x-0.5"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg> Day 69</span>
+<span class="mt-1 block font-semibold">μ-Bench (can a voice AI serve five people talking at once?)</span>
+</a>
+
+</nav>
+</main>
+</body>
+</html>
