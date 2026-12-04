@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" class="antialiased">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1117">
+<title>Day 71: Seoul World Model 2: Agentic Simulation of a Real City from Ground to Sky</title>
+<meta name="description" content="You type a question like &quot;what if 100 mm of rain an hour hits this Seoul neighborhood?&quot;, and an AI agent looks up the real terrain and buildings, does the physics math, picks a camera path from street level to the sky, edits real photos into rough &quot;before, during, after&quot; drafts, and hands them to a video model that fills in the motion, raising the share of scenarios it renders correctly from about 32% to 83%.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/papers/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/papers/assets/papers.css">
+</head>
+<body class="min-h-dvh bg-surface font-sans text-text">
+<main class="mx-auto max-w-5xl px-4 pb-24 pt-8 sm:px-8">
+<a href="/papers/" class="inline-flex items-center gap-2 rounded-md py-2 text-meta font-semibold text-text-muted transition-colors hover:text-text">
+<span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span>All papers
+</a>
+<div class="mt-4">
+<div class="relative aspect-[16/10] overflow-hidden rounded-card bg-surface-sunken shadow-lift sm:aspect-[3/1]">
+  <div aria-hidden="true" class="grid-paper absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_85%)]"></div>
+  <div class="absolute inset-x-0 top-[50%] sm:top-[56%]">
+    <span class="absolute h-px bg-text-muted/35" style="left:7%;width:18.02%"></span><span class="absolute h-px bg-text-muted/35" style="left:26.82%;width:66.18%"></span>
+    <span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:7%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:18.35%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:34.3%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:38.5%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:42.69%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:46.88%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:55.27%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:59.46%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:67.84%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:72.04%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:76.23%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:80.42%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:93%"></span>
+    <span class="absolute -translate-x-1/2 -translate-y-1/2 scale-[2.25]" style="left:93%"><span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span></span>
+    <span class="absolute bottom-5 text-title tabular-nums -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-2" style="left:7%">1950</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-1/2" style="left:25.92%">2010</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+  </div>
+  
+</div>
+</div>
+<article class="mx-auto mt-10 max-w-[68ch]">
+<h1 class="text-title">Seoul World Model 2: Agentic Simulation of a Real City from Ground to Sky</h1>
+<dl class="mt-6 grid grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-4"><div><dt class="text-meta text-text-muted">Day</dt><dd class="text-meta font-semibold">71</dd></div><div><dt class="text-meta text-text-muted">Authors</dt><dd class="text-meta font-semibold">Geon Yeong Park, Gayoung Lee, Jungho Lee, Minhyeok Heo, Minkyung Kwon, Hyunwook Choi, Junho Kim, Jong Chul Ye, Sujung Kim, Jin-Hwa Kim (KAIST AI, NAVER AI Lab, NAVER LABS, Seoul National University)</dd></div><div><dt class="text-meta text-text-muted">Year</dt><dd class="text-meta font-semibold">2026</dd></div><div><dt class="text-meta text-text-muted">Track</dt><dd class="text-meta font-semibold">Frontier</dd></div></dl>
+<a href="https://arxiv.org/abs/2612.05086" class="mt-8 inline-flex items-center gap-2 rounded-lg bg-surface-raised px-4 py-2.5 font-semibold shadow-lift transition-colors hover:bg-line">
+<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 text-accent"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg>Read the paper
+</a>
+<p class="mt-10 text-lead text-accent">You type a question like &quot;what if 100 mm of rain an hour hits this Seoul neighborhood?&quot;, and an AI agent looks up the real terrain and buildings, does the physics math, picks a camera path from street level to the sky, edits real photos into rough &quot;before, during, after&quot; drafts, and hands them to a video model that fills in the motion, raising the share of scenarios it renders correctly from about 32% to 83%.</p>
+<div class="notes mt-10">
+<h2 id="tl-dr">TL;DR</h2>
+<p>Video AIs can render beautiful cities, but they usually invent them, and if you ask &quot;what if this street floods?&quot; they ignore you or flood the wrong place. Seoul World Model 2 puts an AI agent in front of a real-city video model: the agent figures out what the scenario actually means at that spot (using real maps, building records and simple physics), decides where and how high to put the camera, paints rough &quot;draft&quot; frames of the event onto real photos, and only then lets the video model generate the footage.</p>
+
+<h2 id="what-it-builds-on">What it builds on</h2>
+<p>From the foundations track: <strong>Diffusion (Day 12)</strong> is how the video model makes its frames. <strong>RAG (Day 14)</strong> is the core trick of the whole Seoul World Model line: look things up first (here, real photos and city records), then generate. <strong>ReAct (Day 18)</strong> is the plan, act, check loop the agent runs. <strong>The Transformer (Day 9)</strong> is the backbone, and <strong>NeRF (Day 13)</strong> and <strong>3D Gaussian Splatting (Day 20)</strong> are the older way of rebuilding a real place in 3D that this paper sidesteps with video.</p>
+<p>From the frontier track: <strong>ATAS (Day 22)</strong> gave video world models a memory of places; <strong>FilmFlow (Day 32)</strong> had an AI camera crew plan, shoot, review and reshoot, the same check-and-repair loop used here; <strong>Coda-DaVinci (Day 61)</strong> built a rough scene first and then filmed it, which is close in spirit to this paper&#39;s &quot;draft first&quot; idea; and <strong>Depth Pro 2 (Day 59)</strong> is the kind of depth estimation this system leans on to place things in 3D.</p>
+
+<h2 id="the-world-before-this-paper">The world before this paper</h2>
+<p>A <strong>world model</strong> is an AI that predicts what a place will look like next, given what&#39;s happening and how the camera moves. Recent video generators (Google&#39;s Genie 3, NVIDIA&#39;s Cosmos) turned world models into realistic, explorable video, but almost always of made-up places. In March 2026 the same NAVER and KAIST team released the first <strong>Seoul World Model (SWM1)</strong>, which fixed that by grounding the video in over a million real NAVER street-view photos: as the camera moves down a real Seoul street, the model pulls up the real photos taken nearby and uses them as anchors, so the buildings stay real instead of drifting into fantasy. That made SWM1 a good <em>renderer</em> of the real city. But it was a poor <em>simulator</em>. It could only see from street level. You had to hand it an exact camera path and a text prompt. And when you wrote &quot;a tree falls across the road,&quot; the event often didn&#39;t appear at all, likely because the text said &quot;fallen tree&quot; while every real photo it was copying from showed a normal street, and the photos won.</p>
+
+<h2 id="core-ideas">Core ideas</h2>
+<p><strong>Some terms first.</strong></p>
+<ul>
+<li><strong>Video world model</strong>: an AI that generates video of a place as a camera moves through it, ideally keeping the place consistent.</li>
+<li><strong>Retrieval</strong>: looking up stored data (here, photos and records near a GPS location) before generating.</li>
+<li><strong>Reference images</strong>: the real photos the model is shown as anchors for what the scene should look like.</li>
+<li><strong>Agent</strong>: an AI (here, a large language model such as Claude or Gemma) that plans, calls tools and checks results over several steps.</li>
+<li><strong>Panorama</strong>: a 360-degree photo, like one street-view bubble.</li>
+</ul>
+
+<h3 id="1-an-agent-that-turns-a-question-into-a-plan">1. An agent that turns a question into a plan</h3>
+<p>The new front end is an agent with five modules, run in order but allowed to skip, repeat or go back.</p>
+<ol>
+<li><strong>Query understanding.</strong> Reads your request (&quot;What if heavy rain, 100 mm an hour, hits Namsan? Show the flood and estimate the damage.&quot;) and pulls out the place, the event, the numbers and the best viewpoint (here: aerial).</li>
+<li><strong>Geographic grounding.</strong> Looks up real data about the spot: terrain elevation, building footprints and heights, roads and map attributes. Then it runs small physics tools. For the flood, it works out which low-lying areas would fill with water. For smoke from a stadium fire, it uses a standard plume formula and the wind speed to decide whether smoke goes straight up or bends south. For a sunset, it computes the real sun angle. For fog, it uses a formula for how fast contrast fades with distance.</li>
+<li><strong>Camera planning.</strong> Picks a route through the street-view or aerial photo network that keeps the event in view and stays close to real reference photos.</li>
+<li><strong>Simulation drafting</strong> (the big idea, next section).</li>
+<li><strong>Video generation.</strong> Hands everything to the world model.</li>
+</ol>
+<p>All modules write into one shared notebook the paper calls a <strong>SceneState</strong>: constraints, evidence, routes, chosen photos, drafts. If a later step fails, an earlier one can revise its part.</p>
+<p>The agent can also just answer questions (&quot;which building is tallest?&quot;) without making any video, or give you a tour (&quot;fly me to the Han River in Mapo, what landmarks are around?&quot;). For the Namsan flood it also reported numbers: about 2 square kilometers flood-prone, about 3,500 buildings at risk, about 1,750 with basements, and a rough upper-bound loss of 193 to 580 million dollars assuming about 0.7 m of water.</p>
+<p><strong>Analogy.</strong> Think of a film&#39;s location manager plus a VFX supervisor. Before anyone shoots, they check the real site&#39;s maps, figure out where the water would actually pool, pick the drone path, and mark up location photos showing exactly where the effects will go. The camera operator (the video model) then just has to shoot to the plan.</p>
+
+<h3 id="2-simulation-drafts-show-the-model-don-t-just-tell-it">2. Simulation drafts: show the model, don&#39;t just tell it</h3>
+<p>This is the paper&#39;s key idea. Instead of describing the event only in words, the agent <strong>edits the real reference photos</strong> so they already show the event at a few key moments. These edited photos are <strong>simulation drafts</strong>.</p>
+<p>Step by step, for &quot;a typhoon uproots a roadside tree&quot;:</p>
+<ol>
+<li>The agent builds one 3D event plan: which tree, where it falls, over what time stages.</li>
+<li>It projects that plan into each reference photo, producing a guide (for example, an outline of where the fallen tree should lie in that view). Because every photo gets its guide from the same 3D plan, the tree falls the same way from every angle.</li>
+<li>An off-the-shelf image editing AI follows the guide to produce Draft A (tree standing, bending), Draft B (tree falling), Draft C (tree across the road).</li>
+<li>The agent also writes a <strong>simulation caption</strong>: a structured description, in JSON (a tidy labeled list), of what happens in each time segment (&quot;0.0 to 2.4 s: the camera glides forward...&quot;).</li>
+<li>Checkers inspect every draft: did the viewpoint drift, is the edit the right size and place, did the editor just copy the input? A vision model (Gemma 4) answers yes or no questions about the content. Failed drafts get re-edited with a narrower region or clearer instruction, and if the problem is upstream (the site isn&#39;t visible in any photo), the agent changes the plan or camera route instead.</li>
+</ol>
+<p>Now the text and the pictures agree, so the conflict that broke SWM1 disappears. The drafts say <em>where</em> and <em>how big</em>; the caption says <em>what moves and when</em>; the video model supplies the in-between motion. The paper shows it isn&#39;t just blending keyframes: the generated tree actually bends, uproots and falls.</p>
+<p><strong>Analogy.</strong> It&#39;s a storyboard. A director who says &quot;make it look like a flood&quot; gets a random flood. A director who hands over three marked-up frames of the actual street at the start, middle and end gets the flood they meant.</p>
+
+<h3 id="3-one-model-from-the-sidewalk-to-300-meters-up">3. One model from the sidewalk to 300 meters up</h3>
+<p>SWM1 only knew street level. Floods, smoke plumes and city-wide damage are best seen from the air, so SWM2 had to learn to fly. Three problems, three fixes.</p>
+<p><strong>Not enough aerial video.</strong> NAVER has aerial panoramas, but they&#39;re sparse single shots, not flights. So the team built an <strong>interpolator</strong>: a model that, given two distant aerial photos, their depth and the planned camera path, generates the frames in between as if a drone flew it. They added simulated drone flights (the open CARLA-AIR simulator) and flythroughs of Seoul&#39;s public 3D city model. They also rendered each flight looking forward, panning sideways and tilting down, so the model learns turning separately from moving (they call this <strong>motion-view decoupling</strong>).</p>
+<p><strong>Street steps and sky steps are wildly different sizes.</strong> A car camera moves maybe a meter between frames; a drone at altitude moves far more. If you feed raw distances, the model either ignores small motions or panics at big ones. The fix, <strong>joint camera normalization</strong>, squashes distances on a log scale: small street-level steps stay nearly as they are, big aerial steps get compressed, and an extra &quot;height above ground&quot; number tells the model which world it&#39;s in. Analogy: a map app that zooms its scale bar so a walk and a flight both fit on screen.</p>
+<p><strong>Placing reference photos without perfect geometry.</strong> SWM1 relied on &quot;warping,&quot; physically reprojecting each reference photo into the target view using its estimated depth. That breaks when references are far away. SWM2 adds lighter signals that tell the model roughly where along the route each reference photo sits (by GPS) and which camera ray each patch of the photo lies on, so it can use a photo even when warping is unreliable.</p>
+<p>The video model itself is built on <strong>NVIDIA Cosmos 3</strong> (the 16 billion parameter Nano version), an open model released in May 2026 that pairs a reasoning half with a video half. The team kept the reasoning half frozen, fine-tuned the video half on 24 H100 GPUs, then <strong>distilled</strong> it (trained a faster student to imitate it) into a version that makes each 12-frame chunk in 4 steps at about 17 frames per second on a single H100, generating long videos chunk by chunk.</p>
+
+<h2 id="what-they-showed">What they showed</h2>
+<p><strong>Better real-city video, street and sky.</strong> On SWM1&#39;s street benchmarks (Busan and Ann Arbor, cities it wasn&#39;t trained on), SWM2 cut <strong>FVD</strong> (a standard score of how unrealistic generated video looks compared to real video; lower is better) from 511.8 to 372.2, a 27% improvement. On a new aerial benchmark of 20 flights, it cut camera error by 66% versus SWM1 and had the best realism scores of all the world models compared, including recent ones like Lyra 2.0 and SANA-WM. Rival models often drifted off the requested flight path or ignored the reference photos.</p>
+<p><strong>Scenarios actually happen.</strong> On 66 urban scenarios (collapses, landslides, explosions, floods, fog, snow), the share judged successful rose from <strong>31.8% for SWM1 with a text prompt to 83.3% for SWM2</strong> with drafts and captions. The world model was never trained on any disaster footage; the drafts carry the event.</p>
+<p><strong>Both ingredients matter.</strong> With neither draft nor caption, success was near zero but the original street was perfectly preserved (because nothing changed). Either one alone helped; together was best. A video editing model, Wan-Edit, kept the scene intact but rarely produced the event, a nice reminder that &quot;looks unchanged&quot; isn&#39;t the same as &quot;did the job.&quot;</p>
+<p><strong>Commercial models, even with help.</strong> The team gave Google&#39;s Gemini Omni 1.2 Flash, Luma Ray3.2 and Alibaba&#39;s HappyHorse 1.1 the same agent-made drafts and captions. They mostly produced the event but drifted in viewpoint and motion continuity, possibly because real street-view photos are taken at different times and those models expect tidy, matching inputs.</p>
+<p><strong>The pieces each earn their keep.</strong> Removing joint camera normalization roughly doubled FVD on aerial video (312 to 632) and raised camera error by about half. The check-and-repair loop beat a one-pass version on every criterion an AI judge scored, most of all on keeping the surrounding scene intact.</p>
+
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li><strong>Plausible is not the same as correct.</strong> The authors say this plainly: their tests measure whether the event appears, whether the city is preserved and whether the video is consistent, not whether a real flood would actually spread that way. Sun angles are checkable; flood extent, damage and collapse dynamics are not, because they depend on drainage, structural condition and human response. The damage numbers are explicitly rough upper bounds.</li>
+<li><strong>AI grading AI.</strong> Simulation success and many quality scores come from AI critics (Gemma 4, Gemini, tracking and feature models), not human experts or real historical events.</li>
+<li><strong>Stale data.</strong> Photos and records age as buildings and roads change. Retrieval at generation time helps, since you can update the database without retraining.</li>
+<li><strong>Popping cars.</strong> Vehicles sometimes appear or vanish abruptly, because street-view photos are spaced by distance, not time, so neighboring photos can be minutes apart.</li>
+<li><strong>Hard to reproduce.</strong> The 1.26 million panoramas and the city 3D renderings came from NAVER&#39;s map service under research permission. Outside groups can&#39;t rebuild this for their own city without similar data.</li>
+<li><strong>Heavy compute.</strong> Training used 24 H100s, and even the fast version needs a data-center GPU.</li>
+</ul>
+
+<h2 id="where-this-is-today">Where this is today</h2>
+<h3 id="how-it-is-used">How it IS used</h3>
+<ul>
+<li><strong>The first Seoul World Model is a published research system.</strong> It appeared on arXiv in March 2026, and NAVER&#39;s August 2026 press release, which lists it among the team&#39;s accepted conference papers, names possible uses in map-based virtual exploration, digital twins, autonomous driving and robot simulation. It describes it as research, not a shipped product. SWM2 is one day old and is also research.</li>
+<li><strong>NAVER already sells city digital twins.</strong> A <strong>digital twin</strong> is a detailed, data-backed 3D copy of a real place used for planning and operations. In August 2026 Saudi Arabia&#39;s Digital Government Authority adopted NAVER&#39;s cloud digital twin platform as the national standard for local governments, after NAVER built systems for Mecca, Medina and Jeddah covering over 920,000 buildings. That&#39;s the business SWM2 could plug into, though no report says it does today.</li>
+<li><strong>The backbone is widely used.</strong> NVIDIA&#39;s Cosmos 3, launched May 31, 2026, is an open model used by robotics companies (Agile Robots, Doosan Robotics, LG, Samsung, Skild AI), Li Auto for self-driving, and video AI companies such as Runway, LTX and Black Forest Labs in NVIDIA&#39;s Cosmos Coalition, mainly for generating synthetic training video. SWM2 is an example of a lab customizing it for one real city.</li>
+<li><strong>Interactive world models reached consumers, but for imaginary places.</strong> Google&#39;s Project Genie, built on Genie 3, opened to US Google AI Ultra subscribers in January 2026, letting people generate and explore worlds from text or images, with 60-second sessions and no promise of real-world physics or real locations.</li>
+</ul>
+
+<h3 id="how-it-isn-t-used">How it ISN&#39;T used</h3>
+<ul>
+<li><strong>Real disaster planning still uses physics models and forecasts, not generated video.</strong> Google&#39;s urban flash flood model (March 2026) predicts flash-flood risk for cities up to 24 hours ahead using a forecasting network on weather and terrain data; it produces risk maps, not footage. Agencies trust hydraulic and statistical simulators because they can be validated. SWM2&#39;s own authors suggest future benchmarks should be checked against those simulators or real past events.</li>
+<li><strong>Pure &quot;imagine the whole city&quot; world models.</strong> The SWM line is a reaction against video models that hallucinate everything beyond the first frame. For real places, retrieval-grounded generation is replacing that approach in research.</li>
+<li><strong>Text-only control of events.</strong> SWM2&#39;s result (32% to 83%) is a strong argument that typing a scenario into a video model isn&#39;t enough; visual drafts are becoming the control channel.</li>
+</ul>
+
+<h3 id="lineage">Lineage</h3>
+<p>NeRF and Gaussian splatting rebuild one real scene (2020 to 2023) -&gt; video world models like Genie and Cosmos imagine whole worlds (2024 to 2026) -&gt; SWM1 grounds video in a million real street photos (March 2026) -&gt; SWM2 adds an agent, physics tools, edited drafts and the sky (December 2026) -&gt; next, likely: &quot;living&quot; city digital twins you can ask what-if questions in plain language.</p>
+
+<h2 id="why-it-matters-for-brendan">Why it matters for Brendan</h2>
+<p><strong>Standard Physics.</strong> Your app scans a space and checks it for ADA accessibility. SWM2&#39;s architecture is a clean template for the next step: measure the real geometry, compute the rule-based answer with ordinary math outside the AI (is this doorway wide enough, is this ramp too steep), and only then use generative AI to <em>show</em> the result, like a video of a wheelchair user&#39;s route with the problem spots marked, or a &quot;what if we widened this door&quot; preview drawn onto the real scan. The key lesson is the division of labor: the numbers come from measurement and code, and the generative model is only trusted to visualize a plan it has been handed, never to decide whether something is compliant. The paper&#39;s own limitation (plausible is not the same as correct) is exactly the line you&#39;d want to hold.</p>
+<p><strong>Filmmaking and generative video.</strong> The simulation draft is, almost literally, a storyboard painted over real location photos, plus a shot list in JSON. If you&#39;re making a short with a flood, a fire or a collapse at a real place, this is what AI-assisted previs is turning into: describe the event, let an agent pick the drone path and mark up the frames, and get a grounded rough cut. It also tells you how to prompt any video model better today: give it marked-up keyframes and a timed description, not just a sentence.</p>
+<p><strong>AR/XR.</strong> Ground-to-sky consistency in one model, anchored to real GPS, is the kind of capability a location-based AR experience would want: look at a real street through glasses and see a believable &quot;what if&quot; overlaid. Today it needs a data-center GPU and a city&#39;s worth of photos, so treat it as a direction rather than something to build on yet.</p>
+
+<h2 id="key-terms">Key terms</h2>
+<dl class="definitions grid gap-3"><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">World model</dt><dd class="mt-3 [&>*+*]:mt-3"><p>An AI that predicts how a place will look as events happen and the camera moves, here as video.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Simulation draft</dt><dd class="mt-3 [&>*+*]:mt-3"><p>Real reference photos edited by the agent to show the event at a few key moments, used as visual instructions for the video model.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Multimodal RAG</dt><dd class="mt-3 [&>*+*]:mt-3"><p>Looking up several kinds of data (photos, terrain, building records, maps) before generating, so the output is grounded in facts.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">FVD (Fréchet Video Distance)</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A standard score of how different generated video looks from real video; lower is better.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Digital twin</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A detailed, data-backed virtual copy of a real place used for planning, monitoring and simulation.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Distillation</dt><dd class="mt-3 [&>*+*]:mt-3"><p>Training a smaller or faster &quot;student&quot; model to imitate a slow &quot;teacher,&quot; here to make video fast enough to stream.</p>
+</dd></div></dl>
+<h2 id="if-you-only-have-10-more-minutes">If you only have 10 more minutes</h2>
+<p>Open the <strong>project page</strong> and watch the agent walkthroughs (they show the plans and generated videos side by side). Then in the paper read <strong>Figure 2</strong> (the five modules on the Namsan flood example), <strong>Section 3.2</strong> (the agentic simulator and drafts) and <strong>Figure 6d</strong> (the falling tree, showing drafts versus generated motion). Read <strong>Appendix H</strong> for the honest limitations. Skip Section 3.3&#39;s architecture and distillation details and the big metrics table unless you care about video model engineering.</p>
+
+<h2 id="one-question-to-think-about">One question to think about</h2>
+<p>A video of your neighborhood flooding, generated from real photos and real elevation data, will feel completely convincing to a city council or a homeowner, even though the paper&#39;s authors admit it shows what&#39;s <em>plausible</em>, not what&#39;s <em>correct</em>. If tools like this get used for planning or insurance, what should a generated &quot;what if&quot; video be required to show on screen, so people know which parts were measured, which were calculated, and which were imagined?</p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.05086">Seoul World Model 2: Agentic Simulation of a Real City from Ground to Sky (arXiv 2612.05086)</a></li>
+<li><a href="https://seoul-world-model-2.github.io/">Seoul World Model 2 project page</a></li>
+<li><a href="https://arxiv.org/abs/2603.15583">Seoul World Model (SWM1) paper, arXiv 2603.15583</a></li>
+<li><a href="https://the-decoder.com/navers-seoul-world-model-uses-actual-street-view-data-to-stop-ai-from-hallucinating-entire-cities/">The Decoder: Naver&#39;s Seoul World Model uses actual Street View data</a></li>
+<li><a href="https://navercorp.com/en/media/pressReleasesDetail?seq=10034622">NAVER press release on ECCV 2026 papers, including Seoul World Model</a></li>
+<li><a href="https://www.koreatimes.co.kr/business/tech-science/20260820/naver-wins-saudi-approval-for-national-digital-twin-platform">Korea Times: Naver wins Saudi approval for national digital twin platform</a></li>
+<li><a href="https://nvidianews.nvidia.com/news/nvidia-launches-cosmos-3-the-open-frontier-foundation-model-for-physical-ai">NVIDIA launches Cosmos 3</a></li>
+<li><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/project-genie/">Google: Project Genie</a></li>
+<li><a href="https://research.google/blog/protecting-cities-with-ai-driven-flash-flood-forecasting/">Google Research: Protecting cities with AI-driven flash flood forecasting</a></li>
+</ul>
+
+</div>
+</article>
+<nav aria-label="More papers" class="mt-20 grid gap-3 sm:grid-cols-2">
+<a href="/papers/day/70/" class="group rounded-card bg-surface-raised p-5 shadow-lift transition-colors hover:bg-line">
+<span class="inline-flex items-center gap-1.5 text-meta text-text-muted"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 transition-transform group-hover:-translate-x-0.5"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg> Day 70</span>
+<span class="mt-1 block font-semibold">Freehand (the best agent harness is the one that decides the least)</span>
+</a>
+
+</nav>
+</main>
+</body>
+</html>
