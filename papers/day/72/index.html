@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" class="antialiased">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1117">
+<title>Day 72: Agentic Geometric Perception</title>
+<meta name="description" content="Instead of running the same 3D vision model the same way on every photo or video, NVIDIA hands an off-the-shelf coding agent (Codex or Claude Code) a toolbox of existing vision models and lets it write a custom program for each input, and that simple change beats the best existing method in 15 of 16 benchmark settings, by up to 5.8 times on hard cases like glass and reflections.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/papers/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/papers/assets/papers.css">
+</head>
+<body class="min-h-dvh bg-surface font-sans text-text">
+<main class="mx-auto max-w-5xl px-4 pb-24 pt-8 sm:px-8">
+<a href="/papers/" class="inline-flex items-center gap-2 rounded-md py-2 text-meta font-semibold text-text-muted transition-colors hover:text-text">
+<span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span>All papers
+</a>
+<div class="mt-4">
+<div class="relative aspect-[16/10] overflow-hidden rounded-card bg-surface-sunken shadow-lift sm:aspect-[3/1]">
+  <div aria-hidden="true" class="grid-paper absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_85%)]"></div>
+  <div class="absolute inset-x-0 top-[50%] sm:top-[56%]">
+    <span class="absolute h-px bg-text-muted/35" style="left:7%;width:18.02%"></span><span class="absolute h-px bg-text-muted/35" style="left:26.82%;width:66.18%"></span>
+    <span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:7%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:18.35%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:34.3%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:38.5%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:42.69%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:46.88%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:55.27%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:59.46%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:67.84%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:72.04%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:76.23%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:80.42%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:93%"></span>
+    <span class="absolute -translate-x-1/2 -translate-y-1/2 scale-[2.25]" style="left:93%"><span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span></span>
+    <span class="absolute bottom-5 text-title tabular-nums -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-2" style="left:7%">1950</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-1/2" style="left:25.92%">2010</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+  </div>
+  
+</div>
+</div>
+<article class="mx-auto mt-10 max-w-[68ch]">
+<h1 class="text-title">Agentic Geometric Perception</h1>
+<dl class="mt-6 grid grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-4"><div><dt class="text-meta text-text-muted">Day</dt><dd class="text-meta font-semibold">72</dd></div><div><dt class="text-meta text-text-muted">Authors</dt><dd class="text-meta font-semibold">Seokju Cho, Chan Hee Song, Abhishek Badki, Hang Su, Bowen Wen, Ryo Hachiuma, Byung-Kwan Lee, Siyi Chen, Valts Blukis, Chiao-An Yang, Sifei Liu, Stan Birchfield, Jan Kautz, Seungryong Kim, Yu-Chiang Frank Wang, Min-Hung Chen (NVIDIA, University of Michigan, Purdue University, KAIST)</dd></div><div><dt class="text-meta text-text-muted">Year</dt><dd class="text-meta font-semibold">2026</dd></div><div><dt class="text-meta text-text-muted">Track</dt><dd class="text-meta font-semibold">Frontier</dd></div></dl>
+<a href="https://arxiv.org/abs/2612.06322" class="mt-8 inline-flex items-center gap-2 rounded-lg bg-surface-raised px-4 py-2.5 font-semibold shadow-lift transition-colors hover:bg-line">
+<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 text-accent"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg>Read the paper
+</a>
+<p class="mt-10 text-lead text-accent">Instead of running the same 3D vision model the same way on every photo or video, NVIDIA hands an off-the-shelf coding agent (Codex or Claude Code) a toolbox of existing vision models and lets it write a custom program for each input, and that simple change beats the best existing method in 15 of 16 benchmark settings, by up to 5.8 times on hard cases like glass and reflections.</p>
+<div class="notes mt-10">
+<h2 id="tl-dr">TL;DR</h2>
+<p>Every 3D vision tool today follows a recipe decided in advance: same model, same steps, every input. This paper lets an AI coding agent look at each photo or video, pick which vision models to call, write its own geometry code, check its own work, and change strategy when something looks wrong. With no special training and a deliberately bare-bones prompt, that agent beats the best published method in 15 of 16 test settings, and by huge margins on the weird cases (glass, raindrops on the lens, photos with nothing in common) where fixed recipes quietly fail.</p>
+
+<h2 id="what-it-builds-on">What it builds on</h2>
+<p>From the foundations track: <strong>Chain-of-Thought (Day 17)</strong> showed that letting a model &quot;think longer&quot; at answer time makes it smarter; this paper spends that extra thinking on vision. <strong>ReAct (Day 18)</strong> is the try, observe, adjust loop the agent runs. <strong>NeRF (Day 13)</strong> and <strong>3D Gaussian Splatting (Day 20)</strong> are among the tasks being tested (making new views of a scene), and the <strong>Transformer (Day 9)</strong> is the backbone of every tool in the box.</p>
+<p>From the frontier track: <strong>π^4 (Day 57)</strong> and <strong>Depth Pro 2 (Day 59)</strong> are exactly the kind of one-shot 3D models this paper treats as tools rather than final answers. <strong>ForceHarness (Day 60)</strong> wrapped a frozen model in tools to give it a sense of touch; this does the same for 3D sight. <strong>Freehand (Day 70)</strong> argued that the best agent setup is the one that decides the least, and this paper is a clean test of that idea: the prompt contains no strategy at all. <strong>3DCodeVerse (Day 26)</strong> used code to build 3D worlds; here code is used to <em>measure</em> them.</p>
+
+<h2 id="the-world-before-this-paper">The world before this paper</h2>
+<p><strong>Geometric perception</strong> means recovering 3D facts from 2D pictures: how far away is that wall, which way did the camera turn, where did this point on a car move to in the next frame, exactly how is this object oriented in space. It powers robots, self-driving cars, AR headsets and visual effects. Over the last two years the field moved to big <strong>feed-forward</strong> models such as VGGT (Oxford and Meta) and MoGe (Microsoft), which take images in and spit out 3D in one fast pass. The older alternative, <strong>test-time optimization</strong>, tweaks numbers for each input until they best fit a formula decided ahead of time (this is how classic structure-from-motion and SLAM work). Both share a hidden weakness: the procedure is fixed. If an input breaks the procedure&#39;s assumptions (a glass door, a lens covered in rain, two photos that share almost no visible content), the model doesn&#39;t know it failed. It just confidently returns a wrong answer, and nothing in the pipeline can decide &quot;this isn&#39;t working, let me try a different kind of evidence.&quot;</p>
+
+<h2 id="core-ideas">Core ideas</h2>
+<p><strong>Some terms first.</strong></p>
+<ul>
+<li><strong>Inference procedure</strong>: the exact sequence of steps a system follows to turn an input into an answer.</li>
+<li><strong>Feed-forward model</strong>: a neural network that produces its answer in a single pass, with no checking or revising.</li>
+<li><strong>Coding agent</strong>: an AI (here, Codex or Claude Code) that writes code, runs it, looks at the results and keeps going until it&#39;s done.</li>
+<li><strong>Tool</strong>: an existing program the agent can call, here mostly published vision models.</li>
+<li><strong>Test-time compute</strong>: extra computation spent while answering a specific question, instead of during training.</li>
+</ul>
+
+<h3 id="1-search-over-the-recipe-not-just-the-numbers">1. Search over the recipe, not just the numbers</h3>
+<p>The paper&#39;s central move is a reframing. Old approaches ask: &quot;Given my fixed recipe, what are the best numbers?&quot; This paper asks: &quot;For <em>this particular</em> photo, what&#39;s the best recipe?&quot;</p>
+<p>Concretely, the agent&#39;s output is a <strong>program written for one input</strong>. For an input x, it writes some code, runs it, looks at what came back (numbers, plots, images it rendered), and decides the next bit of code. The final program is just the record of everything it ran before it committed to an answer. Two things become flexible that used to be locked:</p>
+<ol>
+<li><strong>Which evidence to use.</strong> It can call any tool, combine several, transform the image (brighten it, crop it, mask out a moving person), or ignore a tool&#39;s output entirely.</li>
+<li><strong>How to tell if an answer is right.</strong> Instead of one fixed scoring formula, it picks a check that makes sense for this input: do two independent tools agree, does the geometry hang together, or does a rendering of my guess actually line up with the photo?</li>
+</ol>
+<p><strong>Analogy.</strong> A fixed pipeline is a vending machine: same button, same snack, even when the coil is jammed. This agent is a good handyman who arrives with a toolbox: looks at the job, picks tools, tries something, steps back to check if it&#39;s level, and switches approach if the first one didn&#39;t hold.</p>
+
+<h3 id="2-a-deliberately-minimal-setup">2. A deliberately minimal setup</h3>
+<p>To prove the <em>idea</em> works, rather than clever prompt engineering, the authors kept the harness (the environment around the agent) as plain as possible, and the same across all 12 tasks.</p>
+<ol>
+<li><strong>Fresh sealed box per input.</strong> Each photo or video gets its own isolated container with one high-end GPU, no internet and web search disabled, so the agent can&#39;t look anything up or peek at answers.</li>
+<li><strong>A short task description.</strong> It says what the input is, what format the answer must be in, how it will be scored, which tools exist and the time budget. It contains no examples and no hints about strategy, beyond telling the agent to do its best.</li>
+<li><strong>A shared toolbox.</strong> About a dozen published models: VGGT-Ω for multi-view 3D, MoGe-3 for single-image geometry, GeoCalib for camera calibration, DPV-SLAM for camera tracking, CoTracker3 and AllTracker for following points, FoundationStereo for stereo depth, LightGlue for matching features, SAM 3 for cutting out objects, SAM 3D Body for human bodies, MediaPipe for hands, plus Blender for rendering, COLMAP and normal Python science libraries.</li>
+<li><strong>A time limit.</strong> 60 minutes for image tasks, 90 for video, three hours for the slowest tasks. When time runs out, whatever answer the agent has saved is scored.</li>
+</ol>
+
+<h3 id="walkthrough-the-glass-bus-shelter">Walkthrough: the glass bus shelter</h3>
+<details class="walkthrough group">
+<summary class="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-md py-1 text-meta font-semibold text-accent [&::-webkit-details-marker]:hidden"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-3.5 transition-transform duration-200 group-open:rotate-90"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg><span class="group-open:hidden">Walk through it</span><span class="hidden group-open:inline">Hide the walkthrough</span></summary>
+<div class="mt-3 [&>*+*]:mt-4"><p>This is one of the paper&#39;s showcase examples (Figure 3), and it shows the whole idea in four steps.</p>
+<ol>
+<li><strong>The input.</strong> Two photos from a stereo camera (two lenses side by side, like eyes), taken through the glass panes of a bus shelter. The task: say how far away every pixel is.</li>
+<li><strong>What fixed tools do.</strong> The stereo model looks straight through the glass and reports the depth of the street <em>behind</em> it. To a measuring system, the glass doesn&#39;t exist. The best existing method is off by about 21 pixels on average.</li>
+<li><strong>What the agent does.</strong> It notices the problem, cuts out the glass panes with a segmentation model, and measures the metal frame edges that hold the glass. Frames are solid, so stereo matching works on them.</li>
+<li><strong>The answer.</strong> It fits flat surfaces to those frame edges and fills each pane with its fitted surface. Error drops from 21.2 pixels to 0.16.</li>
+</ol>
+<p>Nobody told it &quot;glass is held in frames.&quot; It reasoned that out for this one photo. The same pattern repeats elsewhere: two photos of a site with almost nothing in common, where the best model was 66 degrees off, so the agent used the crosses on two roofs and the direction a sundial wall faces to get within 2.8 degrees. A golf club in a dark head-camera image, where every existing tool scored zero: the agent brightened the image and projected the club&#39;s 3D model onto it to check its guess.</p>
+</div>
+</details>
+<h3 id="3-mixing-tools-built-for-other-jobs">3. Mixing tools built for other jobs</h3>
+<p>When the authors counted which tools the agent called (Figure 7), it constantly borrowed tools meant for <em>different</em> tasks and glued them together with classic geometry it wrote itself. It used a camera-calibration model in almost every relative-rotation and depth session, a stereo model in every view-synthesis session, a point tracker in over half the optical-flow sessions, and a hand-landmark model when tracking points in first-person video. Every camera-tracking session included textbook techniques it coded on the spot (bundle adjustment, RANSAC, PnP).</p>
+<p>For single-image depth, it solved the &quot;how big is anything?&quot; problem by finding <strong>objects of standard size</strong> in the photo and using them as a ruler.</p>
+<p><strong>Why it matters.</strong> Research has carved 3D vision into separate tasks, each with its own model. The agent ignores those borders. The authors suggest that the recipes it discovers could guide how future models are designed.</p>
+
+<h2 id="what-they-showed">What they showed</h2>
+<p><strong>Headline.</strong> Across 12 tasks and 16 benchmark settings, chosen on purpose because existing methods still do poorly on them:</p>
+<ul>
+<li><strong>Claude Code with Claude Opus 5.5</strong> beat the strongest existing method in <strong>all 16</strong>.</li>
+<li><strong>Codex with GPT-6 Astra</strong> won <strong>15 of 16</strong>, and was usually the most accurate overall.</li>
+<li><strong>Gemini 4 Argon</strong> won 14. The open-weight <strong>Kimi K3.1</strong> won only 5, so the approach depends heavily on how strong the underlying model&#39;s reasoning is.</li>
+</ul>
+<p><strong>Biggest wins</strong> (GPT-6 Astra) were on transparent and reflective objects: optical flow error fell from 12.77 to 2.21 pixels (<strong>5.8 times better</strong>) and stereo error from 4.29 to 0.87 (4.9 times). Object pose without bounding boxes doubled (34.4 to 70.8). Estimating a zooming camera&#39;s focal length went from 41.3% to 68.3% correct. Camera-tracking error fell from 22.8 to 13.5 cm. Gains in making new views of a scene were small but real (about 1 dB).</p>
+<p><strong>It isn&#39;t just picking the best tool.</strong> They built an &quot;oracle&quot;: for every single sample, cheat with the true answer and choose whichever of the top three existing methods did best. The agent still beat that cheating oracle in 12 of 15 settings. So it&#39;s producing answers no existing tool produced.</p>
+<p><strong>It isn&#39;t just a better fixed recipe.</strong> They let the agent write one program per task from ten examples, then froze it and ran it on new inputs. That frozen program beat existing methods in 11 of 15 settings (a nice result on its own), but the adapt-per-input agent beat the frozen program in 13 of 15. The adapting is what matters most.</p>
+<p><strong>It isn&#39;t just the language model.</strong> Asked to answer directly from the images with no tools and no code, GPT-6 Astra lost to existing methods on 6 of 7 tasks it could try. But with code and <em>no</em> vision models at all, just math libraries, the agent still beat existing methods almost everywhere. The vision tools add more on top, enormously for human motion (error tripled without the body model).</p>
+<p><strong>Effort helps but isn&#39;t required.</strong> Even at the lowest reasoning setting, the agent beat existing methods on nearly every benchmark.</p>
+
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li><strong>It&#39;s slow and expensive.</strong> Existing methods take a fraction of a second to a few seconds per sample. The agent takes minutes to tens of minutes (median around 7 to 50 minutes depending on task) and reads roughly 1 to 8 million tokens per sample, on a dedicated top-end GPU. Not real-time, not on a phone.</li>
+<li><strong>It can only fix what it can check.</strong> On single-image depth, the agent barely helped (and with GPT-6 Astra got slightly worse on one benchmark). One image gives few independent clues, so it rescaled answers that were already correct. All five failure cases shown in the appendix share this root: the agent trusted a check that looked convincing but didn&#39;t actually measure correctness (for example, a scene that &quot;looked&quot; more square but had the wrong overall scale).</li>
+<li><strong>Small test sets.</strong> Every sample needs a full agent session, so large benchmarks were tested on subsets (often 30 to 100 samples). Results are strong and consistent, but the margins on each benchmark come with real uncertainty.</li>
+<li><strong>Depends on frontier, closed models.</strong> The open-weight model fell well short, so for now this works best with the most expensive proprietary models.</li>
+<li><strong>Brand new.</strong> Posted December 3, 2026, not yet peer reviewed, and no one outside NVIDIA has reproduced it yet.</li>
+</ul>
+
+<h2 id="where-this-is-today">Where this is today</h2>
+<h3 id="how-it-is-used">How it IS used</h3>
+<ul>
+<li><strong>The method itself is days old.</strong> The code is public on NVIDIA&#39;s GitHub under the SpatialClaw project. I found no products using it yet, and the authors themselves position it as a research tool, not something to ship as-is.</li>
+<li><strong>Its most realistic near-term use is as a teacher.</strong> The authors suggest running the agent offline on hard images to produce very accurate answers (&quot;pseudo-labels&quot;), then training fast models on them. That teacher-student pattern is already standard: Depth Anything V2, one of the most widely used depth models, was trained by having a big teacher label 62 million real images for a smaller student. An agent is a new, slower, smarter teacher.</li>
+<li><strong>Every ingredient is in real use.</strong> VGGT (CVPR 2025 best paper) is a go-to open model for turning photos into 3D, and NVIDIA&#39;s own VGG-T³ (CVPR 2026) makes that kind of reconstruction scale to thousands of photos. FoundationStereo, one of the tools here, ships in NVIDIA&#39;s Isaac ROS robotics software for robot depth sensing. The agents are the same Codex and Claude Code developers use daily.</li>
+<li><strong>Sibling work.</strong> NVIDIA&#39;s SpatialClaw (NeurIPS 2026) uses a similar agent setup to answer spatial <em>questions</em> in words. This paper goes further by producing precise numbers: poses, depths, tracks.</li>
+</ul>
+
+<h3 id="how-it-isn-t-used">How it ISN&#39;T used</h3>
+<ul>
+<li><strong>Not replacing fast models.</strong> The authors are explicit: for routine inputs, feed-forward models stay the right choice. Apple&#39;s RoomPlan, which turns an iPhone LiDAR scan into a measured floor plan in real time, is a fixed pipeline, and that&#39;s still what consumer scanning looks like.</li>
+<li><strong>Pick-the-best-expert routers look outdated.</strong> Several recent systems train a router to choose among frozen depth or pose models. The paper shows such selection is capped by the oracle, which the agent beats, so composing tools freely seems to beat choosing among them.</li>
+<li><strong>Older &quot;visual programming&quot;</strong> (VisProg in 2022, ViperGPT in 2023) had a language model write one program calling vision tools to answer questions about images. It mostly produced text answers and ran each program once. This paper&#39;s agent runs, looks, and revises many times, and outputs precise geometry.</li>
+</ul>
+
+<h3 id="lineage">Lineage</h3>
+<p>Hand-built geometry pipelines (structure-from-motion, SLAM) -&gt; one-shot 3D foundation models (VGGT, MoGe, Depth Pro) -&gt; VisProg and ViperGPT (language models writing code around vision tools) -&gt; <strong>an agent that writes, tests and revises a 3D program for each input (this paper)</strong> -&gt; likely next: agent answers used to train faster models, and hybrid systems that only call the agent when a fast model looks unsure.</p>
+
+<h2 id="why-it-matters-for-brendan">Why it matters for Brendan</h2>
+<p><strong>Standard Physics.</strong> This is the most direct connection in weeks. Your product scans a space with a phone and checks it against ADA rules, which means you need trustworthy <em>measurements</em> (door widths, ramp slopes, counter heights, turning space), not just a pretty 3D model. Three ideas transfer straight over. First, the hard cases this paper attacks are exactly what trips up phone scans of real buildings: glass doors and storefronts, mirrors, shiny floors, cluttered rooms. Second, the agent&#39;s trick of setting scale from <strong>objects of standard size</strong> is a real technique you could use as a cross-check on LiDAR (electrical outlet plates, standard door hardware, a sheet of paper). Third, the authors&#39; proposed hybrid is a sensible product architecture: run the fast on-device pipeline for every room, and when a check fails (two measurements disagree, a glass surface is detected, a doorway sits right at the legal limit), send that one room to a slower agentic pass in the cloud before you issue a compliance verdict. The paper&#39;s main warning matters most for you: the agent fails when it can&#39;t verify its answer. An accessibility report has legal weight, so you&#39;d want every measurement to say which evidence it came from and how it was checked.</p>
+<p><strong>Filmmaking and VFX.</strong> Several of these tasks are, in film language, <strong>matchmoving</strong>: recovering exactly how the real camera moved, and what its lens was doing, so CG can be added to live footage. The paper&#39;s camera-intrinsics test uses videos where the focal length changes (zooms), a classic matchmove headache, and the agent improved accuracy from 41% to 68%. Its dynamic view synthesis tests (new camera angles of a moving scene) also connect to your interest in generative video. A tool that spends ten minutes per shot to nail a camera solve is slow for a chatbot but fast for a VFX pipeline.</p>
+<p><strong>Robotics and XR.</strong> Robots and AR headsets need exactly these outputs (where am I, where is that object, how is it oriented). The realistic path is the teacher idea: agents label the hard cases offline, and the fast models on the device get better.</p>
+
+<h2 id="key-terms">Key terms</h2>
+<dl class="definitions grid gap-3"><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Geometric perception</dt><dd class="mt-3 [&>*+*]:mt-3"><p>Recovering 3D shape, distance and motion from 2D images or video.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Feed-forward model</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A network that answers in one fast pass, with no checking or revision.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Test-time optimization</dt><dd class="mt-3 [&>*+*]:mt-3"><p>Fitting numbers to each input by minimizing an error formula chosen in advance.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Test-time compute</dt><dd class="mt-3 [&>*+*]:mt-3"><p>Spending extra computation while answering a specific input, rather than during training.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Oracle</dt><dd class="mt-3 [&>*+*]:mt-3"><p>An unfair baseline that uses the true answer to pick the best option per sample, used to show an upper limit for &quot;just choose a tool.&quot;</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Pseudo-label</dt><dd class="mt-3 [&>*+*]:mt-3"><p>An answer produced by a strong but slow system, used as training data for a faster model.</p>
+</dd></div></dl>
+<h2 id="if-you-only-have-10-more-minutes">If you only have 10 more minutes</h2>
+<p>Look at the <strong>project page</strong> first; its diagrams and results table are clearer than the PDF. Then in the paper read <strong>Figure 3</strong> (four agent sessions: glass shelter, roof crosses, raindrop, golf club; this is the whole idea in pictures), <strong>Section 3.1</strong> (one page explaining the recipe-search framing) and <strong>Finding 2 in Section 5</strong> (when the agent&#39;s self-checks work and when they don&#39;t). Skip the giant results tables in Appendix E and the per-benchmark protocol details in Appendix B.</p>
+
+<h2 id="one-question-to-think-about">One question to think about</h2>
+<p>The agent beat every existing tool on glass and reflections, but on single-image depth it &quot;fixed&quot; answers that were already right, because it had no reliable way to check itself. If you deploy an agent like this where the answer matters (an accessibility verdict, a robot&#39;s grip, a VFX camera solve), how would you design the <em>checks</em> so that the system knows the difference between &quot;I verified this&quot; and &quot;this looks plausible to me,&quot; and how would you show that difference to the person relying on the answer?</p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.06322">Agentic Geometric Perception (arXiv 2612.06322)</a></li>
+<li><a href="https://agentic-geometric-perception.github.io">Agentic Geometric Perception project page</a></li>
+<li><a href="https://huggingface.co/papers/2612.06322">Agentic Geometric Perception on Hugging Face Daily Papers</a></li>
+<li><a href="https://trendoday.com/hugging-face/papers/2026/12/04">Hugging Face Daily Papers ranking for December 4, 2026 (Trendoday)</a></li>
+<li><a href="https://github.com/NVlabs/SpatialClaw/tree/main/agentic_geometric_perception">Code: NVlabs SpatialClaw repository, agentic_geometric_perception</a></li>
+<li><a href="https://research.nvidia.com/publication/2026-12_spatialclaw-rethinking-action-interface-agentic-spatial-reasoning">SpatialClaw: Rethinking Action Interface for Agentic Spatial Reasoning (NVIDIA Research)</a></li>
+<li><a href="https://vgg-t.github.io">VGGT: Visual Geometry Grounded Transformer project page</a></li>
+<li><a href="https://research.nvidia.com/labs/dvl/projects/vgg-ttt">VGG-T³: Offline Feed-Forward 3D Reconstruction at Scale (NVIDIA Research)</a></li>
+<li><a href="https://nvidia-isaac-ros.github.io/concepts/stereo_depth/foundationstereo/index.html">FoundationStereo in NVIDIA Isaac ROS</a></li>
+<li><a href="https://arxiv.org/abs/2406.09414">Depth Anything V2 (arXiv 2406.09414)</a></li>
+<li><a href="https://developer.apple.com/augmented-reality/roomplan">Apple RoomPlan</a></li>
+<li><a href="https://arxiv.org/pdf/2211.11559">Visual Programming (VisProg), arXiv 2211.11559</a></li>
+<li><a href="https://arxiv.org/abs/2303.08128">ViperGPT: Visual Inference via Python Execution for Reasoning (arXiv 2303.08128)</a></li>
+</ul>
+
+</div>
+</article>
+<nav aria-label="More papers" class="mt-20 grid gap-3 sm:grid-cols-2">
+<a href="/papers/day/71/" class="group rounded-card bg-surface-raised p-5 shadow-lift transition-colors hover:bg-line">
+<span class="inline-flex items-center gap-1.5 text-meta text-text-muted"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 transition-transform group-hover:-translate-x-0.5"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg> Day 71</span>
+<span class="mt-1 block font-semibold">Seoul World Model 2 (ask &quot;what if&quot; about a real city and watch it play out)</span>
+</a>
+
+</nav>
+</main>
+</body>
+</html>
