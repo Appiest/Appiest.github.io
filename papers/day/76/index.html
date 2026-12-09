@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en" class="antialiased">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1117">
+<title>Day 76: Listen, Speak, and Move: Controllable Whole-Body Conversational Interaction from Avatars to Humanoids</title>
+<meta name="description" content="LISMO bolts a body onto a frozen voice AI: four small motion models read the voice model&#39;s thinking and generate face, arm, hand and leg movement live, synced to its own speech, aware of whether it is talking or listening, and tunable with an activity slider, then run the motion on real humanoid robots.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/papers/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/papers/assets/papers.css">
+</head>
+<body class="min-h-dvh bg-surface font-sans text-text">
+<main class="mx-auto max-w-5xl px-4 pb-24 pt-8 sm:px-8">
+<a href="/papers/" class="inline-flex items-center gap-2 rounded-md py-2 text-meta font-semibold text-text-muted transition-colors hover:text-text">
+<span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span>All papers
+</a>
+<div class="mt-4">
+<div class="relative aspect-[16/10] overflow-hidden rounded-card bg-surface-sunken shadow-lift sm:aspect-[3/1]">
+  <div aria-hidden="true" class="grid-paper absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_85%)]"></div>
+  <div class="absolute inset-x-0 top-[50%] sm:top-[56%]">
+    <span class="absolute h-px bg-text-muted/35" style="left:7%;width:18.02%"></span><span class="absolute h-px bg-text-muted/35" style="left:26.82%;width:66.18%"></span>
+    <span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:7%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:18.35%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:34.3%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:38.5%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:42.69%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:46.88%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:55.27%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:59.46%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:67.84%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:72.04%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:76.23%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:80.42%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:93%"></span>
+    <span class="absolute -translate-x-1/2 -translate-y-1/2 scale-[2.25]" style="left:93%"><span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span></span>
+    <span class="absolute bottom-5 text-title tabular-nums -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-2" style="left:7%">1950</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-1/2" style="left:25.92%">2010</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+  </div>
+  
+</div>
+</div>
+<article class="mx-auto mt-10 max-w-[68ch]">
+<h1 class="text-title">Listen, Speak, and Move: Controllable Whole-Body Conversational Interaction from Avatars to Humanoids</h1>
+<dl class="mt-6 grid grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-4"><div><dt class="text-meta text-text-muted">Day</dt><dd class="text-meta font-semibold">76</dd></div><div><dt class="text-meta text-text-muted">Authors</dt><dd class="text-meta font-semibold">David D. Yuan, Juze Zhang, Heng Yu, Ali Sartaz Khan, Nihar Mudigonda, Logan Wang, Yue Zhao, Ehsan Adeli</dd></div><div><dt class="text-meta text-text-muted">Year</dt><dd class="text-meta font-semibold">2026</dd></div><div><dt class="text-meta text-text-muted">Track</dt><dd class="text-meta font-semibold">Frontier</dd></div></dl>
+<a href="https://arxiv.org/abs/2612.12202" class="mt-8 inline-flex items-center gap-2 rounded-lg bg-surface-raised px-4 py-2.5 font-semibold shadow-lift transition-colors hover:bg-line">
+<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 text-accent"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg>Read the paper
+</a>
+<p class="mt-10 text-lead text-accent">LISMO bolts a body onto a frozen voice AI: four small motion models read the voice model&#39;s thinking and generate face, arm, hand and leg movement live, synced to its own speech, aware of whether it is talking or listening, and tunable with an activity slider, then run the motion on real humanoid robots.</p>
+<div class="notes mt-10">
+<h2 id="tl-dr">TL;DR</h2>
+<p>Voice AI can now hold a great conversation, but give it a body and it stands there like a mannequin; LISMO adds a separate &quot;body brain&quot; that listens in on the voice model and moves the whole body in time with the talk, without changing a single word the voice model says.</p>
+
+<h2 id="what-it-builds-on">What it builds on</h2>
+<ul>
+<li><strong>Transformer (Day 9)</strong>: the attention mechanism is how the body models &quot;listen in&quot; on the voice model.</li>
+<li><strong>Diffusion (Day 12)</strong>: the motion is generated by rectified flow, a faster cousin of diffusion that turns noise into movement.</li>
+<li><strong>RT-2 (Day 21)</strong>: the dream of web-trained models driving robot bodies. LISMO drives the social side of a robot, not the grabbing side.</li>
+<li>Recent frontier days on voice: <strong>Full-duplex on a budget (Day 50)</strong> taught a frozen voice AI to listen while it talks, and <strong>Duo (Day 52)</strong> generated a talking face in real time. LISMO extends that to the whole body, and to robots.</li>
+</ul>
+
+<h2 id="the-world-before-this-paper">The world before this paper</h2>
+<p>Researchers had built &quot;co-speech gesture&quot; systems: give them a recording of someone talking and they generate matching hand waves and head nods. But most of these worked offline (they needed the whole audio clip first), only animated the speaker, and started every clip from a default standing pose. Live systems existed, but their motion tended to drift out of sync with speech. Meanwhile, the voice AIs people actually talk to had no body at all. Put one in a humanoid robot and you got a robot that talks fluently while frozen in place, or flails on a fixed loop. Nobody had a clean way to give an existing voice AI a live, believable body without retraining the voice AI itself.</p>
+
+<h2 id="core-ideas">Core ideas</h2>
+<h3 id="1-freeze-the-voice-and-let-the-body-eavesdrop">1. Freeze the voice, and let the body eavesdrop</h3>
+<p>A <strong>voice language model</strong> is an AI that takes in speech and replies in speech directly, without converting to text and back. LISMO takes one off the shelf (a write-up describes it as about 500 million parameters; the project page doesn&#39;t name it) and <strong>freezes</strong> it, meaning its internal settings are never changed during training.</p>
+<p>Next to it, LISMO adds four <strong>motion experts</strong>: small separate models, one each for the face, upper body, hands and lower body (a write-up puts each at about 184 million parameters). At every layer of the voice model, each expert can look at what the voice model is &quot;thinking.&quot; Technically, it reads the voice model&#39;s <strong>keys and values</strong>, the internal summaries a Transformer builds of everything it has heard so far.</p>
+<p>The key design choice is that this attention is <strong>one-way</strong>. The body reads the voice; the voice never reads the body. So the voice model&#39;s replies are exactly what they would have been without a body.</p>
+<p>Analogy: think of a sign-language interpreter standing beside a speaker. The interpreter follows every word and moves accordingly, but nothing the interpreter does changes what the speaker says. You can add or swap the interpreter without retraining the speaker.</p>
+<p>A nice side effect: if you say &quot;take a step back,&quot; the voice model already understands that sentence. Because the body reads the voice model&#39;s understanding, the instruction reaches the legs without a separate text system.</p>
+
+<h3 id="2-know-whether-you-are-talking-or-listening">2. Know whether you are talking or listening</h3>
+<p>People move very differently when talking versus listening. Speakers gesture to emphasize words. Listeners nod, shift and react.</p>
+<p>LISMO feeds two separate audio streams into the voice model: the agent&#39;s <strong>own</strong> speech and the <strong>partner&#39;s</strong> speech, each tagged as &quot;speaking&quot; or &quot;listening.&quot; While the agent speaks, the model hears its own voice; while it listens, it hears the other person. The motion experts therefore always know which role they are in.</p>
+<p>The paper reports that at the same activity setting, a speaker moves its upper body about 1.25 to 2 times as much as a listener. That&#39;s the kind of difference the role tags let the model learn.</p>
+
+<h3 id="3-voice-decides-when-to-move-a-slider-decides-how-much">3. Voice decides when to move; a slider decides how much</h3>
+<p>This is the paper&#39;s most interesting claim. The authors argue that speech tells you <strong>when</strong> to move (on a stressed word, at a pause) but says very little about <strong>how much</strong> a given person moves. Some people talk with their hands; others barely move. One write-up reports that loudness, pitch and speaking speed explain under 4% of the variation in how much people move in a 4-second window.</p>
+<p>So LISMO adds an <strong>activity level</strong>, a number from 0 to 1, computed automatically from motion data with no human labels needed. You can set it per body region (calm face, animated hands) or measure it from a clip of a real person so the avatar copies their style. Changing the upper-body value leaves face, hands and legs alone.</p>
+<p>Analogy: the voice is the music, and the activity slider is the dancer&#39;s energy level. The same song can be danced big or small, but the beats land in the same places.</p>
+
+<h3 id="4-never-take-a-move-back">4. Never take a move back</h3>
+<p>Motion is generated in <strong>4-second chunks</strong>. Within each chunk, LISMO uses <strong>rectified flow</strong>: start with random noise and, in a set number of steps (about 20, per a write-up), straighten it into a smooth motion. Each chunk is <strong>block-causal</strong>, which means it can depend on the past but not the future.</p>
+<p>Crucially, once a frame is emitted it is final. A screen avatar could quietly revise its last half-second, but a robot arm has already moved. The model also carries the end of the previous chunk forward so the seams are smooth: one write-up reports a jerkiness ratio at chunk boundaries of 1.14 with this trick versus 12.17 without. And it continues from whatever pose the body is actually in, including sitting, rather than snapping back to a default standing pose.</p>
+<p>It runs about 5 times faster than real time, leaving headroom for a live robot.</p>
+
+<h3 id="worked-example-a-12-second-exchange">Worked example: a 12-second exchange</h3>
+<details class="walkthrough group">
+<summary class="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-md py-1 text-meta font-semibold text-accent [&::-webkit-details-marker]:hidden"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-3.5 transition-transform duration-200 group-open:rotate-90"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg><span class="group-open:hidden">Walk through it</span><span class="hidden group-open:inline">Hide the walkthrough</span></summary>
+<div class="mt-3 [&>*+*]:mt-4"><ol>
+<li><strong>Seconds 0 to 4.</strong> You say, &quot;So what&#39;s your favorite city?&quot; The partner stream is active and tagged &quot;listening.&quot; The face expert produces attentive eye contact, and the upper body leans slightly in. Activity is set to 0.3, so movement is subtle.</li>
+<li><strong>Seconds 4 to 8.</strong> The voice model answers, &quot;Oh, definitely Tokyo, the trains alone...&quot; Now its own speech is tagged &quot;speaking.&quot; The upper-body expert reads the voice model&#39;s internals, sees emphasis on &quot;definitely&quot; and &quot;trains,&quot; and times hand gestures to those words. Same 0.3 activity, but bigger motion, because speakers move more.</li>
+<li><strong>Seconds 8 to 12.</strong> You interrupt: &quot;Hey, can you step back a bit?&quot; The voice model understands the request, the lower-body expert reads that understanding, and the legs take a step back while the face stays engaged. The new chunk starts from exactly where the last one ended, so there&#39;s no jump.</li>
+</ol>
+</div>
+</details>
+<h2 id="what-they-showed">What they showed</h2>
+<p><strong>Better, more natural motion.</strong> They compared against three released systems (ConvoFusion, Meta&#39;s Audio2Photoreal and MIBURI) on held-out conversations from three datasets (BEAT2, Embody3D and Meta&#39;s Seamless Interaction). The main score is a <strong>Fréchet distance</strong>, which measures how different the overall statistics of generated motion are from real human motion; lower is better. On upper-body motion LISMO scored 6.0 versus 14.0 for the best baseline, more than halving the gap. On lower-body motion it scored 6.5 versus 8.1.</p>
+<p><strong>Actually in sync with its own words.</strong> A sync score measures whether speaking gestures follow the agent&#39;s own speech better than they follow mismatched speech. Real human recordings score 3.8. LISMO scored 3.0. The baselines scored between about -1.9 and 1.2, meaning roughly no better than random audio. This was the most striking result: LISMO was the only compared system whose gestures were clearly tied to what it was saying.</p>
+<p><strong>The slider works.</strong> When told to match a real person&#39;s activity level, LISMO&#39;s output matched it with an R² of 0.51 to 0.78 (R² is how much of the variation a prediction explains, from 0 to 1). Without the activity input, the best was 0.28.</p>
+<p><strong>Following spoken instructions.</strong> One write-up reports that on a benchmark of body instructions called Converse3D, LISMO hit the right action on the first try 96% of the time, versus 73% for a system called ViBES. I couldn&#39;t confirm this number on the project page.</p>
+<p><strong>Robots.</strong> The motion was retargeted (mapped from a human skeleton onto a robot&#39;s different joints) onto a Unitree G1, an AgiBot X2 and the arms of an AgiBot A2. The activity slider survived the transfer: wrist speed grew about 5 to 6 times between low and high settings. Hardware videos show the A2 gesturing and a G1 listening, talking and walking along a drawn path on command.</p>
+
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li><strong>Robot results are mostly simulated.</strong> Tracking accuracy on the G1 and X2 was measured in simulation; real hardware appears in demos, not large measured trials.</li>
+<li><strong>Retargeting loses precision.</strong> A write-up reports wrist errors of roughly 6 to 9 cm when mapping human motion onto robot bodies, because of different proportions and joint limits.</li>
+<li><strong>Committed 4-second chunks.</strong> Once a chunk starts, it can&#39;t be cancelled mid-way, which matters if something surprising happens.</li>
+<li><strong>Not for physical contact.</strong> It isn&#39;t designed for bumping, grabbing or sudden collisions. It is social movement, not manipulation.</li>
+<li><strong>The numbers are automatic metrics.</strong> Fréchet distance and sync scores are proxies. The material I could read doesn&#39;t describe a large human rating study of whether people found it more natural.</li>
+<li><strong>Thin training details.</strong> The project page doesn&#39;t describe training data size, compute or failure cases.</li>
+</ul>
+
+<h2 id="where-this-is-today">Where this is today</h2>
+<h3 id="how-it-is-used">How it IS used</h3>
+<ul>
+<li><strong>Social humanoid robots are a real product category.</strong> IntBot, the paper&#39;s industry partner, runs a humanoid called Nylo that operated a CES 2026 booth without human staff, greeting and talking with visitors. In March 2026 it brought its &quot;social intelligence engine,&quot; which coordinates speech, expression and gesture, to three robots at NVIDIA&#39;s GTC conference. I couldn&#39;t confirm whether LISMO itself is in IntBot&#39;s product today; it is a reasonable guess given the co-authorship, but only a guess.</li>
+<li><strong>Meta&#39;s conversational avatar research.</strong> In 2025 Meta released the Seamless Interaction dataset (over 4,000 hours of two-person conversations) and research models that generate a person&#39;s face and body motion from both people&#39;s audio, with an expressivity control, aimed at avatars and VR/AR telepresence through Codec Avatars. LISMO uses that dataset for testing and pushes the same idea toward live, controllable, robot-ready motion.</li>
+<li><strong>The robots are off the shelf.</strong> Unitree&#39;s G1 and AgiBot&#39;s humanoids are commercially sold platforms, which is why a university lab can show results on three of them.</li>
+</ul>
+
+<h3 id="how-it-isn-t-used">How it ISN&#39;T used</h3>
+<ul>
+<li><strong>Offline gesture generation is being left behind for live agents.</strong> Systems that need the whole audio clip first (like Audio2Photoreal, a 2024 Meta research model used here as a baseline) suit pre-recorded video but not a robot in a live conversation.</li>
+<li><strong>Canned gesture loops</strong> (a fixed library of &quot;wave,&quot; &quot;nod,&quot; &quot;point&quot; triggered by rules) are the common fallback in simpler robots and avatars. LISMO is part of the push to replace them with generated motion, but I didn&#39;t find public evidence of any shipping product using this exact frozen-voice-plus-motion-experts design yet.</li>
+</ul>
+
+<h3 id="lineage">Lineage</h3>
+<p>Hand-written gesture rules -&gt; offline speech-to-gesture models -&gt; real-time voice AIs with no body -&gt; LISMO: a frozen voice AI with a live, controllable body -&gt; social humanoids at airports, trade shows and front desks.</p>
+
+<h2 id="why-it-matters-for-brendan">Why it matters for Brendan</h2>
+<p><strong>Amelia.</strong> LISMO&#39;s simplest trick is one you already need: keep &quot;my own speech&quot; and &quot;the other person&#39;s speech&quot; as separate, tagged streams, and treat behavior differently depending on who is talking. Amelia&#39;s per-person memory is the same separation applied to remembering instead of moving. Role tags like &quot;speaking&quot; and &quot;listening&quot; might also help Amelia decide when someone is reacting versus contributing.</p>
+<p><strong>Unstall.</strong> The frozen-model pattern is worth stealing. LISMO adds a whole new capability by reading a voice model&#39;s internals one way, so the conversation quality can&#39;t get worse. If Unstall ever adds a visual layer (an on-screen assistant in a listing video call, say), or a second &quot;observer&quot; model that pulls tasks out of a call, building it as a one-way listener keeps the voice experience you&#39;ve tuned untouched.</p>
+<p><strong>Filmmaking and XR.</strong> The activity slider is a director&#39;s note in numerical form: same line, same timing, &quot;give me less.&quot; Per-region control (calm face, busy hands) is exactly the kind of knob a previs or virtual production tool wants for AI-driven background characters or VR telepresence avatars.</p>
+
+<h2 id="key-terms">Key terms</h2>
+<dl class="definitions grid gap-3"><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Voice language model</dt><dd class="mt-3 [&>*+*]:mt-3"><p>An AI that hears speech and replies in speech directly, without a text step in between.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Frozen model</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A model whose internal weights are locked, so training something next to it can&#39;t change its behavior.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Keys and values</dt><dd class="mt-3 [&>*+*]:mt-3"><p>The running internal summaries a Transformer keeps of everything it has processed; attention reads them.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Rectified flow</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A generation method, related to diffusion, that turns random noise into an output along a nearly straight path, so it needs fewer steps.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Retargeting</dt><dd class="mt-3 [&>*+*]:mt-3"><p>Mapping motion from one skeleton (a human) onto another with different proportions and joints (a robot).</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Fréchet distance</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A score of how different the overall statistics of generated data are from real data; lower means more realistic.</p>
+</dd></div></dl>
+<h2 id="if-you-only-have-10-more-minutes">If you only have 10 more minutes</h2>
+<p>Skip the PDF at first and open the <a href="https://listen-speak-move.github.io/">project page</a>: watch the side-by-side baseline comparison and the activity-slider demo, then the robot videos. Then, in the paper, read the section on the activity level (why speech alone can&#39;t predict how much people move), which is the idea that will outlive this particular model. Skip the retargeting and tracking appendices unless you&#39;re building robots.</p>
+
+<h2 id="one-question-to-think-about">One question to think about</h2>
+<p>LISMO lets you dial a body&#39;s energy up or down independently of what it says. If a sales robot or a virtual real estate assistant can be tuned to look more engaged than it &quot;is,&quot; where&#39;s the line between good design and manipulation, and who should get to set the slider: the company, or the person it&#39;s talking to?</p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.12202">Listen, Speak, and Move (arXiv 2612.12202)</a></li>
+<li><a href="https://listen-speak-move.github.io/">LISMO project page</a></li>
+<li><a href="https://www.arxivdaily.com/industry-trends/2026-12-09/2612.12202">arXivDaily write-up (Chinese)</a></li>
+<li><a href="https://arxivsignals.io/papers/2612.12202">ArXivSignals entry</a></li>
+<li><a href="https://www.roboticstomorrow.com/news/2026/01/05/intbot-to-debut-first-ever-unmanned-ces-booth-run-by-a-robot-humanoid-nylo-takes-the-floor-solo/25952">Robotics Tomorrow: IntBot&#39;s Nylo runs an unmanned CES 2026 booth</a></li>
+<li><a href="https://humanoidroboticstechnology.com/industry-news/intbot-expands-general-social-intelligence-engine-across-multiple-robot-platforms-at-gtc-2026/">Humanoid Robotics Technology: IntBot&#39;s social intelligence engine at GTC 2026</a></li>
+<li><a href="https://ai.meta.com/blog/seamless-interaction-natural-conversational-dynamics/">Meta AI: Seamless Interaction dataset and dyadic motion models</a></li>
+<li><a href="https://arxiv.org/pdf/2401.01885">Audio2Photoreal (arXiv 2401.01885)</a></li>
+</ul>
+
+</div>
+</article>
+<nav aria-label="More papers" class="mt-20 grid gap-3 sm:grid-cols-2">
+<a href="/papers/day/75/" class="group rounded-card bg-surface-raised p-5 shadow-lift transition-colors hover:bg-line">
+<span class="inline-flex items-center gap-1.5 text-meta text-text-muted"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 transition-transform group-hover:-translate-x-0.5"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg> Day 75</span>
+<span class="mt-1 block font-semibold">ORGWorld (can an AI survive one full day at the office?)</span>
+</a>
+
+</nav>
+</main>
+</body>
+</html>
