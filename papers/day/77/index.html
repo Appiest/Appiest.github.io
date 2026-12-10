@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en" class="antialiased">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1117">
+<title>Day 77: Speak Early, Commit Late: An Anchor-Producer Architecture for Thinking While Speaking in a Full-Duplex Voice Model</title>
+<meta name="description" content="Like a TV news anchor with a producer in their earpiece, one voice model speaks within about a second while a hidden copy of itself reasons in the background, and a simple rule (never say a verdict or a number until the reasoning backs it) lets it match the accuracy of thinking silently for five seconds first.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/papers/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/papers/assets/papers.css">
+</head>
+<body class="min-h-dvh bg-surface font-sans text-text">
+<main class="mx-auto max-w-5xl px-4 pb-24 pt-8 sm:px-8">
+<a href="/papers/" class="inline-flex items-center gap-2 rounded-md py-2 text-meta font-semibold text-text-muted transition-colors hover:text-text">
+<span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span>All papers
+</a>
+<div class="mt-4">
+<div class="relative aspect-[16/10] overflow-hidden rounded-card bg-surface-sunken shadow-lift sm:aspect-[3/1]">
+  <div aria-hidden="true" class="grid-paper absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_85%)]"></div>
+  <div class="absolute inset-x-0 top-[50%] sm:top-[56%]">
+    <span class="absolute h-px bg-text-muted/35" style="left:7%;width:18.02%"></span><span class="absolute h-px bg-text-muted/35" style="left:26.82%;width:66.18%"></span>
+    <span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:7%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:18.35%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:34.3%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:38.5%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:42.69%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:46.88%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:55.27%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:59.46%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:67.84%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:72.04%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:76.23%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:80.42%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:93%"></span>
+    <span class="absolute -translate-x-1/2 -translate-y-1/2 scale-[2.25]" style="left:93%"><span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span></span>
+    <span class="absolute bottom-5 text-title tabular-nums -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-2" style="left:7%">1950</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-1/2" style="left:25.92%">2010</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+  </div>
+  
+</div>
+</div>
+<article class="mx-auto mt-10 max-w-[68ch]">
+<h1 class="text-title">Speak Early, Commit Late: An Anchor-Producer Architecture for Thinking While Speaking in a Full-Duplex Voice Model</h1>
+<dl class="mt-6 grid grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-4"><div><dt class="text-meta text-text-muted">Day</dt><dd class="text-meta font-semibold">77</dd></div><div><dt class="text-meta text-text-muted">Authors</dt><dd class="text-meta font-semibold">Jie Jin, Ziyin Ma, Min Yin, Jinyu Chen, Haigang Song, Zhaoyi Zhang, Shude Yang, Yu Yao</dd></div><div><dt class="text-meta text-text-muted">Year</dt><dd class="text-meta font-semibold">2026</dd></div><div><dt class="text-meta text-text-muted">Track</dt><dd class="text-meta font-semibold">Frontier</dd></div></dl>
+<a href="https://arxiv.org/abs/2612.12517" class="mt-8 inline-flex items-center gap-2 rounded-lg bg-surface-raised px-4 py-2.5 font-semibold shadow-lift transition-colors hover:bg-line">
+<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 text-accent"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg>Read the paper
+</a>
+<p class="mt-10 text-lead text-accent">Like a TV news anchor with a producer in their earpiece, one voice model speaks within about a second while a hidden copy of itself reasons in the background, and a simple rule (never say a verdict or a number until the reasoning backs it) lets it match the accuracy of thinking silently for five seconds first.</p>
+<div class="notes mt-10">
+<h2 id="tl-dr">TL;DR</h2>
+<p>Voice AIs face a painful choice between answering fast and answering right; this paper shows you can have both by letting the AI start talking immediately while it reasons in the background, as long as it follows one rule: don&#39;t state the answer until the reasoning has actually arrived.</p>
+
+<h2 id="what-it-builds-on">What it builds on</h2>
+<ul>
+<li><strong>Transformer (Day 9) and GPT-3 (Day 11)</strong>: the model underneath is a 27-billion-parameter language model, a direct descendant.</li>
+<li><strong>Chain-of-thought (Day 17)</strong>: the &quot;producer&quot; is just chain-of-thought reasoning, written privately and never spoken aloud.</li>
+<li><strong>ReAct (Day 18)</strong>: the idea that a model can interleave thinking with doing. Here the &quot;doing&quot; is talking.</li>
+<li><strong>Whisper (Day 19)</strong>: used to transcribe the AI&#39;s spoken answers so they can be graded.</li>
+<li>Recent frontier days on voice: <strong>Full-duplex on a budget (Day 50)</strong> and <strong>Duopra (Day 68)</strong> taught voice AIs to listen and act while talking. This paper tackles the next problem: thinking while talking.</li>
+</ul>
+
+<h2 id="the-world-before-this-paper">The world before this paper</h2>
+<p>In conversation, people expect a reply within about a second. Silence longer than that feels broken. But the best way to make a language model accurate on hard questions is to let it think first (chain-of-thought), which takes several seconds. So voice AI builders were stuck. Answer immediately and get it wrong more often: on a spoken reasoning test called Big Bench Audio, this paper&#39;s own model scores just 52.7% when it answers directly. Or think silently first and get it right (98.1%), but make the user wait 5.6 seconds in dead air. Products papered over this with filler like &quot;let me check that,&quot; but nobody had carefully studied the real danger of talking while thinking: blurting out the wrong answer and then having to take it back, which is much worse out loud than in text, because you can&#39;t un-say something.</p>
+
+<h2 id="core-ideas">Core ideas</h2>
+<h3 id="1-the-anchor-and-the-producer-one-model-two-jobs-at-once">1. The anchor and the producer: one model, two jobs at once</h3>
+<p>The paper borrows from live TV news. The <strong>anchor</strong> is on camera, keeping the broadcast flowing. In their earpiece, an <strong>executive producer</strong> is checking facts and feeding them the real information. The anchor never reads out a figure until the producer has confirmed it.</p>
+<p>Here, both roles are played by the <strong>same model</strong> running two streams at once:</p>
+<ul>
+<li>The <strong>producer</strong> (the paper calls it the EP) writes private step-by-step reasoning, which the user never hears. It gets a budget of about 1,600 tokens (a <strong>token</strong> is a chunk of text, roughly three quarters of a word).</li>
+<li>The <strong>anchor</strong> writes what is actually spoken, one <strong>clause</strong> (a short phrase or sentence) at a time. Before each new clause, it looks at whatever reasoning the producer has written so far, plus what it has already said.</li>
+</ul>
+<p>A third job, the <strong>turn judge</strong>, decides when you&#39;ve finished talking. It sorts your audio so far into four buckets: finished, still talking, just saying &quot;mm-hm&quot; (a <strong>back-channel</strong>), or hesitating.</p>
+<p>The model is called DuplexJev-27B. It hears your audio directly, with no separate speech-to-text step, and a separate small 2-billion-parameter voice model turns the anchor&#39;s text into sound. The whole system is 29 billion parameters and fits on one high-end GPU. <strong>Full-duplex</strong>, in the title, means it can listen and speak at the same time, like a phone call rather than a walkie-talkie.</p>
+<p>Analogy: a good dinner-party guest asked a tough question. They say &quot;ooh, good question, so the thing about that is...&quot; and frame the problem out loud while their brain is still working, and only state the conclusion once they have it.</p>
+
+<h3 id="2-the-commitment-rule-speak-early-commit-late">2. The commitment rule: speak early, commit late</h3>
+<p>This is the heart of the paper. Simply letting the anchor talk while the producer thinks works badly. Without a rule, the anchor tends to guess the answer before the reasoning arrives. In their test, that version scored 83.1% and had to retract (take back) an answer 11.6% of the time.</p>
+<p>So the authors add a <strong>commitment policy</strong>. Some kinds of clause are &quot;load-bearing&quot;: a bare verdict (&quot;yes,&quot; &quot;no&quot;), a validity verdict (&quot;that argument holds&quot;), or a number. If the reasoning isn&#39;t finished, any clause like that is <strong>held back</strong>. Instead the anchor can:</p>
+<ol>
+<li>Say up to two <strong>time-buying phrases</strong> (&quot;let me walk through this,&quot; restating the question, setting up the steps).</li>
+<li>Wait up to 3 seconds, then rewrite the clause with whatever reasoning has arrived.</li>
+<li>At the very end of a reply, wait up to 8 seconds for the producer to finish.</li>
+</ol>
+<p>When the producer runs out of budget, it is told to commit to its best answer, so the anchor is never stuck forever.</p>
+<p>Analogy: a lawyer in court can talk freely about the facts of the case, but doesn&#39;t say &quot;my client is not guilty of this specific charge&quot; until they&#39;ve checked the file.</p>
+
+<h3 id="3-pacing-don-t-let-the-mouth-outrun-the-brain">3. Pacing: don&#39;t let the mouth outrun the brain</h3>
+<p>A subtle problem: the anchor writes text much faster than the voice can speak it. If it writes too far ahead, it &quot;spends&quot; all its filler before the reasoning is done, and it also steals computer time from the producer, who shares the same GPU.</p>
+<p>The fix is <strong>pacing</strong>. The anchor only writes the next clause when less than 1.2 seconds of speech is queued up. The key lesson: that 1.2 seconds must count text that has been written but not yet spoken, not just audio already generated. Counting only audio did nothing; counting unspoken text improved accuracy and got to the answer about 2 seconds sooner.</p>
+<p>A related engineering lesson they share: if the voice engine is left waiting for text, it tends to cut off the last sentence. So during a deliberate wait, the system must either close the speech stream cleanly or fill it with speech. Leaving it open dropped accuracy from about 97% to 83.5%.</p>
+
+<h3 id="4-training-each-role-to-do-its-job">4. Training each role to do its job</h3>
+<p><strong>Training the anchor.</strong> The authors recorded the producer&#39;s reasoning and replayed it at a realistic speed (35 to 51 tokens per second) against a simulated clock. At each clause, a teacher model saw only the reasoning that had &quot;arrived&quot; so far and had to write a clause that didn&#39;t jump ahead to the answer. They deliberately included messy cases: reasoning that arrives late, never arrives, is irrelevant, or contradicts itself. Any training example where the anchor stated a wrong or premature answer was thrown out. One interesting lesson: training examples where the final answer contradicts the reasoning teach the anchor to ignore the producer entirely.</p>
+<p><strong>Training the producer to be brief.</strong> Shorter reasoning means the answer arrives sooner. So they used <strong>reinforcement learning</strong>, learning by reward: generate eight reasoning attempts per question, reward the ones that reach the right answer within 400 tokens, and reward shorter ones more. Two rounds cut median reasoning from 313 tokens to 214. A third round started hurting accuracy, so they stopped.</p>
+
+<h3 id="worked-example-a-tricky-question-by-voice">Worked example: a tricky question by voice</h3>
+<details class="walkthrough group">
+<summary class="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-md py-1 text-meta font-semibold text-accent [&::-webkit-details-marker]:hidden"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-3.5 transition-transform duration-200 group-open:rotate-90"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg><span class="group-open:hidden">Walk through it</span><span class="hidden group-open:inline">Hide the walkthrough</span></summary>
+<div class="mt-3 [&>*+*]:mt-4"><p>You ask: &quot;If I have three apples, eat one, and then buy twice as many as I have left, how many do I have?&quot;</p>
+<ol>
+<li><strong>0.0 seconds.</strong> You stop talking. After 0.2 seconds of quiet, the producer starts reasoning, even before the turn judge is sure you&#39;re done. (If you keep talking, that reasoning is just thrown away.)</li>
+<li><strong>About 1.2 seconds.</strong> The turn judge decides you&#39;re finished. The anchor speaks its first clause, with no reasoning yet: &quot;Okay, so you start with three and eat one.&quot;</li>
+<li><strong>About 2 seconds.</strong> The producer has written &quot;3 minus 1 is 2. Twice 2 is 4.&quot; The anchor&#39;s next clause: &quot;That leaves you with two, and you buy twice that, so four more.&quot; Safe, because the reasoning backs it.</li>
+<li><strong>About 3 seconds.</strong> The anchor wants to say the final number. The producer hasn&#39;t yet written &quot;2 plus 4 is 6.&quot; The commitment rule holds the number. The anchor says a time-buying phrase: &quot;And then we add those together...&quot;</li>
+<li><strong>About 3.5 seconds.</strong> The producer finishes. The anchor says: &quot;So you have six apples.&quot;</li>
+</ol>
+<p>The user heard a voice within about a second, heard the working, and never heard a wrong number.</p>
+</div>
+</details>
+<h2 id="what-they-showed">What they showed</h2>
+<p><strong>The main comparison</strong> used Big Bench Audio, 1,000 spoken logic and reasoning questions, with every system using the exact same model weights:</p>
+<table>
+<thead>
+<tr>
+<th>How the model answers</th>
+<th>Accuracy</th>
+<th>Wrong answer later retracted</th>
+<th>Time to first sound</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Answer directly</td>
+<td>52.7%</td>
+<td>2.5%</td>
+<td>0.93 s</td>
+</tr>
+<tr>
+<td>Think silently first</td>
+<td>98.1%</td>
+<td>0.2%</td>
+<td>5.58 s</td>
+</tr>
+<tr>
+<td>Think while speaking, no rule</td>
+<td>83.1%</td>
+<td>11.6%</td>
+<td>0.88 s</td>
+</tr>
+<tr>
+<td>...plus holding the conclusion</td>
+<td>94.7%</td>
+<td>5.7%</td>
+<td>1.19 s</td>
+</tr>
+<tr>
+<td>Full system</td>
+<td>97.6%</td>
+<td>2.2%</td>
+<td>1.22 s</td>
+</tr>
+</tbody></table>
+<p>The headline: the full system is statistically tied with thinking silently first (a 0.5-point difference that&#39;s within noise), but the user hears a reply at 1.2 seconds instead of 5.6. Against answering directly, it gains about 45 points. The commitment rule alone was worth about 14.5 points for just 0.3 seconds of extra delay.</p>
+<p><strong>Against commercial systems.</strong> On the public Artificial Analysis leaderboard for spoken reasoning, using the authors&#39; own measurements, the released open model scored 97.1%. That&#39;s above OpenAI&#39;s GPT-Realtime-2 (96.6%) and Google&#39;s Gemini 3.8 Live (91.7%), and below the top entries, which reach 99%+. Note that the median time until the full answer is actually spoken is 12.3 seconds: the user hears something fast, but the payoff still takes a while.</p>
+<p><strong>Turn-taking still works.</strong> On a full-duplex benchmark it almost never jumped in when the user just said &quot;mm-hm&quot; (0%) or paused (3.2%).</p>
+<p><strong>What surprised me:</strong> the gap between &quot;no rule&quot; (83%) and &quot;full system&quot; (98%) is almost entirely about not committing too early. The thinking was fine; the mouth was the problem.</p>
+
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li><strong>Only tested on quiz-style questions.</strong> Every gain is on public English benchmarks with a clear right answer. Whether this helps when the answer is a name, an action or a recommendation (&quot;you should list at $850k&quot;) is untested.</li>
+<li><strong>The rule only knows some words.</strong> It catches verdict words and numbers in English and Chinese. It doesn&#39;t hold back names or other entities, which is exactly what a real-world assistant often says.</li>
+<li><strong>It hurts instruction following.</strong> On a test of following formatting instructions (IFEval), the system dropped about 17 points. Talking-while-thinking seems to make the model sloppier about constraints like &quot;answer in one sentence.&quot;</li>
+<li><strong>No human listening study.</strong> Nobody checked whether people actually prefer hearing an AI &quot;think out loud&quot; over a short silence. Some people might find it rambling.</li>
+<li><strong>It slows down with many users.</strong> The producer&#39;s thinking speed fell from 49 tokens per second with one active conversation to 17 with thirty-two, because everyone shares the GPU.</li>
+<li><strong>Grading used other AIs.</strong> Answers were transcribed by Whisper and judged by GPT-4.1, and the authors didn&#39;t measure how often those graders were wrong.</li>
+<li><strong>Self-reported leaderboard numbers.</strong> The comparison to GPT-Realtime-2 and Gemini uses the authors&#39; own measurement on the public benchmark.</li>
+</ul>
+
+<h2 id="where-this-is-today">Where this is today</h2>
+<h3 id="how-it-is-used">How it IS used</h3>
+<ul>
+<li><strong>Released as open source.</strong> The full Sophon-Realtime v2 model, weights, code and evaluation scripts are on GitHub and Hugging Face under the Apache-2.0 license, which allows commercial use. The earlier v1 is already packaged as a pip install with an OpenAI-compatible API.</li>
+<li><strong>Big labs ship a simpler cousin.</strong> OpenAI&#39;s GPT-Realtime-2 (May 2026) lets developers pick a reasoning effort level from minimal to xhigh, and uses <strong>preambles</strong>, short spoken phrases like &quot;let me check that,&quot; so the user knows it&#39;s working. That is the time-buying half of this paper, without the published, measured commitment rule.</li>
+<li><strong>Spoken reasoning is now a public scoreboard.</strong> Artificial Analysis ranks speech-to-speech models on Big Bench Audio, the same test used here. As of December 2026, the top systems (from Ant Group, StepFun, Phonic and Alibaba) score above 99%, but their time to first audio ranges from about 0.6 seconds to nearly 9 seconds, which is exactly the trade-off this paper attacks. The leaderboard doesn&#39;t say how those systems handle reasoning internally.</li>
+<li><strong>A related research line.</strong> A University of Washington paper (ConvFill, first posted in late 2025) splits the job across two different models: a small &quot;Talker&quot; that speaks with contextual filler and a big &quot;Reasoner&quot; that feeds it snippets. This paper&#39;s twist is using one model for both roles, and studying when it&#39;s safe to commit.</li>
+</ul>
+
+<h3 id="how-it-isn-t-used">How it ISN&#39;T used</h3>
+<ul>
+<li><strong>Think-first voice modes</strong> (where the AI goes quiet for several seconds) are what this replaces. They&#39;re accurate but feel broken in conversation.</li>
+<li><strong>Canned filler</strong> (&quot;hmm, one moment&quot;) is the common product workaround. It buys time but says nothing useful and doesn&#39;t stop the AI from guessing early once it starts talking.</li>
+<li>I found no public evidence of a major commercial product using this exact anchor-producer design with a measured commitment rule. The model is days old.</li>
+</ul>
+
+<h3 id="lineage">Lineage</h3>
+<p>Chain-of-thought (think before answering) -&gt; reasoning models that think silently for seconds -&gt; voice AIs forced to choose between fast and right -&gt; spoken preambles to fill the gap -&gt; Speak Early, Commit Late: talk immediately, reason in parallel, hold the verdict -&gt; what open voice agents can now download and build on.</p>
+
+<h2 id="why-it-matters-for-brendan">Why it matters for Brendan</h2>
+<p><strong>Unstall.</strong> This is close to the exact problem a voice chief of staff faces. A real estate agent asks, &quot;Can my buyer afford the Elm Street place if rates go up half a point?&quot; A good answer takes real work, but driving between showings, the agent won&#39;t tolerate five seconds of silence. The anchor-producer pattern lets Unstall start framing the answer instantly (&quot;okay, so at their current pre-approval...&quot;) while the math runs. More important is the commitment rule: decide which kinds of statement are load-bearing for your users (prices, dates, &quot;yes, the seller accepted&quot;) and never let the voice say them until the backend has confirmed them. Note the paper&#39;s own limitation: its rule only catches numbers and yes/no verdicts, and Unstall would need to add names, addresses and actions.</p>
+<p><strong>Arbor.</strong> The same principle applies to agents in a marketplace: an agent can signal interest and negotiate framing early, but should never commit a binding bid until its reasoning (or its user&#39;s permission) has actually arrived. &quot;Speak early, commit late&quot; is a decent design rule for any agent whose words have consequences.</p>
+
+<h2 id="key-terms">Key terms</h2>
+<dl class="definitions grid gap-3"><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Full-duplex</dt><dd class="mt-3 [&>*+*]:mt-3"><p>An AI that can listen and speak at the same time, like a phone call, rather than taking strict turns like a walkie-talkie.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Anchor</dt><dd class="mt-3 [&>*+*]:mt-3"><p>The part of the model that produces what the user hears, one clause at a time.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Executive producer (EP)</dt><dd class="mt-3 [&>*+*]:mt-3"><p>The same model running a hidden stream of step-by-step reasoning that feeds the anchor.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Commitment policy</dt><dd class="mt-3 [&>*+*]:mt-3"><p>The rule that verdicts and numbers can&#39;t be spoken until the reasoning supports them.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Retraction</dt><dd class="mt-3 [&>*+*]:mt-3"><p>When a voice AI says an answer and then has to take it back. Far more damaging spoken than written.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Big Bench Audio</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A public test of 1,000 spoken logic and reasoning questions, used to compare voice AIs.</p>
+</dd></div></dl>
+<h2 id="if-you-only-have-10-more-minutes">If you only have 10 more minutes</h2>
+<p>Read the introduction (the TV news analogy is set up clearly there) and then the controlled comparison table and its discussion, which shows how much each piece adds. Then skim the &quot;engineering lessons&quot; section, which is unusually practical and reads like advice to anyone building a voice product. Skip the detailed training-stage descriptions and the fine-tuning appendix unless you plan to train the model yourself.</p>
+
+<h2 id="one-question-to-think-about">One question to think about</h2>
+<p>The paper holds back numbers and verdicts but lets the AI talk freely about the setup. For a voice assistant your users trust, what counts as &quot;load-bearing&quot;? Is &quot;I think the seller will accept&quot; a verdict that should wait, or harmless framing? And should the AI ever tell the user, in the moment, &quot;I&#39;m still working that out&quot;?</p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.12517">Speak Early, Commit Late (arXiv 2612.12517)</a></li>
+<li><a href="https://arxiv.org/html/2612.12517">Full paper, HTML version</a></li>
+<li><a href="https://github.com/adventists-ai/sophon-realtime">Sophon-Realtime on GitHub (Adventists AI)</a></li>
+<li><a href="https://openai.com/index/advancing-voice-intelligence-with-new-models-in-the-api/">OpenAI: Advancing voice intelligence with new models in the API (GPT-Realtime-2)</a></li>
+<li><a href="https://artificialanalysis.ai/speech-to-speech">Artificial Analysis: Speech to Speech leaderboard</a></li>
+<li><a href="https://arxiv.org/pdf/2511.07397">Thinking While Speaking: ConvFill (arXiv 2511.07397)</a></li>
+<li><a href="https://trendoday.com/hugging-face/papers/2026/12/09">Hugging Face Daily Papers via Trendoday, December 9, 2026</a></li>
+</ul>
+
+</div>
+</article>
+<nav aria-label="More papers" class="mt-20 grid gap-3 sm:grid-cols-2">
+<a href="/papers/day/76/" class="group rounded-card bg-surface-raised p-5 shadow-lift transition-colors hover:bg-line">
+<span class="inline-flex items-center gap-1.5 text-meta text-text-muted"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 transition-transform group-hover:-translate-x-0.5"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg> Day 76</span>
+<span class="mt-1 block font-semibold">LISMO (giving a voice AI a body that nods, gestures and walks in time with the conversation)</span>
+</a>
+
+</nav>
+</main>
+</body>
+</html>
