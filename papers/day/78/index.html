@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en" class="antialiased">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1117">
+<title>Day 78: pix2mem-agent: Learning to Write Contextualized Visual Memories for Personal AI Agents</title>
+<meta name="description" content="Instead of captioning each photo on its own, a small AI agent is trained to explore the rest of your camera roll and rewrite each caption with the story around it (whose dog, which trip, why it matters), and those richer memories make a separate assistant answer questions about your life about 12% better while reading less.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/papers/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/papers/assets/papers.css">
+</head>
+<body class="min-h-dvh bg-surface font-sans text-text">
+<main class="mx-auto max-w-5xl px-4 pb-24 pt-8 sm:px-8">
+<a href="/papers/" class="inline-flex items-center gap-2 rounded-md py-2 text-meta font-semibold text-text-muted transition-colors hover:text-text">
+<span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span>All papers
+</a>
+<div class="mt-4">
+<div class="relative aspect-[16/10] overflow-hidden rounded-card bg-surface-sunken shadow-lift sm:aspect-[3/1]">
+  <div aria-hidden="true" class="grid-paper absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_85%)]"></div>
+  <div class="absolute inset-x-0 top-[50%] sm:top-[56%]">
+    <span class="absolute h-px bg-text-muted/35" style="left:7%;width:18.02%"></span><span class="absolute h-px bg-text-muted/35" style="left:26.82%;width:66.18%"></span>
+    <span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:7%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:18.35%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:34.3%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:38.5%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:42.69%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:46.88%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:55.27%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:59.46%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:67.84%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:72.04%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:76.23%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:80.42%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:93%"></span>
+    <span class="absolute -translate-x-1/2 -translate-y-1/2 scale-[2.25]" style="left:93%"><span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span></span>
+    <span class="absolute bottom-5 text-title tabular-nums -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-2" style="left:7%">1950</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-1/2" style="left:25.92%">2010</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+  </div>
+  
+</div>
+</div>
+<article class="mx-auto mt-10 max-w-[68ch]">
+<h1 class="text-title">pix2mem-agent: Learning to Write Contextualized Visual Memories for Personal AI Agents</h1>
+<dl class="mt-6 grid grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-4"><div><dt class="text-meta text-text-muted">Day</dt><dd class="text-meta font-semibold">78</dd></div><div><dt class="text-meta text-text-muted">Authors</dt><dd class="text-meta font-semibold">Thao Nguyen, Viet Nguyen, Krishna Kumar Singh, Eli Shechtman, Alexei A. Efros, Yong Jae Lee, Yuheng Li</dd></div><div><dt class="text-meta text-text-muted">Year</dt><dd class="text-meta font-semibold">2026</dd></div><div><dt class="text-meta text-text-muted">Track</dt><dd class="text-meta font-semibold">Frontier</dd></div></dl>
+<a href="https://arxiv.org/abs/2612.15489" class="mt-8 inline-flex items-center gap-2 rounded-lg bg-surface-raised px-4 py-2.5 font-semibold shadow-lift transition-colors hover:bg-line">
+<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 text-accent"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg>Read the paper
+</a>
+<p class="mt-10 text-lead text-accent">Instead of captioning each photo on its own, a small AI agent is trained to explore the rest of your camera roll and rewrite each caption with the story around it (whose dog, which trip, why it matters), and those richer memories make a separate assistant answer questions about your life about 12% better while reading less.</p>
+<div class="notes mt-10">
+<h2 id="tl-dr">TL;DR</h2>
+<p>What an AI remembers about your photos matters as much as how cleverly it searches them, and you can train a &quot;memory writer&quot; agent to connect each photo to the rest of your life before anyone asks a question.</p>
+
+<h2 id="what-it-builds-on">What it builds on</h2>
+<ul>
+<li><strong>RAG (Day 14)</strong>: the downstream assistant answers questions by searching a library of photo captions, which is retrieval-augmented generation applied to your camera roll.</li>
+<li><strong>CLIP (Day 15)</strong>: one of the writer&#39;s tools finds visually similar photos using CLIP image embeddings.</li>
+<li><strong>InstructGPT and RLHF (Day 16)</strong>: the writer is trained with reinforcement learning from a judge&#39;s scores, a close cousin of learning from human ratings.</li>
+<li><strong>ReAct (Day 18)</strong>: the writer is an agent that reasons, calls a tool, looks at the result, and decides what to do next.</li>
+<li>Recent frontier days on memory: <strong>Agent memory and dreaming (Day 45)</strong> asked how an AI decides what to remember, and <strong>Leto (Day 62)</strong> argued memory should be judged by whether it helps next time. This paper takes both ideas into photos. <strong>ForgetMeNot (Day 64)</strong> is worth keeping in mind as the privacy flip side.</li>
+</ul>
+
+<h2 id="the-world-before-this-paper">The world before this paper</h2>
+<p>Personal AI assistants are trying to answer questions like &quot;what did I eat on my second trip to Mexico?&quot; or &quot;show me every time that cat showed up at my window.&quot; Your photo library holds the answer, but feeding thousands of photos into an AI at once is slow, expensive and unreliable. So the standard trick is to write a text <strong>caption</strong> (a short description) for every photo once, then search those captions. The problem: captions describe each photo in isolation. A caption can say &quot;a gray dog bed on a sidewalk,&quot; but it can&#39;t say &quot;this is Mochi&#39;s old bed, left on the curb the week you moved,&quot; because that meaning only exists when you look at other photos. Existing memory tools mostly work on chat history, where people say things out loud in text. Photos don&#39;t come with a narrative; the story is scattered across hundreds of pictures taken months apart.</p>
+
+<h2 id="core-ideas">Core ideas</h2>
+<h3 id="1-write-the-memory-once-carefully-instead-of-searching-harder-every-time">1. Write the memory once, carefully, instead of searching harder every time</h3>
+<p>The paper splits a personal AI into two separate jobs:</p>
+<ul>
+<li>A <strong>memory writer</strong> (pix2mem-agent) that works ahead of time, photo by photo, rewriting each caption into a <strong>contextualized visual memory</strong>: a caption that still describes what&#39;s visible, but also records who, where, which event, and how this photo connects to others.</li>
+<li>A <strong>reader</strong> (a separate, frozen assistant called camroll-agent, from the companion paper) that answers your questions later by searching those memories. &quot;Frozen&quot; means it is never changed during the experiment, so any improvement must come from better memories, not a smarter reader.</li>
+</ul>
+<p>The idea is borrowed from text search. In 2024, Anthropic showed that if you add a sentence of context to every chunk of a document before indexing it (so &quot;revenue grew 3%&quot; becomes &quot;From Acme&#39;s Q2 2023 report: revenue grew 3%&quot;), search fails far less often. This paper asks: what&#39;s the photo version of that, when the context isn&#39;t written anywhere and has to be detective-worked out of other images?</p>
+<p>Analogy: two ways to handle a shoebox of old family photos. You can dig through the whole box every time someone asks a question. Or a dedicated family historian can go through once, writing on the back of each photo: &quot;Grandma&#39;s 70th, the lake house, that&#39;s cousin Jo before she moved to Denver.&quot; Every future question gets easier and faster. pix2mem-agent is the historian.</p>
+
+<h3 id="2-the-writer-is-a-detective-with-six-tools-and-two-choices">2. The writer is a detective with six tools and two choices</h3>
+<p>For each target photo, the writer starts with a plain &quot;cold-start&quot; caption and gets read-only tools to investigate the rest of the camera roll:</p>
+<ol>
+<li><strong>SearchCaption</strong>: search other captions by meaning (&quot;birthday dinner&quot; also finds &quot;cake and candles&quot;).</li>
+<li><strong>GrepCaption</strong>: search captions for exact words, like a name or a place. It uses <strong>BM25</strong>, a classic keyword-matching method.</li>
+<li><strong>List</strong>: list photos taken within a date range, to reconstruct a day or a trip.</li>
+<li><strong>GetSurrounding</strong>: grab the photos taken just before and after this one.</li>
+<li><strong>SearchImage</strong>: find photos that look similar, using CLIP, even if their captions use different words.</li>
+<li><strong>ViewImage</strong>: actually look at specific raw photos with a vision model, to check a detail the captions missed. This is the most expensive tool.</li>
+</ol>
+<p>After a limited budget of tool calls, the writer must choose one of two endings: <strong>UPDATE</strong> (here is my rewritten caption, max 1,000 characters) or <strong>NO-OP</strong> (the original caption is already good enough, leave it alone). The crucial constraint: the writer never sees the questions it will later be tested on. It has to guess what will be worth remembering.</p>
+<p>Analogy: an archivist filing a new document. They pull the folder for the same week, look for other mentions of the same name, compare it to similar-looking items, and then either write a better label or leave the label as is.</p>
+
+<h3 id="3-teaching-it-what-s-worth-remembering-a-two-part-grade">3. Teaching it what&#39;s worth remembering: a two-part grade</h3>
+<p>How do you train a writer when you don&#39;t know the future questions? The authors invent practice questions.</p>
+<p>They use <strong>YFCC100M</strong>, a public dataset of about 100 million Flickr photos where many users wrote their own titles and descriptions (something like &quot;Moving day, saying bye to the old place&quot;). Those human notes contain exactly the kind of personal context a caption can&#39;t see. For each photo, an AI writes two practice questions:</p>
+<ul>
+<li>A <strong>contextual question</strong> whose answer comes from the user&#39;s own note, not from the pixels. Example: &quot;Where was this photo taken?&quot; answered by &quot;Tung Hai University Chapel.&quot; The team throws out questions that can be answered from the photo alone, and also throws out questions that an AI agent couldn&#39;t answer even after exploring the whole camera roll eight times.</li>
+<li>A <strong>visual question</strong> whose answer is plainly visible in the photo, like &quot;what color is the child&#39;s helmet?&quot;</li>
+</ul>
+<p>Then each rewritten caption is graded by an <strong>LLM judge</strong> (another AI acting as a grader) that sees only the caption, never the photo, and scores 0 to 10 on how well the caption alone answers each question. The final reward is half &quot;did you capture the personal context&quot; and half &quot;did you keep the visual facts.&quot;</p>
+<p>Why two parts? With only the context reward, the writer would learn to fill captions with backstory and drop what&#39;s actually in the picture. With only the visual reward, it&#39;s just a regular captioner. The <strong>dual reward</strong> forces a balance: be a good historian without forgetting to be a good witness.</p>
+<p>A smart engineering choice here is that every photo is graded on its own. In real life, you&#39;d only discover that a memory was useful months later, when someone asks a question, which makes training painfully slow and murky (this is called the <strong>credit assignment</strong> problem: which of thousands of memory writes deserves credit for a good answer?). Grading each caption immediately against its own practice questions sidesteps that.</p>
+
+<h3 id="4-training-by-friendly-competition-grpo">4. Training by friendly competition: GRPO</h3>
+<p>The writer is an open model, Qwen3.8-27B, fine-tuned with a lightweight add-on called <strong>LoRA</strong> (which trains a small set of extra weights instead of the whole model). The training method is <strong>GRPO</strong>, Group Relative Policy Optimization:</p>
+<ol>
+<li>Give the writer one photo and let it attempt the job 16 separate times. Each attempt explores differently and writes a different caption.</li>
+<li>The judge scores all 16 captions.</li>
+<li>Attempts that scored above the group&#39;s average are reinforced, so the model becomes more likely to make those choices. Attempts below average are discouraged.</li>
+<li>Repeat across thousands of photos.</li>
+</ol>
+<p>Analogy: a writing teacher who has a student write 16 drafts of the same paragraph, grades them on a curve against each other, and says &quot;do more of what you did in drafts 3 and 11.&quot; No separate &quot;coach&quot; model is needed to predict how good a draft should be; the group itself is the baseline.</p>
+<p>Training data came from 100 Flickr users with long histories (500 to 5,000 photos spanning over 3 years), yielding about 13,600 practice question pairs. Training took 150 steps on eight nodes of A100 GPUs.</p>
+
+<h3 id="worked-example-the-dog-bed">Worked example: the dog bed</h3>
+<details class="walkthrough group">
+<summary class="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-md py-1 text-meta font-semibold text-accent [&::-webkit-details-marker]:hidden"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-3.5 transition-transform duration-200 group-open:rotate-90"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg><span class="group-open:hidden">Walk through it</span><span class="hidden group-open:inline">Hide the walkthrough</span></summary>
+<div class="mt-3 [&>*+*]:mt-4"><p>The story is the paper&#39;s own opening example. The tool-by-tool steps and the caption wording are my illustration of how the writer would get there:</p>
+<ol>
+<li><strong>Target photo</strong>: a gray pet bed sitting by a road. Cold-start caption: &quot;A gray pet bed left beside a roadside curb.&quot;</li>
+<li><strong>GetSurrounding</strong> shows the photos taken that same week: cardboard boxes, an empty living room.</li>
+<li><strong>SearchImage</strong> on the bed finds dozens of earlier photos of the same bed, indoors, with the same dog and cat sleeping in it.</li>
+<li><strong>List</strong> for the following weeks shows the same dog and cat in a new bed, in a room the camera roll hasn&#39;t shown before.</li>
+<li><strong>ViewImage</strong> on a couple of those photos confirms it&#39;s the same two pets.</li>
+<li><strong>UPDATE</strong>: &quot;The gray pet bed long used by the user&#39;s dog and cat, left on the curb during the user&#39;s move; later photos show both pets in a new bed at the new home.&quot;</li>
+</ol>
+<p>A plain caption could never answer &quot;when did I get rid of the old pet bed, and why?&quot; The contextualized one answers it from a single search hit.</p>
+</div>
+</details>
+<h2 id="what-they-showed">What they showed</h2>
+<p><strong>The test.</strong> 20 held-out Flickr users whose photos the writer never trained on, with question sets from the companion benchmark. Two kinds of question: <strong>episodic</strong> (about one specific event, like &quot;what did we eat at the wedding?&quot;) and <strong>semantic</strong> (patterns across a long time, like &quot;which cats visit my window?&quot;). The same frozen reader answered every question; only the memories changed. Answers were graded 0 to 10 by an AI judge.</p>
+<p><strong>The headline.</strong> With plain captions, the reader scored 5.875. With pix2mem-agent&#39;s memories it scored 6.598, a <strong>12.3% improvement</strong>, beating every alternative they tried, including memories written by the strongest proprietary model they tested (GPT-6-Astra, 6.445).</p>
+<p><strong>Where it helped.</strong> Almost all of the gain came on semantic, pattern-across-time questions: 5.43 jumped to 6.58 (about 21% better). Episodic questions only nudged up, 6.32 to 6.62, and a proprietary writer did slightly better there. That makes sense: a single event is already visible in a cluster of nearby photos, while patterns need connections the writer has to build.</p>
+<p><strong>Three surprises worth knowing:</strong></p>
+<ul>
+<li><strong>Training mattered more than model size.</strong> The same open model, untrained but given the same tools and instructions, actually made memories slightly worse (5.818). Reinforcement learning turned it from harmful to the best in the table.</li>
+<li><strong>Doing more &quot;memory processing&quot; can backfire.</strong> General-purpose coding agents asked to improve the captions through a file system scored worse than doing nothing (about 5.45 to 5.48). Popular memory systems designed for chat (Mem0, HippoRAG, Self-RAG, MemOS) scored far lower, 1.2 to 2.7, though they were run in a simpler setup and weren&#39;t built for photos, so that comparison is less apples to apples.</li>
+<li><strong>Rewriting memory too many times rots it.</strong> One pass took the score from 5.875 to 6.602, and two or three more passes added a little (up to 6.670). But by the fifth pass it fell to 5.736, below the starting point. The authors suspect repeated rewriting either piles up unsupported guesses or trims away useful details, but they can&#39;t yet tell which.</li>
+</ul>
+<p><strong>It also made the reader cheaper.</strong> The reader used fewer tokens per answer (about 2,100 down to 1,900 on average). In one real query (&quot;find every cat I saw at the window&quot;), plain captions led the reader to burn about 78,000 tokens and still return a wrong cat; with contextualized memories it found all three correct cats using about 35,000. The cost moves up front: the trained writer spends about 18,000 tokens per photo while writing memory.</p>
+<p><strong>How the writer changed its habits.</strong> Before training, it mostly searched captions over and over, or looked at images over and over (each tool was followed by itself 86 to 88% of the time). After training, it mixed tools like a real investigator: search, then look at the photo, then check what was taken just before and after. Use of the &quot;surrounding photos&quot; tool nearly quadrupled, from 6% of calls to 22%.</p>
+<p><strong>The companion paper</strong> built the benchmark behind all this: 167,286 photos from 213 real people and 17,040 checked question and answer pairs, based on 1,008 needs that real users said they&#39;d want from such an assistant. Its trained reader, camroll-agent, learns when captions are enough and when it must look at the actual pixels, and performs on par with proprietary models including Gemini 3.7 Flash, Claude Opus 5 and GPT 5.6 Sol.</p>
+
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li><strong>AI graders all the way down.</strong> Practice questions were written by an AI, rewards came from an AI judge, and final answers were scored by an AI judge. That&#39;s standard now, but it means no human checked most of the &quot;this memory is good&quot; decisions.</li>
+<li><strong>Flickr is not a camera roll.</strong> These are public photos people chose to post, often with titles. Real phones are full of screenshots, receipts, blurry duplicates and documents, and almost nobody writes captions. The training signal depends on those rare user-written notes.</li>
+<li><strong>Small test.</strong> 20 evaluation users is a modest sample, and the gains are measured on a 0 to 10 AI-graded scale.</li>
+<li><strong>Confident fiction risk.</strong> The authors say it directly: the writer can invent unsupported details, and in a permanent memory, a wrong guess (&quot;you moved in October&quot;) gets reused forever. The fifth-pass collapse hints at this.</li>
+<li><strong>Up-front cost.</strong> About 18,000 tokens per photo, times a library of 20,000 photos, is a lot of compute before the first question. The paper doesn&#39;t discuss incremental updating when new photos arrive, or how costs scale on a phone.</li>
+<li><strong>Privacy is not addressed.</strong> The training pipeline uses face recognition against a profile photo to identify recurring people, and the whole point is to infer life events (moving, trips, relationships) the user never stated. Other people in your photos never consented. The paper doesn&#39;t discuss consent, deletion, or which inferences a user should be allowed to veto.</li>
+</ul>
+
+<h2 id="where-this-is-today">Where this is today</h2>
+<h3 id="how-it-is-used">How it IS used</h3>
+<ul>
+<li><strong>The product category is real and shipping.</strong> Google Photos&#39; <strong>Ask Photos</strong>, powered by Gemini, lets people ask questions like &quot;what did we eat on our trip to Barcelona?&quot; and left early access for more US users in June 2025. Google&#39;s <strong>Personal Intelligence</strong> in the Gemini app (expanded to all eligible US users on June 29, 2026) draws on Gmail, Google Photos, YouTube and Search, as an opt-in. These are exactly the &quot;reader&quot; side of this paper. Google hasn&#39;t published whether it pre-writes contextual memories the way this paper does, so I can&#39;t say how directly the idea is used.</li>
+<li><strong>Contextual memory for text is mainstream.</strong> Anthropic&#39;s 2024 <strong>Contextual Retrieval</strong> technique (prepend 50 to 100 tokens of context to each chunk before indexing) cut retrieval failures by 35% on its own and 67% when combined with keyword search and reranking. It&#39;s widely copied in RAG tutorials and tools. This paper explicitly cites it as its inspiration and extends it to photos.</li>
+<li><strong>&quot;Memory layer&quot; startups.</strong> Companies like <strong>Mem0</strong> (which raised $24 million in October 2025) sell memory as infrastructure for AI apps. Mem0 was one of this paper&#39;s baselines, and in this photo setup it scored much lower, which suggests chat-style memory tools don&#39;t transfer to visual histories as-is.</li>
+<li><strong>Open research assets.</strong> The team released a training dataset of Flickr albums on Hugging Face and a long project write-up. I didn&#39;t find released model weights or code for pix2mem-agent itself as of today. The paper is two days old.</li>
+</ul>
+
+<h3 id="how-it-isn-t-used">How it ISN&#39;T used</h3>
+<ul>
+<li><strong>Caption-each-photo-alone</strong> indexing is what this replaces. It&#39;s still the default in most photo search pipelines because it&#39;s cheap and simple.</li>
+<li><strong>&quot;Just throw the whole library at a long-context model&quot;</strong> is the brute-force alternative the companion paper argues against: models miss evidence as context grows, and it&#39;s very expensive.</li>
+<li><strong>Hand-coded memory rules</strong> (store every fact, summarize every week) are what learned memory writing competes with. This paper&#39;s evidence, that an untrained writer made memories worse, is a point against relying on prompting alone.</li>
+</ul>
+
+<h3 id="lineage">Lineage</h3>
+<p>Image captioning (describe one picture) -&gt; RAG over captions (search descriptions instead of pixels) -&gt; contextual retrieval for text (add context before indexing) -&gt; agents that learn how to read personal photo memory (camroll-agent) -&gt; pix2mem-agent: an agent trained to write the memory itself -&gt; what assistants like Ask Photos and Personal Intelligence are racing toward.</p>
+
+<h2 id="why-it-matters-for-brendan">Why it matters for Brendan</h2>
+<p><strong>Amelia.</strong> This is the photo version of Amelia&#39;s core problem. A raw transcript line (&quot;she said Thursday works&quot;) is like a plain caption: accurate but context-free. The paper&#39;s recipe maps directly: after each conversation, a writer agent looks at that person&#39;s earlier conversations and rewrites the memory as &quot;Priya confirmed Thursday for the pitch rehearsal she first proposed last week.&quot; Two lessons transfer well. First, the dual reward: score memories both on context and on fidelity to what was literally said, or the writer will drift into storytelling. Second, the fifth-pass collapse: don&#39;t let a background job keep rewriting the same memory forever; write once, refine sparingly, and keep the original record underneath.</p>
+<p><strong>Your relationship continuity and memory startups.</strong> The paper treats memory quality as its own product axis, separate from how smart the assistant is, which is a useful framing for a startup pitch: you can win on memory without building the best model. But it also shows the permission problem your &quot;permissioned&quot; angle is built for. The writer infers things nobody said (&quot;the user is moving&quot;) and links faces across years. A permissioned memory product needs a clear line between what the user stated, what the AI inferred, and who else appears in the memory, with the ability to see and veto inferences. This paper doesn&#39;t draw that line; your product could.</p>
+<p><strong>Unstall, briefly.</strong> A real estate agent&#39;s camera roll is hundreds of near-identical kitchens. A writer agent that labels each photo with the listing, showing date and client (&quot;412 Elm, second showing with the Parks, the cracked tile they flagged&quot;) would make questions like &quot;send the Parks the photos of the tile issue&quot; answerable by voice.</p>
+
+<h2 id="key-terms">Key terms</h2>
+<dl class="definitions grid gap-3"><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Contextualized visual memory</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A photo caption that records not just what&#39;s visible but who, where, which event, and how it connects to other photos.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Memory writer vs. reader</dt><dd class="mt-3 [&>*+*]:mt-3"><p>The writer prepares memories ahead of time; the reader searches them to answer questions later. This paper trains only the writer.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Cold-start caption</dt><dd class="mt-3 [&>*+*]:mt-3"><p>The plain, one-photo-at-a-time description the writer starts from.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Dual reward</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A training score that&#39;s half &quot;captured the personal context&quot; and half &quot;kept the visual facts,&quot; so neither crowds out the other.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">GRPO</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A reinforcement learning method that has the model try the same task many times and rewards the attempts that beat the group&#39;s average.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Episodic vs. semantic questions</dt><dd class="mt-3 [&>*+*]:mt-3"><p>About one specific event, versus about patterns across a long stretch of time.</p>
+</dd></div></dl>
+<h2 id="if-you-only-have-10-more-minutes">If you only have 10 more minutes</h2>
+<p>Read the introduction (the dog bed story makes the whole idea click) and then Section 5, Results, with Table 1: it&#39;s short and shows the most surprising findings, that an untrained writer makes things worse and that general agents fall below doing nothing. Then glance at Figure 4 and Section 6 on how tool habits changed and why rewriting five times backfires. Skip the GRPO equations in Section 3.2 and the appendix tool schemas unless you plan to build this.</p>
+
+<h2 id="one-question-to-think-about">One question to think about</h2>
+<p>The writer decided, on its own, that a photo meant &quot;the user is moving.&quot; For a memory product people trust with their lives, which inferences should an AI be allowed to write down silently, which should it ask about first (&quot;looks like you moved in October, should I remember that?&quot;), and which should it never write at all, especially about the other people in the photos?</p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.15489">pix2mem-agent: Learning to Write Contextualized Visual Memories for Personal AI Agents (arXiv 2612.15489)</a></li>
+<li><a href="https://arxiv.org/html/2612.15489">Full paper, HTML version</a></li>
+<li><a href="https://arxiv.org/abs/2612.15482">Companion paper: Learning to Reason over Long-Horizon Personal Visual Data (arXiv 2612.15482)</a></li>
+<li><a href="https://thaoshibe.github.io/multimodal-personal-agent/">Project page: Multimodal Personal AI Agents</a></li>
+<li><a href="https://huggingface.co/api/papers">Hugging Face Daily Papers API listing, December 9, 2026</a></li>
+<li><a href="https://blog.google/products-and-platforms/products/photos/updates-ask-photos-search/">Google: Updates to Ask Photos and search in Google Photos</a></li>
+<li><a href="https://blog.google/innovation-and-ai/products/gemini-app/personal-intelligence-nano-banana-us-expansion/">Google: Personal Intelligence expands to all eligible US users</a></li>
+<li><a href="https://anthropic.com/research/contextual-retrieval">Anthropic: Introducing Contextual Retrieval</a></li>
+<li><a href="https://techcrunch.com/2025/10/28/mem0-raises-24m-from-yc-peak-xv-and-basis-set-to-build-the-memory-layer-for-ai-apps">TechCrunch: Mem0 raises $24M to build the memory layer for AI apps</a></li>
+</ul>
+
+</div>
+</article>
+<nav aria-label="More papers" class="mt-20 grid gap-3 sm:grid-cols-2">
+<a href="/papers/day/77/" class="group rounded-card bg-surface-raised p-5 shadow-lift transition-colors hover:bg-line">
+<span class="inline-flex items-center gap-1.5 text-meta text-text-muted"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 transition-transform group-hover:-translate-x-0.5"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg> Day 77</span>
+<span class="mt-1 block font-semibold">Speak Early, Commit Late (a voice AI that starts talking in a second but waits to say the answer until it has actually worked it out)</span>
+</a>
+
+</nav>
+</main>
+</body>
+</html>
