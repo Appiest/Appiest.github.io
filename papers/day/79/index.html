@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en" class="antialiased">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1117">
+<title>Day 79: Feed-Forward Long Sequence Streaming 3D Gaussian Splatting with Token Memory Retrieval</title>
+<meta name="description" content="ReMemSplat turns a long stream of video frames into a 3D scene in one pass per chunk by checking what it has already built, adding new 3D blobs only where the scene is missing or wrong, and fixing old blobs that new frames contradict, which beats every offline and streaming rival while using far fewer blobs and handling sequences too long for other models.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/papers/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/papers/assets/papers.css">
+</head>
+<body class="min-h-dvh bg-surface font-sans text-text">
+<main class="mx-auto max-w-5xl px-4 pb-24 pt-8 sm:px-8">
+<a href="/papers/" class="inline-flex items-center gap-2 rounded-md py-2 text-meta font-semibold text-text-muted transition-colors hover:text-text">
+<span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span>All papers
+</a>
+<div class="mt-4">
+<div class="relative aspect-[16/10] overflow-hidden rounded-card bg-surface-sunken shadow-lift sm:aspect-[3/1]">
+  <div aria-hidden="true" class="grid-paper absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_85%)]"></div>
+  <div class="absolute inset-x-0 top-[50%] sm:top-[56%]">
+    <span class="absolute h-px bg-text-muted/35" style="left:7%;width:18.02%"></span><span class="absolute h-px bg-text-muted/35" style="left:26.82%;width:66.18%"></span>
+    <span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:7%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:18.35%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:34.3%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:38.5%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:42.69%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:46.88%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:55.27%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:59.46%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:67.84%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:72.04%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:76.23%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:80.42%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:93%"></span>
+    <span class="absolute -translate-x-1/2 -translate-y-1/2 scale-[2.25]" style="left:93%"><span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span></span>
+    <span class="absolute bottom-5 text-title tabular-nums -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-2" style="left:7%">1950</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-1/2" style="left:25.92%">2010</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+  </div>
+  
+</div>
+</div>
+<article class="mx-auto mt-10 max-w-[68ch]">
+<h1 class="text-title">Feed-Forward Long Sequence Streaming 3D Gaussian Splatting with Token Memory Retrieval</h1>
+<dl class="mt-6 grid grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-4"><div><dt class="text-meta text-text-muted">Day</dt><dd class="text-meta font-semibold">79</dd></div><div><dt class="text-meta text-text-muted">Authors</dt><dd class="text-meta font-semibold">Honggyu An, Mungyeom Kim, Minkyeong Jeon, Jisang Han, Jaewoo Jung, Sunghwan Hong, Takuya Narihira, Kazumi Fukuda, Donghwan Shin, Yuki Mitsufuji, Seungryong Kim</dd></div><div><dt class="text-meta text-text-muted">Year</dt><dd class="text-meta font-semibold">2026</dd></div><div><dt class="text-meta text-text-muted">Track</dt><dd class="text-meta font-semibold">Frontier</dd></div></dl>
+<a href="https://arxiv.org/abs/2612.17335" class="mt-8 inline-flex items-center gap-2 rounded-lg bg-surface-raised px-4 py-2.5 font-semibold shadow-lift transition-colors hover:bg-line">
+<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 text-accent"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg>Read the paper
+</a>
+<p class="mt-10 text-lead text-accent">ReMemSplat turns a long stream of video frames into a 3D scene in one pass per chunk by checking what it has already built, adding new 3D blobs only where the scene is missing or wrong, and fixing old blobs that new frames contradict, which beats every offline and streaming rival while using far fewer blobs and handling sequences too long for other models.</p>
+<div class="notes mt-10">
+<h2 id="tl-dr">TL;DR</h2>
+<p>To build a 3D model of a big space from a long video without the model getting heavier, blurrier and more confused with every new clip, check what you&#39;ve already built, only add 3D pieces where something is missing or wrong, and let new footage correct old pieces it contradicts.</p>
+
+<h2 id="what-it-builds-on">What it builds on</h2>
+<ul>
+<li><strong>3D Gaussian Splatting (Day 20)</strong>: the scene is stored as millions of tiny, soft, colored 3D blobs called Gaussians. This paper is a direct descendant.</li>
+<li><strong>NeRF (Day 13)</strong>: the original &quot;learn a scene from photos and render new viewpoints&quot; idea that splatting replaced for speed.</li>
+<li><strong>Transformer (Day 9)</strong>: the decoder and the refiner are attention-based networks that let pieces of the scene &quot;look at&quot; image features and at each other.</li>
+<li><strong>RAG (Day 14)</strong>: the &quot;token memory retrieval&quot; is retrieval applied to 3D: instead of fetching relevant documents, the model fetches the relevant pieces of the scene it already built.</li>
+<li><strong>ResNet (Day 8)</strong>: a ResNet encoder turns error maps into features for the refiner.</li>
+<li>Recent frontier days on 3D: <strong>π^4 (Day 57)</strong> turned photos and video into moving 3D scenes, <strong>Depth Pro 2 (Day 59)</strong> measured real distances from one camera, and <strong>Agentic Geometric Perception (Day 72)</strong> wrote measuring programs per photo. Today&#39;s paper is about the next practical step: keeping a 3D scene growing and correct as a camera keeps moving.</li>
+</ul>
+
+<h2 id="the-world-before-this-paper">The world before this paper</h2>
+<p>There were two ways to get a Gaussian splat of a space, and both broke on long captures. The classic way, <strong>per-scene optimization</strong>, takes all your photos and grinds on them for minutes to hours until the blobs explain every photo. It looks great but is slow (Meta&#39;s Hyperscape Capture, for example, uploads your room scan to Meta&#39;s servers and can take up to 8 hours). The newer way, <strong>feed-forward</strong> splatting, trains a network once on thousands of scenes so it can look at new photos and spit out the blobs in a single pass, in seconds. But feed-forward models usually look at all photos at once, so memory explodes as the video gets longer: on a 2,803-frame sequence in this paper, every offline model ran out of memory on an 80 GB H100 GPU. The fix people tried was <strong>streaming</strong>: feed the video in chunks and add each chunk&#39;s blobs to a growing scene. That created two new problems. First, each chunk re-creates blobs for surfaces the scene already has, so the same wall gets built five times, slightly misaligned each time, and errors pile up (called <strong>drift</strong>). Second, because every blob is semi-transparent and blends with whatever is behind it, a few bad blobs from one chunk can float in front of good surfaces and ruin views from earlier chunks. The paper calls this <strong>interference</strong>.</p>
+
+<h2 id="core-ideas">Core ideas</h2>
+<h3 id="1-only-build-where-the-scene-is-missing-or-wrong">1. Only build where the scene is missing or wrong</h3>
+<p><strong>What it is.</strong> Before generating anything for a new chunk of frames, ReMemSplat renders the scene it has built so far from the new camera positions and compares that picture to the real frames. Where the old scene already explains what the camera sees, it generates nothing. New blobs go only where there&#39;s a gap or a mistake. The paper calls this the <strong>3D Gaussian spatial memory</strong>.</p>
+<p><strong>How it works, step by step.</strong></p>
+<ol>
+<li>A new chunk of frames arrives (24 frames at a time in the tests), along with each frame&#39;s camera position. The paper assumes these positions are known.</li>
+<li>For each frame, the model renders the existing scene from that exact viewpoint. This produces two maps. An <strong>opacity map</strong> shows which pixels are covered by any blobs at all. An <strong>error map</strong> shows where the rendered image disagrees with the real photo.</li>
+<li>A tiny network fuses those two into a <strong>coverage map</strong>: a score per pixel for &quot;how well is this already reconstructed?&quot;</li>
+<li>The model&#39;s image features are grouped into clusters with <strong>k-means</strong> (an algorithm that groups similar points around centers). Here it&#39;s <em>weighted</em> k-means: poorly covered regions count heavily, well-covered regions count for almost nothing. So the cluster centers, which become <strong>query tokens</strong> (seeds that each grow into a little bundle of Gaussians), land almost entirely in new or broken areas.</li>
+<li>Even the <em>number</em> of seeds scales with how much is new. Walk down a hallway you&#39;ve already scanned and the model adds very little; turn into a new room and it adds a lot.</li>
+</ol>
+<p>This only works because the base model is <strong>query-based</strong>: it builds blobs from a set of seeds you choose, rather than predicting one blob per pixel of every frame. Pixel-aligned models have no clean way to say &quot;don&#39;t make blobs here.&quot; Choosing where to plant seeds is the control knob.</p>
+<p><strong>Analogy.</strong> Painting a mural while people keep handing you new reference photos. A naive painter repaints the whole wall for each photo, layering slightly different versions on top of each other until it&#39;s muddy. ReMemSplat holds the new photo up to the existing wall, squints, and only paints the patches that are blank or clearly wrong.</p>
+<p><strong>Mental picture.</strong> You film your kitchen, then keep walking into the living room. Chunk 5 still shows part of the kitchen counter plus the first view of the couch. The counter renders fine from the old blobs, so its coverage is high and it gets no new seeds. The couch is blank, so nearly all the new seeds go there.</p>
+
+<h3 id="2-remember-the-notes-behind-earlier-pieces-and-fetch-the-relevant-ones">2. Remember the &quot;notes&quot; behind earlier pieces, and fetch the relevant ones</h3>
+<p><strong>What it is.</strong> Every bundle of blobs comes from a <strong>token</strong>, a compact list of numbers summarizing what the network understood about that patch of the scene. ReMemSplat keeps every token from every earlier chunk in a <strong>token memory</strong>. When building new blobs, it retrieves the old tokens most relevant to the current frames and lets the new seeds consult them. This is the &quot;token memory retrieval&quot; in the title.</p>
+<p><strong>How it works.</strong></p>
+<ol>
+<li>For each stored token, count how many of the current frames its blobs show up in. Tokens visible in many current frames are the most relevant.</li>
+<li>Take the top scorers (a fixed number, like a search engine returning the top results).</li>
+<li>Attach to each retrieved token the exact parameters of its blobs (position, size, color), so the new network sees both &quot;what I understood&quot; and &quot;what I actually built.&quot;</li>
+<li>When the decoder refines the new seeds, they can pay attention to these memory tokens. The memory tokens are read-only: they inform the new pieces but aren&#39;t changed in this step.</li>
+</ol>
+<p><strong>Analogy.</strong> A contractor finishing a renovation started by an earlier crew. Instead of guessing, they pull the earlier crew&#39;s notes for this specific room (&quot;load-bearing wall here, wiring runs there&quot;) so their new work lines up with the old work.</p>
+<p><strong>How much it matters.</strong> Honestly, a little on its own: the paper says it &quot;slightly improves all metrics,&quot; because it mostly helps the small poorly reconstructed regions. Its bigger job is in idea 3, where retrieval is what keeps the refiner from running out of memory.</p>
+
+<h3 id="3-let-new-footage-repair-old-pieces-but-only-the-ones-it-touches">3. Let new footage repair old pieces, but only the ones it touches</h3>
+<p><strong>What it is.</strong> A <strong>streaming token refiner</strong> that, after each chunk, adjusts both the new blobs and the old blobs that the new frames can see, so that neither ruins the other. This is how the model fixes interference and how it can update a scene when something changes.</p>
+<p><strong>How it works.</strong></p>
+<ol>
+<li>Retrieve the existing tokens whose blobs actually contribute pixels to the current frames (above a threshold). Everything else in the scene is frozen.</li>
+<li>Render error maps twice: once without the new blobs and once with them. The difference shows exactly where the new blobs helped and where they hurt. The refiner also checks a few randomly chosen frames from earlier chunks, so it notices if new blobs are wrecking old views.</li>
+<li>Tag each token as &quot;new&quot; or &quot;existing&quot; (a learned label called a <strong>type embedding</strong>) so the refiner knows which is which.</li>
+<li>A <strong>Point Transformer</strong> (a transformer designed for points scattered in 3D space) looks at these tokens, their positions and the error features, and predicts small corrections to each.</li>
+<li>Re-render, and repeat a few times.</li>
+</ol>
+<p>Because only touched tokens are refined, the cost grows with how much is new, not with the size of the whole scene.</p>
+<p><strong>Analogy.</strong> A museum restorer working room by room. When a new section is added, they don&#39;t re-restore the entire building; they fix the new wall and any old paintings that the new lighting now shows are off.</p>
+<p><strong>Mental picture of the payoff.</strong> On Day 0 you scan an office with a chair in the corner. On Day 1 the chair is gone. A streaming model that can only add blobs leaves a ghost chair floating there forever. ReMemSplat&#39;s refiner sees that the old chair blobs now contradict the new frames and fades them out.</p>
+
+<h3 id="how-it-learns-to-do-this">How it learns to do this</h3>
+<p>Training (on the DL3DV dataset of real scenes, 100,000 steps on 4 H100 GPUs) uses three rules worth knowing. New blobs are graded only on regions the old scene got wrong or didn&#39;t cover, so they learn to fill gaps rather than duplicate. New blobs are penalized for showing up where the scene was already fine. And the combined scene is graded as a whole, so new and old blobs learn to line up. One technical wrinkle: k-means isn&#39;t something a network can learn through directly, so they make each blob&#39;s opacity depend on its coverage weight, which lets the training signal reach the coverage network anyway.</p>
+
+<h3 id="walkthrough-one-chunk-arriving">Walkthrough: one chunk arriving</h3>
+<details class="walkthrough group">
+<summary class="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-md py-1 text-meta font-semibold text-accent [&::-webkit-details-marker]:hidden"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-3.5 transition-transform duration-200 group-open:rotate-90"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg><span class="group-open:hidden">Walk through it</span><span class="hidden group-open:inline">Hide the walkthrough</span></summary>
+<div class="mt-3 [&>*+*]:mt-4"><ol>
+<li>Frames 97 to 120 of a long hallway video arrive with their camera positions.</li>
+<li>The model renders its current scene from those 24 viewpoints. The first half of the hallway looks right. A doorway on the left, newly in view, is a dark hole. A bit of ceiling looks smeared.</li>
+<li>The coverage map is high on the walls, low on the doorway and medium-low on the ceiling smear.</li>
+<li>Weighted k-means puts most new seeds in the doorway and a few on the ceiling. The walls get none.</li>
+<li>The seeds consult the top retrieved memory tokens (the nearby wall and ceiling pieces) so the new doorway lines up with the existing wall.</li>
+<li>New blobs are decoded and added to the scene.</li>
+<li>The refiner pulls in the existing ceiling and wall tokens visible in these frames, plus checks a few old frames. It nudges the smeared ceiling blobs into place and slightly trims a new blob that was poking in front of the wall in an earlier view.</li>
+<li>Total time for this chunk: about one to one and a half seconds on an H100.</li>
+</ol>
+</div>
+</details>
+<h2 id="what-they-showed">What they showed</h2>
+<p><strong>The scoreboard.</strong> The main measure is <strong>PSNR</strong> (peak signal-to-noise ratio): render the scene from a camera position the model never saw, compare to the real photo, and score how close it is. Higher is better, and it&#39;s logarithmic: each 3 points means roughly half the pixel error. They also count the number of Gaussians (#G), since fewer means smaller files and faster rendering. They held out every third frame as a test view.</p>
+<p><strong>Long sequences: the headline.</strong> On TartanAir (simulated environments with long camera paths), as the number of input frames grew:</p>
+<table>
+<thead>
+<tr>
+<th>Frames in</th>
+<th>ReMemSplat PSNR</th>
+<th>Its Gaussians</th>
+<th>Best rival</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>128</td>
+<td>26.66</td>
+<td>0.8 million</td>
+<td>tttLRM 23.45 with 11.2 million</td>
+</tr>
+<tr>
+<td>256</td>
+<td>25.34</td>
+<td>1.4 million</td>
+<td>TokenGS (offline) 21.73</td>
+</tr>
+<tr>
+<td>512</td>
+<td>23.80</td>
+<td>2.4 million</td>
+<td>TokenGS (offline) 19.65</td>
+</tr>
+<tr>
+<td>All 2,803</td>
+<td>24.37</td>
+<td>2.9 million</td>
+<td>ReCoSplat 18.27 with 35.5 million</td>
+</tr>
+</tbody></table>
+<p>At the full length, every offline model ran out of memory, and the only streaming rivals that survived scored about 6 points lower while using 12 times more Gaussians (ReCoSplat) or capped their Gaussians so tightly that quality collapsed (S2Tok, 14.85). Notice that rivals get much worse as the video gets longer (tttLRM falls from 23.45 to 13.62 between 128 and 512 frames), while ReMemSplat barely moves. That stability is the point of the paper.</p>
+<p><strong>Real places, no retraining.</strong> It was trained only on DL3DV, then tested cold on other datasets. On ScanNet (real indoor rooms, about 1,800 frames) it scored 21.84 versus 17.65 for ReCoSplat, with 4.5 million Gaussians versus 46.4 million. On Oxford-Spires (Oxford college buildings) it scored 22.70 versus 18.43 for the next best. Overall it used about 0.44 times as many Gaussians as ZipSplat, the offline model it&#39;s built on, while beating it.</p>
+<p><strong>Each idea earns its place.</strong> On TartanAir with 256 frames: the offline ZipSplat baseline scored 19.38. Naively running ZipSplat chunk by chunk scored 15.88 (worse, because of duplication and interference). Adding the &quot;only build where needed&quot; spatial memory jumped to 22.75, already beating offline. Adding token retrieval and the refiner brought it to 25.34. So the biggest gains came from idea 1 and idea 3.</p>
+<p><strong>Old views stay good.</strong> In a chart tracking how views from early chunks hold up as more chunks are added, rivals steadily degrade. ReMemSplat&#39;s early views stay stable and sometimes improve, because later chunks can fix earlier mistakes.</p>
+<p><strong>Scenes that change.</strong> On the CL-Splats benchmark (scan a room on &quot;Day 0,&quot; move objects, rescan on &quot;Day 1&quot;), ReMemSplat scored 28.36 on Day 1 versus 23.21 for the best feed-forward rival. Slow per-scene optimization methods were close: GaME scored 27.90 on Day 1, and MonoGS actually beat ReMemSplat on Day 0 (29.85 versus 27.78). So the claim is &quot;competitive with hours of optimization, in seconds,&quot; not &quot;better than everything.&quot;</p>
+<p><strong>Why it&#39;s convincing.</strong> The gains are large (several PSNR points, which is a big visible difference), hold across five datasets it wasn&#39;t tuned on, and come with an ablation that shows each part&#39;s contribution. The Gaussian counts make the efficiency story concrete.</p>
+
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li><strong>It needs to know where the camera was.</strong> The paper feeds in camera positions (ground truth in the experiments). On a phone, ARKit or ARCore can supply these, but they&#39;re noisier than ground truth, and the paper doesn&#39;t test with them.</li>
+<li><strong>Static scenes only, within a chunk.</strong> It can handle &quot;the chair moved between visits,&quot; but not a person walking through the shot. Moving things get smeared or leave traces. The authors say so directly.</li>
+<li><strong>Low resolution.</strong> Test images are resized so the short side is 252 pixels. That&#39;s far below what a phone captures, and fine detail suffers.</li>
+<li><strong>Big hardware.</strong> About one to one and a half seconds per 24-frame chunk on an H100 data center GPU. Nothing here runs on a phone yet.</li>
+<li><strong>Memory still grows.</strong> Slower than rivals, because it grows with the size of the space rather than the number of frames, but it isn&#39;t constant. A building-sized scan will eventually hit limits.</li>
+<li><strong>Appearance, not measurement.</strong> The score is &quot;does it look right from a new angle,&quot; not &quot;are the walls in exactly the right place in centimeters.&quot; Gaussian splats are fuzzy by nature.</li>
+<li><strong>Very new.</strong> Posted two days ago with no independent replication yet. The project page links a GitHub repository, but I couldn&#39;t check from here whether code or weights are actually posted.</li>
+</ul>
+
+<h2 id="where-this-is-today">Where this is today</h2>
+<h3 id="how-it-is-used">How it IS used</h3>
+<ul>
+<li><strong>Gaussian splatting is a mainstream capture format.</strong> Phone apps like <strong>Polycam</strong>, <strong>KIRI Engine</strong> and Niantic&#39;s <strong>Scaniverse</strong> capture splats; a July 2026 roundup describes Scaniverse as offering free, unlimited, on-device splat processing with most captures finishing in under 90 seconds. These rely on the Day 20 idea; I couldn&#39;t verify which of them use feed-forward models versus fast optimization under the hood.</li>
+<li><strong>Headset room capture exists, but it&#39;s slow.</strong> Meta&#39;s <strong>Horizon Hyperscape Capture</strong> (beta, Quest 3 and 3S) has you walk a room, then uploads to Meta&#39;s servers, where processing can take up to 8 hours. That&#39;s exactly the per-scene optimization bottleneck feed-forward streaming aims to remove.</li>
+<li><strong>Splats are now a standard file type.</strong> The Khronos Group&#39;s <strong>KHR_gaussian_splatting</strong> extension for glTF (the &quot;JPEG of 3D&quot;) was announced as a release candidate in February 2026 and, per Radiance Fields&#39; tracking of the glTF registry, marked ratified on September 3, 2026. CesiumJS, Babylon.js and PlayCanvas support it. Scans from models like this one have a standard place to land.</li>
+<li><strong>The backbone is open.</strong> ReMemSplat is built on ByteDance Seed&#39;s <strong>Depth Anything 3</strong>, whose larger models can predict Gaussians directly and which ships a DA3-Streaming mode for long videos. Note the licensing: the Gaussian-capable large models are non-commercial (CC BY-NC 4.0), while the smaller models are Apache 2.0.</li>
+<li><strong>Feed-forward streaming splatting itself</strong> is still a research area. ReCoSplat, tttLRM, S2Tok and others are all 2026 papers. I found no shipping product that I can confirm uses this approach.</li>
+</ul>
+
+<h3 id="how-it-isn-t-used">How it ISN&#39;T used</h3>
+<ul>
+<li><strong>Per-pixel streaming splats</strong> (predict blobs for every pixel of every chunk and merge them) are what this paper argues against. They&#39;re simpler but bloat and drift on long captures.</li>
+<li><strong>Hand-tuned SLAM thresholds.</strong> Earlier splatting SLAM systems (SplaTAM, Gaussian-SLAM) added blobs where opacity fell below a fixed cutoff and optimized every frame, often with depth sensors. ReMemSplat learns where to add instead of using fixed thresholds, and skips the per-frame optimization.</li>
+<li><strong>NeRF for consumer capture</strong> has largely given way to splats in capture apps, because splats render in real time. Luma AI, which made its name on free radiance field capture, now leads with its Dream Machine video generator.</li>
+</ul>
+
+<h3 id="lineage">Lineage</h3>
+<p>NeRF (2020, learn a scene, slow to render) -&gt; 3D Gaussian Splatting (2023, fast blobs, slow per-scene optimization) -&gt; feed-forward splatting (2024 to 2026, blobs in one pass, but all photos at once) -&gt; streaming feed-forward splatting (2026, chunk by chunk, but duplicates and drifts) -&gt; ReMemSplat: streaming that checks memory, adds only what&#39;s new and repairs what it touches -&gt; what scanning apps and headsets will want for instant, updatable room captures.</p>
+
+<h2 id="why-it-matters-for-brendan">Why it matters for Brendan</h2>
+<p><strong>Standard Physics.</strong> This is the most direct connection in weeks. Your user walks through a space with a phone; that&#39;s a long, chunked video stream with camera positions from ARKit, which is exactly this paper&#39;s input. Three lessons transfer. First, the &quot;only build where needed&quot; idea is what makes a long walk-through of a whole building feasible instead of a single room. Second, the Day 0 / Day 1 result is a product feature: rescan after a renovation or after furniture moves, and update only what changed, which fits re-inspection for ADA compliance. Third, the limitation matters: splats are built to look right, not to measure right. An ADA check needs real distances (door width, ramp slope, turning radius), so you&#39;d pair a splat for the visual record with a metric geometry source like ARKit&#39;s LiDAR mesh or a depth model like Depth Pro 2 (Day 59). The splat shows the inspector what you saw; the measurements come from geometry.</p>
+<p><strong>Amelia and your memory startups.</strong> The memory design here is a clean pattern outside 3D. Before writing a new memory, check what you already have (&quot;render the old scene&quot;). Only write what&#39;s new or wrong. Retrieve just the relevant old memories when processing something new. And let new evidence revise old memories it contradicts, but only the ones it touches. That&#39;s a good blueprint for per-person conversation memory that doesn&#39;t bloat with duplicates or leave &quot;ghost chairs,&quot; stale facts that are no longer true.</p>
+
+<h2 id="key-terms">Key terms</h2>
+<dl class="definitions grid gap-3"><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Gaussian splat</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A 3D scene stored as many small, soft, colored, semi-transparent blobs that can be rendered from any angle in real time.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Feed-forward reconstruction</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A trained network that produces the 3D scene in one pass from new photos, instead of optimizing each scene from scratch.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Streaming reconstruction</dt><dd class="mt-3 [&>*+*]:mt-3"><p>Processing video in chunks as it arrives and growing the scene, instead of loading every frame at once.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Coverage map</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A per-pixel score of how well the existing scene already explains a new frame, built from an opacity map and an error map.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Query token</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A seed in the network that grows into a small bundle of Gaussians; choosing where to plant seeds controls where geometry is added.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Interference</dt><dd class="mt-3 [&>*+*]:mt-3"><p>When blobs from one chunk float in front of correct surfaces and ruin views from other chunks.</p>
+</dd></div></dl>
+<h2 id="if-you-only-have-10-more-minutes">If you only have 10 more minutes</h2>
+<p>Read the Introduction and look closely at Figure 2: it shows the two problems (duplicate blobs and interference) in one picture, and the rest of the paper is the fix. Then read Section 3.3 on the spatial memory, which is the biggest single idea, and look at Figure 7, the chart of early views holding steady while rivals degrade. If you have time left, Section 4.2&#39;s &quot;Continual Scene Update&quot; with Figure 5 shows the ghost-object fix. Skip the loss equations in Section 3.5 and the dataset protocol in Appendix B.</p>
+
+<h2 id="one-question-to-think-about">One question to think about</h2>
+<p>ReMemSplat decides what to keep, what to add and what to overwrite by comparing its memory to new evidence. For a scan someone relies on (an accessibility report, an insurance claim, a property record), should old versions ever be overwritten, or should the system keep every Day 0 alongside every Day 1, so a person can see what changed and when?</p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.17335">Feed-Forward Long Sequence Streaming 3D Gaussian Splatting with Token Memory Retrieval (arXiv 2612.17335)</a></li>
+<li><a href="https://arxiv.org/html/2612.17335">Full paper, HTML version</a></li>
+<li><a href="https://cvlab-kaist.github.io/ReMemSplat/">ReMemSplat project page</a></li>
+<li><a href="https://huggingface.co/papers">Hugging Face Daily Papers, December 11, 2026</a></li>
+<li><a href="https://radiancefields.com/luma-ai-alternatives">Radiance Fields: Luma AI alternatives, 5 Gaussian splatting capture apps (July 2026)</a></li>
+<li><a href="https://www.meta.com/help/quest/1088536553019177/">Meta: Horizon Hyperscape Capture (Beta) getting started and best practices</a></li>
+<li><a href="https://architosh.com/2026/02/the-khronos-group-announces-gltf-gaussian-splatting-standard/">Architosh: The Khronos Group announces glTF Gaussian splatting standard (February 2026)</a></li>
+<li><a href="https://radiancefields.com/platforms/the-khronos-group">Radiance Fields: The Khronos Group platform page (ratification status)</a></li>
+<li><a href="https://raw.githubusercontent.com/ByteDance-Seed/Depth-Anything-3/main/README.md">Depth Anything 3 README (ByteDance Seed)</a></li>
+</ul>
+
+</div>
+</article>
+<nav aria-label="More papers" class="mt-20 grid gap-3 sm:grid-cols-2">
+<a href="/papers/day/78/" class="group rounded-card bg-surface-raised p-5 shadow-lift transition-colors hover:bg-line">
+<span class="inline-flex items-center gap-1.5 text-meta text-text-muted"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 transition-transform group-hover:-translate-x-0.5"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg> Day 78</span>
+<span class="mt-1 block font-semibold">pix2mem-agent (an AI that rereads your camera roll and writes down what each photo means to you)</span>
+</a>
+
+</nav>
+</main>
+</body>
+</html>
