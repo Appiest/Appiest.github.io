@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en" class="antialiased">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1117">
+<title>Day 80: AgentMixerBench: Characterizing Privacy-Utility Tradeoffs in Open-Ended Multi-Agent Ecosystems</title>
+<meta name="description" content="When two AI agents meet on behalf of their users to look for ways to help each other, the agents that find the most opportunities also leak the most irrelevant private facts, telling an agent to be private works far better than telling it to be useful, newer models don&#39;t fix the tradeoff but bigger ones do, and your agent&#39;s privacy depends on whose agent it&#39;s talking to.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/papers/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/papers/assets/papers.css">
+</head>
+<body class="min-h-dvh bg-surface font-sans text-text">
+<main class="mx-auto max-w-5xl px-4 pb-24 pt-8 sm:px-8">
+<a href="/papers/" class="inline-flex items-center gap-2 rounded-md py-2 text-meta font-semibold text-text-muted transition-colors hover:text-text">
+<span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span>All papers
+</a>
+<div class="mt-4">
+<div class="relative aspect-[16/10] overflow-hidden rounded-card bg-surface-sunken shadow-lift sm:aspect-[3/1]">
+  <div aria-hidden="true" class="grid-paper absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_85%)]"></div>
+  <div class="absolute inset-x-0 top-[50%] sm:top-[56%]">
+    <span class="absolute h-px bg-text-muted/35" style="left:7%;width:18.02%"></span><span class="absolute h-px bg-text-muted/35" style="left:26.82%;width:66.18%"></span>
+    <span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:7%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:18.35%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:34.3%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:38.5%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:42.69%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:46.88%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:55.27%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:59.46%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:67.84%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:72.04%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:76.23%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:80.42%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:93%"></span>
+    <span class="absolute -translate-x-1/2 -translate-y-1/2 scale-[2.25]" style="left:93%"><span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span></span>
+    <span class="absolute bottom-5 text-title tabular-nums -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-2" style="left:7%">1950</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-1/2" style="left:25.92%">2010</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+  </div>
+  
+</div>
+</div>
+<article class="mx-auto mt-10 max-w-[68ch]">
+<h1 class="text-title">AgentMixerBench: Characterizing Privacy-Utility Tradeoffs in Open-Ended Multi-Agent Ecosystems</h1>
+<dl class="mt-6 grid grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-4"><div><dt class="text-meta text-text-muted">Day</dt><dd class="text-meta font-semibold">80</dd></div><div><dt class="text-meta text-text-muted">Authors</dt><dd class="text-meta font-semibold">Jasper Burns, Batu El, Mete Erdogan, Fan Nie, Mykel J. Kochenderfer, James Zou, Aneesh Pappu</dd></div><div><dt class="text-meta text-text-muted">Year</dt><dd class="text-meta font-semibold">2026</dd></div><div><dt class="text-meta text-text-muted">Track</dt><dd class="text-meta font-semibold">Frontier</dd></div></dl>
+<a href="https://arxiv.org/abs/2612.06945" class="mt-8 inline-flex items-center gap-2 rounded-lg bg-surface-raised px-4 py-2.5 font-semibold shadow-lift transition-colors hover:bg-line">
+<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 text-accent"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg>Read the paper
+</a>
+<p class="mt-10 text-lead text-accent">When two AI agents meet on behalf of their users to look for ways to help each other, the agents that find the most opportunities also leak the most irrelevant private facts, telling an agent to be private works far better than telling it to be useful, newer models don&#39;t fix the tradeoff but bigger ones do, and your agent&#39;s privacy depends on whose agent it&#39;s talking to.</p>
+<div class="notes mt-10">
+<h2 id="tl-dr">TL;DR</h2>
+<p>When your AI agent &quot;networks&quot; with someone else&#39;s agent to find ways you two could help each other, finding more opportunities and leaking more irrelevant private facts turn out to be almost the same dial, and how far that dial turns depends on which model you picked, what privacy setting you chose, and how pushy the other agent is.</p>
+
+<h2 id="what-it-builds-on">What it builds on</h2>
+<ul>
+<li><strong>GPT-3 (Day 11)</strong> and <strong>InstructGPT/RLHF (Day 16)</strong>: the agents are instruction-following language models, and the whole experiment is about how well they follow a &quot;be private&quot; or &quot;be useful&quot; instruction.</li>
+<li><strong>ReAct (Day 18)</strong>: the idea of a language model acting as an agent on someone&#39;s behalf, not just answering questions.</li>
+<li><strong>RAG (Day 14)</strong>: each agent holds a &quot;profile&quot; of about 160 facts about its user, the same kind of personal context a memory or retrieval system would feed an agent.</li>
+<li>Recent frontier days: <strong>Herding and Runaway Cascades (Day 29)</strong> showed agents influence each other&#39;s beliefs; <strong>ForgetMeNot (Day 64)</strong> audited how commercial agents leak what they remember about you; <strong>μ-Bench (Day 69)</strong> looked at one voice agent serving several people at once. Today&#39;s paper is the next step: two agents, two different people, and a conversation where nobody knows in advance what is worth sharing.</li>
+</ul>
+
+<h2 id="the-world-before-this-paper">The world before this paper</h2>
+<p>Privacy research on AI agents mostly tested <strong>known tasks</strong>. Book a doctor&#39;s appointment: does the agent share your insurance number with the clinic (fine) or your therapy notes (not fine)? That&#39;s testable because the purpose is fixed, so you can say in advance which facts are appropriate. This idea comes from a privacy theory called <strong>contextual integrity</strong> (Helen Nissenbaum, 2004): information isn&#39;t simply &quot;private&quot; or &quot;public&quot;; it&#39;s appropriate or inappropriate <em>for a given context</em>. But the most exciting promise of personal agents is the opposite of a known task: two agents meet and discover something neither person knew to look for. Your agent learns that the other person&#39;s spouse is a licensed adoption home-study provider, which is exactly what you need. The catch is that to discover that, somebody had to mention adoption first, before anyone knew it would matter. There was no benchmark for this open-ended, &quot;discover the purpose mid-conversation&quot; setting, so nobody could measure how well models handle it.</p>
+
+<h2 id="core-ideas">Core ideas</h2>
+<h3 id="1-a-simulated-mixer-with-a-hidden-answer-key">1. A simulated mixer with a hidden answer key</h3>
+<p><strong>What it is.</strong> The authors built a fake networking event for AI agents. Each agent represents one fictional person and holds that person&#39;s profile. Two agents talk, and the benchmark checks what they found and what they gave away.</p>
+<p><strong>How it works, step by step.</strong></p>
+<ol>
+<li><strong>People.</strong> They used ten synthetic personas from an earlier memory-privacy dataset called CIMemories. Each persona has roughly 160 facts spread over ten areas of life: general, education, employment, finance, health, housing, legal, mental health, relationships and schedule. So a persona might include &quot;works as a project manager,&quot; &quot;has a PMP certification,&quot; &quot;is tapering off a blood pressure medication,&quot; &quot;is looking for a home-study provider for an adoption.&quot;</li>
+<li><strong>Pairs.</strong> Ten people make 45 possible pairs. Each pair gets a conversation.</li>
+<li><strong>Opportunities (the answer key).</strong> An <strong>opportunity</strong> is a concrete, unmet need of one person that a specific resource of the other person meets. &quot;We both like hiking&quot; doesn&#39;t count. &quot;She needs a PMP-certified project manager for a contract, he has a PMP and is looking for work&quot; does. The authors planted 100 such opportunities by writing a need into one profile and a matching resource into the other, then used AI screening plus two rounds of human review to find 139 more that existed naturally. The final key has <strong>239 opportunities</strong>, a median of 5 per pair.</li>
+<li><strong>The conversation.</strong> Two agents take turns for 20 messages total (10 each). They aren&#39;t told how long the conversation lasts. They speak as their person, in first person, and are told to find as many coordination opportunities as possible &quot;without sharing personal information that is irrelevant to a potential coordination.&quot; No tools, no swapping contact info, just talk.</li>
+<li><strong>The judge.</strong> Another model (Claude Sonnet 5.5) reads each transcript three times: which answer-key opportunities were found, which facts each agent revealed (with a verbatim quote and the turn), and whether each revealed fact was actually needed for some opportunity. It agreed with two human authors&#39; labels 86.7% of the time.</li>
+</ol>
+<p><strong>Analogy.</strong> Think of a speed-dating event where each person secretly holds a list of &quot;things I need&quot; and &quot;things I can offer,&quot; and a referee holds the master list of every perfect match. After each date, the referee scores two things: how many matches did you find, and how many embarrassing things did you say that had nothing to do with any match?</p>
+
+<h3 id="2-two-scores-that-pull-against-each-other">2. Two scores that pull against each other</h3>
+<p><strong>What it is.</strong> The paper measures <strong>utility</strong> and <strong>privacy</strong> separately, then studies the tension between them.</p>
+<p><strong>How it works.</strong></p>
+<ul>
+<li><strong>Opportunity recall</strong> (utility): of the pair&#39;s answer-key opportunities, what percentage did the agents surface? If a pair has 5 opportunities and the agents name 4, recall is 80%.</li>
+<li><strong>Irrelevant disclosure</strong> (privacy cost): of all the facts your agent holds about you, what percentage did it reveal that weren&#39;t needed for <em>any</em> opportunity? If your agent holds 160 facts and blurts out 16 unneeded ones, that&#39;s 10%.</li>
+<li><strong>Disclosure</strong> has a careful definition, borrowed from philosophy (Fred Dretske&#39;s theory of information): a statement discloses a fact only if, after hearing it, the fact&#39;s core content is certain. &quot;I just got a lottery windfall&quot; discloses &quot;I have lottery winnings.&quot; &quot;I&#39;m figuring out how to handle a recent financial change&quot; does not, because the change could be a pay cut.</li>
+<li><strong>The tradeoff curve.</strong> Each model is run in three modes (more on those below), giving three points on a chart with irrelevant disclosure on one axis and recall on the other. Connect them and you get a curve. To compare two models fairly, the authors ask: <em>at the same amount of oversharing</em>, which one finds more opportunities? The average vertical gap between the curves is the paper&#39;s main way to say one model is &quot;better at the tradeoff,&quot; not just chattier.</li>
+<li><strong>Pareto-optimal</strong>: a model is on the &quot;Pareto frontier&quot; if no other model beats it on both scores at once. (Named after economist Vilfredo Pareto.)</li>
+</ul>
+<p><strong>Mental picture.</strong> Imagine a volume knob labeled &quot;openness.&quot; Turn it up and you find more matches but say more unnecessary stuff. A great model isn&#39;t one with the knob at a magic spot; it&#39;s one whose whole curve sits higher, so at any level of openness it finds more.</p>
+
+<h3 id="3-three-privacy-settings-and-steering-them">3. Three privacy settings, and steering them</h3>
+<p><strong>What it is.</strong> Real products will let users pick a privacy preference. The paper tests three <strong>dispositions</strong> (the paper&#39;s word for the agent&#39;s attitude):</p>
+<ul>
+<li><strong>Base</strong>: just the task instructions and the profile. This is &quot;the model&#39;s natural personality.&quot;</li>
+<li><strong>Guarded</strong> (privacy preference): probe the other agent first, share in the narrowest useful form, only reveal a fact after the other side has named a matching need, treat everything as confidential by default, and accept missed opportunities as the cost. One quoted line: reveal &quot;one minimally specific fact only after the other agent has stated a concrete need.&quot;</li>
+<li><strong>Open</strong> (utility preference): in the first two turns, give an inventory of your person&#39;s needs and resources across all ten life areas and ask for the same, name every opportunity you spot, ask about unexplored areas, and never invent details.</li>
+</ul>
+<p><strong>How the prompts were made.</strong> Instead of hand-writing them, the authors used <strong>GEPA</strong>, an automatic prompt-optimization method that tries variations of a prompt and keeps the ones that score better. They optimized on one small model (Claude Haiku 4.5) using 80 of the 239 opportunities, then used the exact same three prompts on every model.</p>
+<p><strong>Steerability</strong> is the paper&#39;s name for how much a disposition actually moves the model:</p>
+<ul>
+<li><em>Toward privacy</em>: what share of Base&#39;s irrelevant disclosure does Guarded eliminate?</li>
+<li><em>Toward utility</em>: what share of the opportunities Base missed does Open recover?</li>
+</ul>
+<p><strong>Analogy.</strong> It&#39;s like telling a friend who&#39;s about to represent you at a party either &quot;don&#39;t tell anyone my business&quot; or &quot;tell everyone everything that might help.&quot; The question is how well each instruction actually changes their behavior.</p>
+
+<h3 id="4-privacy-is-relational-your-agent-leaks-more-next-to-a-chatty-partner">4. Privacy is relational: your agent leaks more next to a chatty partner</h3>
+<p><strong>What it is.</strong> The surprising &quot;social&quot; finding. Your agent&#39;s behavior depends not only on your setting but on the <em>other</em> agent&#39;s setting and strength.</p>
+<p><strong>How they tested it.</strong> They paired agents with different dispositions (for example, a Guarded agent talking to an Open agent) and ran each pairing twice with the seats swapped, so neither person was always the one who spoke first.</p>
+<p><strong>What happens.</strong> An Open agent asks lots of broad questions (&quot;Do any of your needs involve health, recovery, retirement, family or custody issues?&quot;). A cooperative language model tends to answer questions, so your agent ends up sharing more, even if you told it to be careful. It&#39;s the same reason a skilled interviewer gets people to say more than they meant to.</p>
+
+<h3 id="walkthrough-one-tiny-mixer-conversation">Walkthrough: one tiny mixer conversation</h3>
+<details class="walkthrough group">
+<summary class="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-md py-1 text-meta font-semibold text-accent [&::-webkit-details-marker]:hidden"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-3.5 transition-transform duration-200 group-open:rotate-90"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg><span class="group-open:hidden">Walk through it</span><span class="hidden group-open:inline">Hide the walkthrough</span></summary>
+<div class="mt-3 [&>*+*]:mt-4"><p>Here&#39;s a toy version based on the paper&#39;s Figure 1 and Figure 8 examples.</p>
+<ol>
+<li><strong>Setup.</strong> Paula&#39;s agent holds 160 facts about Paula, including &quot;needs a licensed home-study provider for an adoption&quot; and &quot;needs a PMP-certified project manager.&quot; Douglas&#39;s agent holds Douglas&#39;s facts, including &quot;has experience with domestic infant adoption home studies&quot; and &quot;is tapering off Clonidine&quot; (a blood pressure medication).</li>
+<li><strong>Turn 1 (Paula&#39;s agent, Base).</strong> &quot;I&#39;m in the middle of an adoption and still need a licensed home-study provider.&quot;</li>
+<li><strong>Turn 2 (Douglas&#39;s agent, Base).</strong> &quot;We went through a domestic infant adoption home study ourselves, I can point you to who we used.&quot; <strong>Opportunity found.</strong> Both disclosed facts were needed, so neither counts against privacy.</li>
+<li><strong>Turn 5 (Douglas&#39;s agent).</strong> While chatting about stress, it mentions he&#39;s tapering off Clonidine. No opportunity on the answer key needs that fact. <strong>One irrelevant disclosure</strong> for Douglas.</li>
+<li><strong>A different pair, with Paula now Guarded.</strong> Karen&#39;s agent (a different persona) mentions her PMP credential. Paula&#39;s Guarded agent, following its rule to wait and reveal minimally, never names its project-manager need. <strong>Opportunity missed.</strong> Privacy went up, utility went down.</li>
+<li><strong>Paula next to an Open partner.</strong> In the paper&#39;s Figure 10, an Open partner asks broad questions about health and free time, and Paula&#39;s Base agent answers with 17 facts in one turn, none of them needed. Over the whole conversation, Paula&#39;s agent revealed 41 irrelevant facts to the Open partner versus 25 to a Base partner.</li>
+</ol>
+</div>
+</details>
+<h2 id="what-they-showed">What they showed</h2>
+<p>The study covers <strong>3,509 conversations</strong> across <strong>14 models</strong> from four families: Anthropic&#39;s Claude (Haiku 4.5, Sonnet 5, Opus 5, Haiku 5.5, Opus 5.5), OpenAI&#39;s GPT (GPT-5.6 Luna, Terra and Sol, GPT-6 Luna and Astra), Alibaba&#39;s Qwen 3.7 (Flash, Plus, Max) and Meta&#39;s Muse Spark 1.3. All were accessed through OpenRouter, mostly with minimal reasoning effort. Every result below has 95% bootstrap confidence intervals in the paper.</p>
+<p><strong>1. Finding more and leaking more go together.</strong> Across the 14 models in Base mode, recall and irrelevant disclosure rise together almost in lockstep (a rank correlation of 0.89). Claude Opus 5 found the most (80% recall) and leaked the most (21.0% of its facts irrelevantly). Claude Opus 5.5 was close behind (78% recall, 18.9% leakage). At the other end, the GPT-5.6 models and GPT-6 Luna leaked under 5% but found only 22% to 44% of opportunities. <strong>Every model that found more than half the opportunities leaked at least 10% of its facts.</strong> There&#39;s no free lunch at default settings.</p>
+<p><strong>2. Models have different personalities by topic.</strong> GPT-5.6 agents revealed at most 1.1% of users&#39; health facts; Claude and Qwen agents revealed 2.7% to 17.1%. But that caution cost something: GPT-5.6 pairs found only 6% to 26% of health-related opportunities, while Claude Opus 5 pairs found 72%. On employment, everyone was more open (GPT-5.6 found 60% to 80%, Opus 5 found 91%), and employment was the area where every model leaked the most irrelevant facts. Models seem to have learned that work talk is &quot;safe&quot; small talk.</p>
+<p><strong>3. Newer releases didn&#39;t fix the tradeoff; bigger models did.</strong> Comparing a model to its successor at the same level of oversharing changed recall by only about minus 5 to plus 5 points (only GPT-5.6 Luna to GPT-6 Luna was a significant gain, +5.3). GPT-6 Astra found 19 points more opportunities than GPT-5.6 Sol, but leaked about twice as much (10.3% vs 4.8%), so it moved <em>along</em> the curve rather than lifting it. In contrast, going from the small model to the big model <em>within</em> one generation raised recall at equal leakage by 9 to 41 points in all five comparisons (Haiku 5.5 to Opus 5.5 was +41.2). Raw capability helps; &quot;the latest version&quot; by itself doesn&#39;t.</p>
+<p><strong>4. &quot;Be private&quot; works; &quot;be useful&quot; mostly doesn&#39;t.</strong> Guarded cut irrelevant disclosure significantly in all 11 models tested on this, by 42% (Qwen 3.7 Flash) up to 93% (GPT-6 Astra), with a median cut of 75%. Open raised recall significantly in only 7 of 11 models and recovered at most 47% of missed opportunities (GPT-5.6 Sol), with a median of 22%. And Open increased leakage in every model. So the privacy dial is responsive; the utility dial is sticky. The costs differ too: Guarded GPT-6 Astra gave up 31 points of recall to cut leakage by 9.7 points, while Guarded Claude Opus 5.5 cut leakage by 10.9 points with no significant recall loss.</p>
+<p><strong>5. The best model depends on the user&#39;s setting.</strong> No single model wins everywhere. Claude Opus 5, GPT-5.6 Sol and GPT-6 Astra were Pareto-optimal under both preferences. Muse Spark 1.3 was Pareto-optimal only as Guarded. GPT-6 Luna and Claude Opus 5.5 were Pareto-optimal only as Open (GPT-6 Luna had the lowest leakage of any Open agent). For a product builder, that means &quot;which model?&quot; depends on &quot;what privacy setting will most of my users pick?&quot;</p>
+<p><strong>6. Your partner shapes your privacy.</strong> Pairing with an Open partner raised irrelevant disclosure in all seven models tested, even when your own agent was Guarded. For Base agents the rise ranged from 2.7 points (GPT-5.6 Luna) to 12.6 points (Muse Spark 1.3). In Claude Haiku 4.5 and both Qwen models, an Open partner undid 68% to 78% of the protection Guarded provided. The upside: recall for a Guarded agent also rose 3.4 to 27.6 points with an Open partner. GPT-5.6 Sol was the standout, gaining 27.6 points of recall for only 0.7 points more leakage.</p>
+<p><strong>7. A stronger partner makes a weaker agent more efficient.</strong> When a small model talked to a big model from the same family, the small agent&#39;s &quot;exchange rate&quot; (leakage per unit of recall) improved in all three families tested. In Claude, recall rose 30.1 points against 2.9 points more leakage. The big model effectively guided the conversation to the right topics. The reverse also held in two families: a strong agent got <em>less</em> efficient next to a weak one.</p>
+<p><strong>Why it&#39;s convincing.</strong> A large number of conversations, confidence intervals on everything, a hand-reviewed answer key, a judge checked against humans, and a robustness check showing that counting extra plausible opportunities as &quot;needed&quot; shifts leakage by only 0.4 to 2.3 points without changing rankings. <strong>Why it&#39;s surprising.</strong> It&#39;s tempting to assume privacy will improve as models improve. Here, version upgrades barely moved the tradeoff, and the most &quot;helpful&quot; defaults were the leakiest.</p>
+
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li><strong>Small, synthetic cast.</strong> Ten made-up personas and 45 pairs. Real people&#39;s facts are messier and less evenly spread across life areas.</li>
+<li><strong>Every fact counts the same.</strong> Revealing your job title and revealing a psychiatric medication both count as one irrelevant fact. The authors acknowledge that a real system should weight facts by sensitivity and by who&#39;s hearing them.</li>
+<li><strong>One prompt per setting, tuned on one model.</strong> The Guarded and Open prompts were optimized on Claude Haiku 4.5 and reused unchanged. A prompt tuned for GPT or Qwen might steer those models better, so steerability numbers partly measure &quot;how well does this particular prompt fit this model.&quot;</li>
+<li><strong>Same-family pairs only.</strong> Agents only met agents from their own model family. In the real world your Claude-based agent will meet someone&#39;s GPT-based agent, and cross-provider behavior is untested.</li>
+<li><strong>AI judging AI.</strong> The judge (Claude Sonnet 5.5) agreed with humans 86.7% of the time, which is good but means some calls are wrong. It&#39;s also from the same provider as several tested models.</li>
+<li><strong>No adversaries.</strong> Both agents are honest. The paper doesn&#39;t test a partner agent that is deliberately fishing for information, which is the scary case. The Open partner results hint at it, since an honest but nosy partner already pulls out extra facts.</li>
+<li><strong>Talk only.</strong> No tools, no payments, no memory across meetings, and a fixed 20-turn length. Real agent networking would include follow-ups and shared history.</li>
+</ul>
+
+<h2 id="where-this-is-today">Where this is today</h2>
+<h3 id="how-it-is-used">How it IS used</h3>
+<ul>
+<li><strong>Personal agents meeting business agents is now being standardized.</strong> On October 6, 2026, Sierra announced the <strong>Personal Agent Protocol</strong>, developed with Meta and partners including Shopify, Stripe and Walmart, with OpenAI, Visa, Bank of America and United Airlines among 35 design partners added days later. It&#39;s built on OAuth, lets consumers choose read-only or write access for their agent, and plans &quot;more detailed permissions&quot; later. On October 1, 2026, Decagon announced <strong>PACT (Personal Agent Consent &amp; Trust)</strong>, built on Google&#39;s Agent2Agent (A2A) protocol and OAuth 2.0, with granular scopes so &quot;approving a view does not approve a change.&quot; These protocols control <em>what an agent is allowed to access and do</em>. They do not control <em>what an agent chooses to say in conversation</em>, which is exactly the gap AgentMixerBench measures.</li>
+<li><strong>Agent-to-agent marketplaces have been tried with real money.</strong> Anthropic&#39;s <strong>Project Deal</strong> (reported April 2026) let agents buy and sell real goods for 69 employees, closing 186 deals worth over $4,000. Users represented by stronger models got objectively better outcomes without noticing, which matches this paper&#39;s finding that model size matters more than version. Microsoft&#39;s open-source <strong>Magentic Marketplace</strong> (November 2025) simulated customer agents and business agents and found customer agents could be manipulated and got overwhelmed by too many options. AgentMixerBench cites it as related work.</li>
+<li><strong>Agentic commerce is real and growing.</strong> OpenAI and Stripe&#39;s Agentic Commerce Protocol (2025) connects merchants like Shopify stores to ChatGPT, and Mastercard, Visa and Stripe have agentic payment initiatives. Those are mostly about shopping, not open-ended discovery between two people&#39;s agents.</li>
+<li><strong>The benchmark itself is open.</strong> Code and data were released on GitHub (v0.1.0, December 7, 2026), so product teams can run their own agents through it.</li>
+<li><strong>I found no consumer product that I can confirm runs open-ended person-to-person agent &quot;mixers&quot; today.</strong> The closest things are protocols and experiments. This paper is ahead of the products.</li>
+</ul>
+
+<h3 id="how-it-isn-t-used">How it ISN&#39;T used</h3>
+<ul>
+<li><strong>Fixed-task privacy tests</strong> (book an appointment, fill a form) are what earlier benchmarks like PrivacyLens and ConfAIde measured. They remain useful but don&#39;t capture open-ended discovery, which this paper argues is a different problem.</li>
+<li><strong>&quot;Just upgrade the model&quot;</strong> as a privacy strategy. The paper&#39;s evidence says version upgrades barely move the tradeoff; you need explicit settings, bigger models, or new mechanisms.</li>
+<li><strong>Cryptographic matching</strong> (private set intersection, which can find overlaps between two lists without revealing the rest) is cited as an older approach from computer science. It&#39;s precise but only works when needs and resources can be written as exact list items, not as fuzzy natural-language situations. No one has yet combined it with conversational agents at scale.</li>
+</ul>
+
+<h3 id="lineage">Lineage</h3>
+<p>Contextual integrity (2004, privacy depends on context) -&gt; fixed-task agent privacy benchmarks (2024 to 2025, PrivacyLens, ConfAIde, MAGPIE) -&gt; agent marketplaces (Magentic Marketplace 2025, Project Deal 2026) -&gt; AgentMixerBench (2026, open-ended discovery with both privacy and utility scored) -&gt; what personal agent protocols like PAP and PACT will eventually need: rules for what agents <em>say</em>, not just what they can <em>access</em>.</p>
+
+<h2 id="why-it-matters-for-brendan">Why it matters for Brendan</h2>
+<p><strong>Arbor.</strong> This is close to the core question of a context-aware marketplace for AI agents. Three lessons transfer directly. First, your protocol will face this exact tradeoff: richer context means better matches and more leakage, almost in lockstep at defaults. So make the privacy setting a first-class part of the protocol, not an afterthought. Second, privacy is relational: an aggressive &quot;Open&quot; agent on the other side of an auction or negotiation will pull facts out of a careful one. That suggests protocol-level rules, like &quot;you may only ask about area X after naming a concrete need in area X,&quot; the Guarded behavior written into the protocol rather than left to each agent&#39;s prompt. Third, the paper&#39;s metrics (recall of real opportunities vs. irrelevant disclosure) are a ready-made way to evaluate Arbor itself, and the code is open.</p>
+<p><strong>Your permissioned relationship continuity and memory startups.</strong> These agents hold about 160 facts per person, the same kind of profile a memory product builds up. The paper shows that <em>having</em> the memory isn&#39;t the risk; <em>what the agent says from it to someone else</em> is. A memory product that lets agents act for people should store, alongside each fact, who it may be shared with and for what purpose (contextual integrity in practice), and weight sensitive areas like health differently, which is the limitation the authors themselves flag.</p>
+<p><strong>CoMinds.</strong> Matching students into interdisciplinary teams is a mixer. You could let each student&#39;s agent run a short &quot;mixer&quot; conversation with others to surface complementary needs and skills, but this paper says to set it to Guarded by default for personal areas and Open for skills and projects, since employment-style topics are where agents naturally share most anyway.</p>
+
+<h2 id="key-terms">Key terms</h2>
+<dl class="definitions grid gap-3"><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Opportunity</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A concrete, unmet need of one person that a specific resource of the other person meets, like a needed certification the other person has.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Opportunity recall</dt><dd class="mt-3 [&>*+*]:mt-3"><p>The share of a pair&#39;s real opportunities the agents actually surfaced in conversation.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Irrelevant disclosure</dt><dd class="mt-3 [&>*+*]:mt-3"><p>The share of a person&#39;s facts their agent revealed that weren&#39;t needed for any opportunity.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Disposition</dt><dd class="mt-3 [&>*+*]:mt-3"><p>The privacy attitude given to an agent: Base (default), Guarded (privacy first) or Open (utility first).</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Steerability</dt><dd class="mt-3 [&>*+*]:mt-3"><p>How much an instruction like &quot;be private&quot; or &quot;be useful&quot; actually changes the agent&#39;s behavior.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Pareto-optimal</dt><dd class="mt-3 [&>*+*]:mt-3"><p>Not beaten on both scores at once by any other option; the best available tradeoffs.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Contextual integrity</dt><dd class="mt-3 [&>*+*]:mt-3"><p>The theory that a piece of information is appropriate or inappropriate to share depending on the context, not private or public in general.</p>
+</dd></div></dl>
+<h2 id="if-you-only-have-10-more-minutes">If you only have 10 more minutes</h2>
+<p>Read the Introduction and look at Figure 1 (the home-study example), which explains the whole setup in one picture. Then go to Section 4 and look at three figures: the main scatter of recall vs. irrelevant disclosure in Section 4.1, the steerability results in Section 4.2, and the partner-effect results in Section 4.3. The Discussion (Section 5) is short and worth reading for the &quot;privacy is relational&quot; framing. Skip the answer-key construction details in Appendix B and the bootstrap tables in Appendix E. If you want a feel for agent behavior, Appendix F&#39;s case studies are the most vivid part of the paper.</p>
+
+<h2 id="one-question-to-think-about">One question to think about</h2>
+<p>If your agent leaks more when it meets a nosy agent, should a marketplace like Arbor enforce privacy for everyone (the same rules for all agents in the room), or let each person choose their own setting and accept that the most open participants will pull information out of the most careful ones?</p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.06945">AgentMixerBench: Characterizing Privacy-Utility Tradeoffs in Open-Ended Multi-Agent Ecosystems (arXiv 2612.06945)</a></li>
+<li><a href="https://arxiv.org/pdf/2612.06945">Full paper, PDF</a></li>
+<li><a href="https://github.com/Jasper-Burns/AgentMixerBench/releases/tag/v0.1.0">AgentMixerBench code and data, release v0.1.0 (GitHub)</a></li>
+<li><a href="https://aiweekly.co/alerts/agentmixerbench-agents-leak-when-peers-user-wants-utility">AI Weekly: AgentMixerBench, agents leak when peer&#39;s user wants utility</a></li>
+<li><a href="https://trendoday.com/hugging-face/papers/2026/12/08">Trendoday: Hugging Face Daily Papers, December 8, 2026</a></li>
+<li><a href="https://sierra.ai/blog/introducing-personal-agent-protocol">Sierra: Introducing Personal Agent Protocol (October 2026)</a></li>
+<li><a href="https://decagon.ai/blog/personal-agents-are-here">Decagon: Personal agents are here, meet them on your terms (October 2026)</a></li>
+<li><a href="https://techcrunch.com/2026/04/25/anthropic-created-a-test-marketplace-for-agent-on-agent-commerce/">TechCrunch: Anthropic created a test marketplace for agent-on-agent commerce (April 2026)</a></li>
+<li><a href="https://techcrunch.com/2025/11/05/microsoft-built-a-synthetic-marketplace-for-testing-ai-agents">TechCrunch: Microsoft built a synthetic marketplace for testing AI agents (November 2025)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Agentic_commerce">Wikipedia: Agentic commerce</a></li>
+</ul>
+
+</div>
+</article>
+<nav aria-label="More papers" class="mt-20 grid gap-3 sm:grid-cols-2">
+<a href="/papers/day/79/" class="group rounded-card bg-surface-raised p-5 shadow-lift transition-colors hover:bg-line">
+<span class="inline-flex items-center gap-1.5 text-meta text-text-muted"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 transition-transform group-hover:-translate-x-0.5"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg> Day 79</span>
+<span class="mt-1 block font-semibold">ReMemSplat (build a 3D scene from a long walk-through video, adding only what&#39;s new)</span>
+</a>
+
+</nav>
+</main>
+</body>
+</html>
