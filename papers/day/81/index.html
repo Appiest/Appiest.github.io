@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en" class="antialiased">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1117">
+<title>Day 81: X-Live: Concurrent Speaking and Acting in Real-Time Voice Agents</title>
+<meta name="description" content="A voice assistant that runs long errands in the background works better if its brain splits at the very end into two small parallel outputs, one that only talks and one that only writes task commands, both told the same one-word decision first, and on a new benchmark of messy multi-task voice conversations this more than doubles the task success of the best open rivals.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/papers/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/papers/assets/papers.css">
+</head>
+<body class="min-h-dvh bg-surface font-sans text-text">
+<main class="mx-auto max-w-5xl px-4 pb-24 pt-8 sm:px-8">
+<a href="/papers/" class="inline-flex items-center gap-2 rounded-md py-2 text-meta font-semibold text-text-muted transition-colors hover:text-text">
+<span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span>All papers
+</a>
+<div class="mt-4">
+<div class="relative aspect-[16/10] overflow-hidden rounded-card bg-surface-sunken shadow-lift sm:aspect-[3/1]">
+  <div aria-hidden="true" class="grid-paper absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_85%)]"></div>
+  <div class="absolute inset-x-0 top-[50%] sm:top-[56%]">
+    <span class="absolute h-px bg-text-muted/35" style="left:7%;width:18.02%"></span><span class="absolute h-px bg-text-muted/35" style="left:26.82%;width:66.18%"></span>
+    <span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:7%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:18.35%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:34.3%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:38.5%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:42.69%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:46.88%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:55.27%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:59.46%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:67.84%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:72.04%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:76.23%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:80.42%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:93%"></span>
+    <span class="absolute -translate-x-1/2 -translate-y-1/2 scale-[2.25]" style="left:93%"><span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span></span>
+    <span class="absolute bottom-5 text-title tabular-nums -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-2" style="left:7%">1950</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-1/2" style="left:25.92%">2010</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+  </div>
+  
+</div>
+</div>
+<article class="mx-auto mt-10 max-w-[68ch]">
+<h1 class="text-title">X-Live: Concurrent Speaking and Acting in Real-Time Voice Agents</h1>
+<dl class="mt-6 grid grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-4"><div><dt class="text-meta text-text-muted">Day</dt><dd class="text-meta font-semibold">81</dd></div><div><dt class="text-meta text-text-muted">Authors</dt><dd class="text-meta font-semibold">Hengtao Wu, Zhanxun Liu, Ningkai Wu, Yifan Duan, Xie Chen</dd></div><div><dt class="text-meta text-text-muted">Year</dt><dd class="text-meta font-semibold">2026</dd></div><div><dt class="text-meta text-text-muted">Track</dt><dd class="text-meta font-semibold">Frontier</dd></div></dl>
+<a href="https://arxiv.org/abs/2612.14829" class="mt-8 inline-flex items-center gap-2 rounded-lg bg-surface-raised px-4 py-2.5 font-semibold shadow-lift transition-colors hover:bg-line">
+<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 text-accent"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg>Read the paper
+</a>
+<p class="mt-10 text-lead text-accent">A voice assistant that runs long errands in the background works better if its brain splits at the very end into two small parallel outputs, one that only talks and one that only writes task commands, both told the same one-word decision first, and on a new benchmark of messy multi-task voice conversations this more than doubles the task success of the best open rivals.</p>
+<div class="notes mt-10">
+<h2 id="tl-dr">TL;DR</h2>
+<p>When a voice assistant has to keep chatting with you while errands run in the background, it does better if the last few layers of its brain fork into two parallel outputs, a &quot;mouth&quot; that only talks and a &quot;hand&quot; that only writes task commands, with a tiny classifier deciding first which kind of action this moment calls for and telling both sides.</p>
+
+<h2 id="what-it-builds-on">What it builds on</h2>
+<ul>
+<li><strong>Attention Is All You Need (Day 9)</strong>: the model is a Transformer, and the trick works by splitting a Transformer&#39;s top layers into two copies.</li>
+<li><strong>Whisper (Day 19)</strong>: the system is a &quot;cascade&quot; that turns your speech into text first, then text back into speech. Whisper-style recognition is the first link.</li>
+<li><strong>InstructGPT/RLHF (Day 16)</strong>: the base model is trained with supervised examples and then reinforcement learning against a scored reward, the same two-step recipe.</li>
+<li><strong>ReAct (Day 18)</strong>: the agent interleaves talking and acting with tools; X-Live does both literally at the same time.</li>
+<li>Recent frontier days: <strong>Full-duplex on a budget (Day 50)</strong> taught a frozen model when to talk while listening. <strong>Duopra (Day 68)</strong> argued that voice AIs that hand tasks to a separate &quot;backend brain&quot; rarely actually start the task, and trained one model to do both. <strong>Speak Early, Commit Late (Day 77)</strong> let a voice model start speaking while a hidden copy kept thinking. X-Live takes a middle path between those: keep a backend that runs long jobs, but split the frontend&#39;s <em>output</em> in two.</li>
+</ul>
+
+<h2 id="the-world-before-this-paper">The world before this paper</h2>
+<p>Voice assistants have moved from walkie-talkie style (you talk, it waits, it talks) to <strong>full-duplex</strong> (it listens while it talks, so you can interrupt). The next expectation is that they <em>do things</em>: book a flight, fix a spreadsheet, search for apartments, jobs that take seconds or minutes. The popular design for that is <strong>frontend-backend</strong>: a fast voice model chats with you (the frontend) and hands long jobs to a slower, smarter agent (the backend) that runs them in the background. But inside the frontend, one model still writes a single stream of output that mixes &quot;what I say to you&quot; with &quot;the command I send to the backend.&quot; That causes trouble. While it&#39;s writing a precise command, it isn&#39;t talking. If you say &quot;actually, make it evening&quot; while a search is running, the model must both answer you naturally and issue an exact &quot;update task 1&quot; command in one breath, and the two jobs interfere: the speech gets stiff, or the command gets sloppy, or the speech talks about an old request while the command handles the new one. And no benchmark tested the full life of a background task: starting it, changing it mid-flight, checking on it, canceling it, and delivering results that arrive late or out of order.</p>
+
+<h2 id="core-ideas">Core ideas</h2>
+<h3 id="1-a-voice-assistant-with-a-task-manager-four-verbs-for-background-jobs">1. A voice assistant with a task manager: four verbs for background jobs</h3>
+<p><strong>What it is.</strong> X-Live is a whole system, not just a model. It has four parts: a speech pipeline (speech recognition, a detector that decides when you&#39;ve finished a thought, and text-to-speech), a <strong>frontend model</strong> that talks and controls tasks, an <strong>asynchronous runtime</strong> that tracks every running job, and a <strong>backend agent</strong> that actually does the jobs. In their experiments the backend was OpenAI&#39;s Codex coding agent.</p>
+<p><strong>How it works.</strong> The frontend controls background jobs with exactly four operations:</p>
+<ol>
+<li><strong>Delegate</strong>: start a new job (&quot;search flights to Paris today&quot;).</li>
+<li><strong>Update</strong>: change a running job (&quot;make it an evening flight&quot;).</li>
+<li><strong>Inspect</strong>: check status (&quot;how&#39;s the search going?&quot;).</li>
+<li><strong>Cancel</strong>: stop a job (&quot;cancel the hotel, I&#39;ll stay with a friend&quot;).</li>
+</ol>
+<p>Plus a fifth choice, <strong>No_Tool</strong>, meaning &quot;just talk, no task action this turn.&quot; The runtime gives every job an ID, tracks whether it&#39;s running, done, failed or waiting for clarification, and feeds those events back into the conversation as they happen. Crucially, <strong>asynchronous</strong> means the conversation never waits: a command can be sent off while the assistant is still speaking its acknowledgment.</p>
+<p><strong>Analogy.</strong> A good executive assistant on the phone with you, with a team of interns in the next room. The assistant never puts you on hold. They say &quot;on it,&quot; slip a note under the door, keep chatting, and pass along results when the interns shout them out.</p>
+
+<h3 id="2-two-mouths-one-brain-the-dual-branch-frontend">2. Two mouths, one brain: the dual-branch frontend</h3>
+<p><strong>What it is.</strong> This is the paper&#39;s main invention, called <strong>X-Live Dual</strong>. Instead of one stream of output that mixes speech and commands, the model&#39;s top layers fork into two parallel <strong>branches</strong>: a <strong>Dialogue Branch</strong> that only writes what to say, and a <strong>Tool Branch</strong> that only writes the structured command.</p>
+<p><strong>How it works, step by step.</strong></p>
+<ol>
+<li>The frontend is a 48-layer Transformer (built from Alibaba&#39;s open Qwen3-30B-A3B model, fine-tuned for this job). A <strong>layer</strong> is one stage of processing; information flows up through all 48.</li>
+<li><strong>Layers 1 to 44 are shared and frozen.</strong> They read the whole conversation once and build an understanding of it. Frozen means their weights are not changed in this final training stage.</li>
+<li><strong>Layers 45 to 48 are duplicated</strong> into two lightweight versions. Each copy gets its own small add-on called a <strong>LoRA adapter</strong> (a cheap way to customize a big model by training a few million extra numbers instead of billions). One copy is tuned to talk, the other to write commands.</li>
+<li>Both branches start from the same layer-44 understanding, then generate their outputs <strong>in parallel</strong>, each with its own short-term working memory (its <strong>KV cache</strong>, the stored notes a Transformer keeps about text it has already processed). Neither branch can see what the other is writing.</li>
+<li>The spoken words stream straight to text-to-speech. The command goes through a hidden side channel to the runtime, which checks it&#39;s valid and dispatches it, often before the assistant has finished its sentence.</li>
+</ol>
+<p><strong>Why share the bottom and split the top?</strong> Understanding what you said is the same job for both outputs, so doing it once saves compute: the authors count 52 layer passes instead of 96 for two separate full models, about 46% less prompt processing. The extra parameters are tiny: about 4.5 million, under 0.02% of the 30-billion-parameter base. But <em>expressing</em> a chatty sentence and <em>expressing</em> an exact JSON command are different skills, so each gets its own specialized top.</p>
+<p><strong>Analogy.</strong> A simultaneous interpreter who is also taking minutes. Same ears, same understanding of the meeting, but one hand writes notes while the mouth keeps talking. Forcing both through one mouth (&quot;Sure, I&#39;ll look, open-bracket task equals search flights, close bracket, for options&quot;) is what the old design did.</p>
+
+<h3 id="3-the-action-gate-decide-first-then-tell-both-branches-the-same-thing">3. The Action Gate: decide first, then tell both branches the same thing</h3>
+<p><strong>What it is.</strong> Two independent branches have a problem: they can drift out of sync. The Tool Branch might issue &quot;update the flight search&quot; while the Dialogue Branch is still chatting about the hotel. The fix is a tiny classifier, the <strong>Action Gate</strong>, that makes one decision before either branch writes a word.</p>
+<p><strong>How it works.</strong></p>
+<ol>
+<li>After layer 44, the gate looks at the model&#39;s internal summary of the latest moment (the representation of the last token) and picks one of five labels: No_Tool, Delegate, Update, Inspect or Cancel. It&#39;s a <strong>linear classifier</strong>, the simplest possible kind: essentially a weighted vote over the numbers in that summary.</li>
+<li>That label is turned into an <strong>action embedding</strong>, a learned list of 2,048 numbers that means &quot;this turn is a Cancel,&quot; and it&#39;s added to the shared representation that both branches start from. So both branches receive the same instruction, without seeing each other&#39;s text.</li>
+<li>If the label is No_Tool, the Tool Branch is skipped entirely, saving compute on ordinary chit-chat turns.</li>
+</ol>
+<p>A striking side finding: the gate is right over 96% of the time even though it&#39;s just a linear classifier. That means the model &quot;already knows&quot; which task action is needed before it generates anything; the decision is sitting there, readable, in its internal state. An earlier 2026 paper found the same about whether a tool is needed at all.</p>
+<p><strong>Analogy.</strong> A film director yelling &quot;Cut!&quot; before the actor and the sound engineer act. The actor (&quot;I&#39;ve stopped that for you&quot;) and the engineer (cancel task 1) don&#39;t need to watch each other; they both heard the same word.</p>
+<p><strong>Training, briefly.</strong> First they trained the single-stream model (X-Live Base) on about 97,000 synthetic conversations, mostly Chinese, generated from scripted scenarios, then ran one round of reinforcement learning with a reward that checked the right operation, the right task ID, the right arguments and a grounded spoken reply. Then they froze it, trained the gate, and trained only the two branch adapters plus the action embeddings. During that last step the branches were always given the <em>correct</em> action, so a gate mistake can&#39;t teach the branches bad habits.</p>
+
+<h3 id="4-asyncvoicebench-testing-the-messy-middle-of-a-conversation">4. AsyncVoiceBench: testing the messy middle of a conversation</h3>
+<p><strong>What it is.</strong> A new benchmark of 100 English voice conversations, with 456 real recorded user utterances (about 26 minutes of audio), built to test what happens <em>after</em> a task starts.</p>
+<p><strong>How it works.</strong> Each episode has 4 to 6 user turns and up to 3 separate goals, drawn from 29 templates covering awkward timing: results arriving out of order, results arriving while you&#39;re mid-sentence, partial results, a task that needs clarification or fails permanently, you changing your mind, two tasks of the same kind that you must tell apart, and changing two tasks in one sentence. Search results come from a frozen fake inventory so every system faces the same world. It scores task correctness (right operation, right arguments, whole episode correct on the first try, called <strong>Pass@1</strong>) and conversation quality (relevant answers, naturalness, and how often follow-up questions you ask while waiting actually get answered). The authors built it only after their models were frozen and checked that its sentences don&#39;t overlap with the training data.</p>
+
+<h3 id="walkthrough-the-paris-trip-from-the-paper-s-own-figure">Walkthrough: the Paris trip from the paper&#39;s own figure</h3>
+<details class="walkthrough group">
+<summary class="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-md py-1 text-meta font-semibold text-accent [&::-webkit-details-marker]:hidden"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-3.5 transition-transform duration-200 group-open:rotate-90"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg><span class="group-open:hidden">Walk through it</span><span class="hidden group-open:inline">Hide the walkthrough</span></summary>
+<div class="mt-3 [&>*+*]:mt-4"><ol>
+<li><strong>You:</strong> &quot;Book me a flight to Paris today.&quot; Gate says Delegate. Dialogue Branch: &quot;Sure, I&#39;ll look for options.&quot; Tool Branch, simultaneously: delegate(search flights to Paris today). Job A starts.</li>
+<li><strong>You:</strong> &quot;Also check hotels near the Louvre.&quot; Gate: Delegate. &quot;OK, I&#39;m checking hotels for you too.&quot; Job B starts. Both jobs now run.</li>
+<li><strong>You interrupt while it&#39;s talking:</strong> &quot;Actually, make it an evening flight.&quot; The turn detector notices you mean it and stops the speech. Gate: Update. &quot;Got it, updating the request.&quot; Tool: update(job A, evening only).</li>
+<li><strong>You:</strong> &quot;How&#39;s the search going?&quot; Gate: Inspect. &quot;Flights are almost ready; still checking hotels.&quot;</li>
+<li><strong>You:</strong> &quot;Cancel the hotel, I&#39;ll stay with a friend.&quot; Gate: Cancel. Tool: cancel(job B). Then job A finishes and the assistant delivers: &quot;Here are the evening flights...&quot;</li>
+</ol>
+<p>At no point did you hear silence while a command was being written, and at no point did the spoken reply talk about the hotel while the command touched the flight. That second failure is the one the Action Gate exists to prevent.</p>
+</div>
+</details>
+<h2 id="what-they-showed">What they showed</h2>
+<p><strong>On an existing benchmark (Full-Duplex-Bench v3, 100 spoken tool-use scenarios with realistic stumbles and self-corrections):</strong></p>
+<ul>
+<li>X-Live Dual picked the right tool 88.7% of the time, got the arguments right 68.0% and solved whole scenarios on the first try 60.0%. That ties or slightly beats OpenAI&#39;s GPT-Realtime (87.6%, 68.0%, 60.0%) and beats Gemini Live 3.1 (81.7%, 58.8%, 54.0%) and Grok&#39;s voice model (43.0% Pass@1). It&#39;s the best open-source result listed.</li>
+<li>Its spoken answers were rated lower than GPT-Realtime&#39;s (0.68 vs 0.79 on response quality), so it isn&#39;t better across the board.</li>
+<li>It took its turn 100% of the time and wrongly interrupted the user only 7% of the time, the lowest of any system.</li>
+</ul>
+<p><strong>On their new AsyncVoiceBench:</strong></p>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Right tool</th>
+<th>Whole episode right (Pass@1)</th>
+<th>Natural (0 to 1)</th>
+<th>Follow-ups answered</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Gander (open rival)</td>
+<td>36%</td>
+<td>18%</td>
+<td>0.27</td>
+<td>35%</td>
+</tr>
+<tr>
+<td>Realtime-Venus Audio (Ant Group)</td>
+<td>65%</td>
+<td>23%</td>
+<td>0.07</td>
+<td>5%</td>
+</tr>
+<tr>
+<td>X-Live Base (one stream)</td>
+<td>75%</td>
+<td>37%</td>
+<td>0.58</td>
+<td>78%</td>
+</tr>
+<tr>
+<td><strong>X-Live Dual</strong></td>
+<td><strong>81%</strong></td>
+<td><strong>47%</strong></td>
+<td><strong>0.62</strong></td>
+<td><strong>72%</strong></td>
+</tr>
+</tbody></table>
+<p>The cleanest comparison is Base vs. Dual: same speech parts, same runtime, same backend, only the split differs. Dual wins on task success (37% to 47%) and response quality. The rivals often got the tool call right but fell apart in conversation: the Venus systems answered only 3 to 5% of follow-up questions asked while a job ran.</p>
+<p><strong>The ablation that explains the design.</strong> Remove the action embedding and task success barely changes (47% to 48%), but conversation quality collapses: follow-ups answered drop from 72% to 52%, and naturalness from 0.62 to 0.48. On special diagnostic conversations, about 45% of turns showed the &quot;two branches out of sync&quot; failure, the tool doing the current thing while the voice answered an older request. So the shared one-word decision is what keeps the mouth and the hand talking about the same thing.</p>
+<p><strong>Humans agreed, partly.</strong> Six listeners rated 20 episodes blind. Dual beat Base on naturalness (3.90 vs 3.22 out of 5) with a statistically solid gap; the gaps on overall and response quality were in the same direction but not statistically certain.</p>
+
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li><strong>It&#39;s not faster.</strong> On a single timed request, the old single-stream Base actually started speaking slightly sooner (0.08 vs 0.10 seconds) and finished its command sooner (2.7 vs 3.3 seconds), because both branches share the same GPUs. The win is quality and coordination, not speed. Dual also costs about 7% more compute.</li>
+<li><strong>Filler talk.</strong> 93.5% of turns start with a brief &quot;Sure, on it&quot; before results exist, which one benchmark counts as unnecessary filler. Whether users find that reassuring or annoying is a design choice.</li>
+<li><strong>Follow-ups got slightly worse.</strong> Base answered more follow-up questions (78% vs 72%) and answered them faster (1.7 vs 2.2 seconds median).</li>
+<li><strong>Cascaded, not end-to-end.</strong> It still turns speech into text and back, so it loses tone of voice and inherits each component&#39;s errors. The split hasn&#39;t been tried inside a model that hears audio directly.</li>
+<li><strong>Self-built benchmark, AI judge.</strong> AsyncVoiceBench is new and made by the same team; conversation quality is judged by GPT-5.2 reading transcripts, which can&#39;t hear prosody. The human study is small (20 episodes).</li>
+<li><strong>Narrow testing.</strong> One backbone model, English-only benchmark, training data mostly synthetic and mostly Chinese. And if the gate wrongly says No_Tool, that turn&#39;s command simply never happens; there&#39;s no recovery.</li>
+<li><strong>A live debate.</strong> Duopra (Day 68) argued the opposite instinct: one model that both talks and acts directly, no separate backend. X-Live keeps the backend and splits the frontend. They test on different things, so neither settles it.</li>
+</ul>
+
+<h2 id="where-this-is-today">Where this is today</h2>
+<h3 id="how-it-is-used">How it IS used</h3>
+<ul>
+<li><strong>The frontend-backend pattern is now mainstream in big-lab products.</strong> OpenAI&#39;s <strong>GPT-Live</strong> (announced July 8, 2026) powers ChatGPT Voice: the voice model handles the live conversation and hands web search, deeper reasoning or complex work to a frontier model, keeping the conversation going while that runs. Its developer docs say &quot;live speech and delegated work continue independently,&quot; and tell developers to handle updates and cancellation in their own app and to &quot;confirm it succeeded before telling the user that the work was canceled.&quot; That&#39;s the same lifecycle X-Live models, but left to the developer rather than trained into the model.</li>
+<li><strong>Google&#39;s Gemini Live API</strong> offers asynchronous function calling, where functions run in parallel with the conversation and results can be delivered with policies named INTERRUPT, WHEN_IDLE or SILENT (I could only confirm the policy names from the page summary, not the full docs).</li>
+<li><strong>Open-source voice frameworks ship async tools.</strong> LiveKit Agents added async tools in version 1.6.0 (June 2026): a tool hands back an instant &quot;on it&quot; message so the agent speaks immediately, posts progress updates while it runs, can play filler lines during gaps, and can be marked cancellable.</li>
+<li><strong>X-Live itself</strong> is a research release. I found no product announced as using its dual-branch model. Its benchmark is the most likely piece to spread, since rivals like Gander and Ant Group&#39;s Realtime-Venus can be scored on it.</li>
+</ul>
+
+<h3 id="how-it-isn-t-used">How it ISN&#39;T used</h3>
+<ul>
+<li><strong>Blocking tool calls</strong> (the assistant goes silent until the tool returns) are what all of the above replace. They still exist in simple bots but are clearly on the way out for anything long-running.</li>
+<li><strong>Mixing speech and commands in one stream</strong> is still how most products work today, including the single-model designs the paper compares against. X-Live&#39;s argument is that this is the next thing to replace, but no major product has publicly adopted a split-output design yet.</li>
+<li><strong>Coordinating everything with hand-written code instead of the model</strong> (the &quot;external coordination&quot; style in GPT-Live&#39;s client mode or LiveKit) remains the practical default because it&#39;s predictable. X-Live moves some of that judgment, like &quot;is this an update or a new task?&quot;, into the model itself.</li>
+</ul>
+
+<h3 id="lineage">Lineage</h3>
+<p>Speech recognition (Whisper) + chatbots -&gt; cascaded voice bots that block on tools -&gt; full-duplex talkers (Moshi, 2024) -&gt; frontend-backend voice agents with async tools (GPT-Live, LiveKit async tools, Gemini Live, 2026) -&gt; X-Live: a frontend whose output splits into a talking branch and a task branch, coordinated by one shared decision.</p>
+
+<h2 id="why-it-matters-for-brendan">Why it matters for Brendan</h2>
+<p><strong>Unstall.</strong> This paper is nearly a blueprint for a voice-first chief of staff for real estate agents. An agent driving between showings will say &quot;pull comps for 412 Elm,&quot; then &quot;also draft the counteroffer email,&quot; then &quot;actually use a 30-day close,&quot; then &quot;where are we on the comps?&quot; Those are literally Delegate, Delegate, Update, Inspect. Three concrete takeaways. First, design Unstall&#39;s task layer around those four verbs with job IDs and statuses, so &quot;cancel the email&quot; always knows which job. Second, test the messy cases AsyncVoiceBench lists: results arriving while the agent is mid-sentence, out-of-order results, a job that needs clarification (&quot;which buyer?&quot;), two similar jobs to tell apart. Third, the ablation&#39;s warning applies even if you just use GPT-Live or LiveKit: the most common failure isn&#39;t a wrong task, it&#39;s the voice talking about an old request while the system acts on a new one. Log and check for that.</p>
+<p><strong>Amelia.</strong> Less direct, but the &quot;one shared understanding, two specialized outputs&quot; pattern fits a live conversation tool: one branch could speak or display, while another quietly writes structured memory updates per speaker, coordinated by a single decision about what just happened.</p>
+
+<h2 id="key-terms">Key terms</h2>
+<dl class="definitions grid gap-3"><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Full-duplex</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A voice system that can listen and speak at the same time, so you can interrupt it.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Frontend-backend agent</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A fast conversational model (frontend) that hands long jobs to a slower worker agent (backend) running in the background.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Asynchronous execution</dt><dd class="mt-3 [&>*+*]:mt-3"><p>Starting a job and continuing the conversation without waiting for the job to finish.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Dual-branch architecture</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A model whose top layers fork into two parallel copies, one for speech and one for task commands, sharing everything below.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Action Gate</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A tiny classifier that picks No_Tool, Delegate, Update, Inspect or Cancel before either branch generates anything.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">LoRA adapter</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A small set of extra trainable numbers that customizes a big frozen model cheaply.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Pass@1</dt><dd class="mt-3 [&>*+*]:mt-3"><p>The share of test cases solved completely correctly on the first attempt.</p>
+</dd></div></dl>
+<h2 id="if-you-only-have-10-more-minutes">If you only have 10 more minutes</h2>
+<p>Read <strong>Figure 3 and Section 3.1</strong> (page 4): the timeline at the bottom of Figure 3 shows the whole idea in one picture. Then read <strong>Section 4.6, the ablation</strong> (page 8), which is where the paper explains <em>why</em> the shared action signal matters, with the 45% out-of-sync finding. Skip Appendix B (the vLLM engineering for sharing memory between branches) unless you plan to serve models yourself, and skip the decontamination details in Appendix C.2.</p>
+
+<h2 id="one-question-to-think-about">One question to think about</h2>
+<p>X-Live&#39;s assistant says &quot;Sure, on it&quot; before anything has happened, 93.5% of the time. For a real estate agent mid-drive, is an instant acknowledgment that might later turn into &quot;sorry, that failed&quot; better or worse than a slightly slower reply that&#39;s only spoken once the job is actually underway?</p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.14829">X-Live: Concurrent Speaking and Acting in Real-Time Voice Agents (arXiv 2612.14829)</a></li>
+<li><a href="https://openai.com/index/introducing-gpt-live">OpenAI: Introducing GPT-Live</a></li>
+<li><a href="https://developers.openai.com/api/docs/guides/live-delegation">OpenAI developer docs: Delegation and tools in GPT-Live</a></li>
+<li><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/asynchronous-function-calling">Google Cloud: Asynchronous function calling with Gemini Live API</a></li>
+<li><a href="https://livekit.com/blog/async-tools-voice-agents">LiveKit blog: Async tools for voice agents</a></li>
+<li><a href="https://docs.livekit.io/agents/logic/tools/async/">LiveKit docs: Async tools</a></li>
+<li><a href="https://zerohour.day/item/43c02a9acab64a16db2d6fc886cfec849cd48e13">Zerohour listing of the Hugging Face Daily Papers entry</a></li>
+</ul>
+
+</div>
+</article>
+<nav aria-label="More papers" class="mt-20 grid gap-3 sm:grid-cols-2">
+<a href="/papers/day/80/" class="group rounded-card bg-surface-raised p-5 shadow-lift transition-colors hover:bg-line">
+<span class="inline-flex items-center gap-1.5 text-meta text-text-muted"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 transition-transform group-hover:-translate-x-0.5"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg> Day 80</span>
+<span class="mt-1 block font-semibold">AgentMixerBench (when your AI agent networks for you, how much does it overshare?)</span>
+</a>
+
+</nav>
+</main>
+</body>
+</html>
