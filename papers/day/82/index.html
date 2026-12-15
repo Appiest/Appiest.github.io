@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en" class="antialiased">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1117">
+<title>Day 82: MAGE: Metric Agentic Geometry Estimation using Accidental Rulers</title>
+<meta name="description" content="A single photo can&#39;t tell you whether a room is real or a dollhouse, so Google DeepMind and Cornell built an AI agent that spots everyday objects with known sizes (a laptop model, a light switch plate, an adult), looks their sizes up online, and uses them to put real meters on the scene, then used that slow agent to label 100,000 video frames and trained a fast model on them that cuts average depth error by about 24% versus the best existing models.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/papers/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/papers/assets/papers.css">
+</head>
+<body class="min-h-dvh bg-surface font-sans text-text">
+<main class="mx-auto max-w-5xl px-4 pb-24 pt-8 sm:px-8">
+<a href="/papers/" class="inline-flex items-center gap-2 rounded-md py-2 text-meta font-semibold text-text-muted transition-colors hover:text-text">
+<span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span>All papers
+</a>
+<div class="mt-4">
+<div class="relative aspect-[16/10] overflow-hidden rounded-card bg-surface-sunken shadow-lift sm:aspect-[3/1]">
+  <div aria-hidden="true" class="grid-paper absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_85%)]"></div>
+  <div class="absolute inset-x-0 top-[50%] sm:top-[56%]">
+    <span class="absolute h-px bg-text-muted/35" style="left:7%;width:18.02%"></span><span class="absolute h-px bg-text-muted/35" style="left:26.82%;width:66.18%"></span>
+    <span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:7%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:18.35%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:34.3%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:38.5%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:42.69%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:46.88%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:55.27%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:59.46%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:67.84%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:72.04%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:76.23%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:80.42%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:93%"></span>
+    <span class="absolute -translate-x-1/2 -translate-y-1/2 scale-[2.25]" style="left:93%"><span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span></span>
+    <span class="absolute bottom-5 text-title tabular-nums -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-2" style="left:7%">1950</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-1/2" style="left:25.92%">2010</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+  </div>
+  
+</div>
+</div>
+<article class="mx-auto mt-10 max-w-[68ch]">
+<h1 class="text-title">MAGE: Metric Agentic Geometry Estimation using Accidental Rulers</h1>
+<dl class="mt-6 grid grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-4"><div><dt class="text-meta text-text-muted">Day</dt><dd class="text-meta font-semibold">82</dd></div><div><dt class="text-meta text-text-muted">Authors</dt><dd class="text-meta font-semibold">Guangzhao He, Linyi Jin, Pratul P. Srinivasan, George Kopanas, Noah Snavely, Aleksander Hołyński, Jonathan T. Barron, Philipp Henzler, Dor Verbin, Hadar Averbuch-Elor, Wei-Chiu Ma (Google DeepMind, Cornell University)</dd></div><div><dt class="text-meta text-text-muted">Year</dt><dd class="text-meta font-semibold">2026</dd></div><div><dt class="text-meta text-text-muted">Track</dt><dd class="text-meta font-semibold">Frontier</dd></div></dl>
+<a href="https://arxiv.org/abs/2612.17342" class="mt-8 inline-flex items-center gap-2 rounded-lg bg-surface-raised px-4 py-2.5 font-semibold shadow-lift transition-colors hover:bg-line">
+<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 text-accent"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg>Read the paper
+</a>
+<p class="mt-10 text-lead text-accent">A single photo can&#39;t tell you whether a room is real or a dollhouse, so Google DeepMind and Cornell built an AI agent that spots everyday objects with known sizes (a laptop model, a light switch plate, an adult), looks their sizes up online, and uses them to put real meters on the scene, then used that slow agent to label 100,000 video frames and trained a fast model on them that cuts average depth error by about 24% versus the best existing models.</p>
+<div class="notes mt-10">
+<h2 id="tl-dr">TL;DR</h2>
+<p>To turn a photo&#39;s 3D shape into real-world meters, look for things in the picture whose size you already know, like a laptop or a light switch plate, and use them as rulers; do that carefully with an AI agent on a huge pile of videos, then teach a fast model from the agent&#39;s most confident answers.</p>
+
+<h2 id="what-it-builds-on">What it builds on</h2>
+<ul>
+<li><strong>Attention Is All You Need (Day 9)</strong>: the depth model and the vision-language model doing the reasoning are both Transformers.</li>
+<li><strong>RAG (Day 14)</strong>: the agent retrieves object sizes from Google Search instead of trusting its own memory, the same &quot;look it up, then answer&quot; idea.</li>
+<li><strong>CLIP (Day 15)</strong>: vision-language models that connect pictures to words are what let the agent say &quot;that&#39;s a 13-inch MacBook Air.&quot;</li>
+<li><strong>ReAct (Day 18)</strong>: the agent reasons, calls tools (a segmenter, a matcher, web search), and checks its work in a loop.</li>
+<li><strong>NeRF (Day 13) and 3D Gaussian Splatting (Day 20)</strong>: same research community, and the same need for 3D scenes in true real-world units.</li>
+<li>Recent frontier days: <strong>Depth Pro 2 (Day 59)</strong>, Apple&#39;s model that predicts real-meter depth from one camera, is exactly the kind of model MAGE competes with. <strong>Agentic Geometric Perception (Day 72)</strong> had a coding agent write custom 3D-measurement programs per photo. MAGE goes a step further: it uses the agent as a teacher and then throws the agent away at test time.</li>
+</ul>
+
+<h2 id="the-world-before-this-paper">The world before this paper</h2>
+<p>AI models have become very good at guessing the <strong>shape</strong> of a scene from one photo: which wall is farther, how the table slopes, where the chair sits relative to the window. That&#39;s called <strong>relative geometry</strong>. What they&#39;re bad at is <strong>metric scale</strong>: whether that table is 1 meter long or 10 centimeters long. And it&#39;s not a fixable bug in the usual sense: from pixels alone, a real kitchen and a perfect dollhouse kitchen look identical. Light and perspective can&#39;t tell millimeters from kilometers. Models that do output meters (Depth Pro, MoGe-2, Depth Anything 3&#39;s metric version) learned scale from training data with true measurements, which mostly comes from synthetic 3D worlds or from special sensor rigs (laser scanners, depth cameras) in a narrow set of places like offices and streets. So they&#39;re accurate in places that look like their training data and drift elsewhere. Phones solved this with hardware: Pro iPhones have a <strong>LiDAR</strong> sensor (a tiny laser range finder), and that&#39;s what lets Apple&#39;s Measure app measure a person&#39;s height. Most cameras, and most videos already on the internet, have no such sensor.</p>
+
+<h2 id="core-ideas">Core ideas</h2>
+<h3 id="1-accidental-rulers-the-world-is-full-of-objects-with-known-sizes">1. Accidental rulers: the world is full of objects with known sizes</h3>
+<p><strong>What it is.</strong> An <strong>accidental ruler</strong> is any object in a scene whose real size you can know or look up, even though nobody put it there to measure with. A person who wants scale in a photo will often hold up a credit card or a coin. MAGE&#39;s insight is that most scenes already contain such objects.</p>
+<p><strong>How it works.</strong> The paper sorts accidental rulers into three kinds, based on how sure you can be of their size:</p>
+<ol>
+<li><strong>Known size</strong>: an exact number you can look up. A specific car model (a Toyota RAV4), a specific laptop or monitor, a standard light switch plate, a license plate, a brick. If the laptop line comes in a couple of sizes, the agent keeps both as possibilities.</li>
+<li><strong>Known distribution</strong>: no single number, but a well-understood range. Adult height, a hat, a piece of fruit. An adult is probably 150 to 190 cm, most likely near the middle.</li>
+<li><strong>Sample-based</strong>: no published standard, so the agent gathers examples. For a coffee table, it does a reverse image search (up to 20 web pages), reads off the listed sizes, and fits a range to them.</li>
+</ol>
+<p>Each kind is stored as a <strong>probability distribution</strong>: a curve saying how likely each possible size is. A RAV4&#39;s curve is a sharp spike; a person&#39;s is a wide hill.</p>
+<p><strong>Analogy.</strong> A detective sizing up a room from a photo: &quot;That&#39;s a standard door, those are standard bricks, that&#39;s a 13-inch laptop. So the room must be about this big.&quot; Nobody brought a tape measure, but the room is full of them.</p>
+
+<h3 id="2-combining-many-imperfect-rulers-into-one-answer">2. Combining many imperfect rulers into one answer</h3>
+<p><strong>What it is.</strong> One object gives a rough scale. Several objects that agree give a confident one. MAGE combines all of them with a careful voting system that ignores liars.</p>
+<p><strong>How it works, step by step.</strong></p>
+<ol>
+<li>A depth model (Microsoft&#39;s MoGe-3 for single photos, or a video model called VGGT for clips) builds the scene&#39;s relative 3D shape: correct proportions, unknown units.</li>
+<li>Real 3D = relative 3D times one unknown number, the <strong>scale factor</strong>. Find that one number and every distance in the scene becomes real meters.</li>
+<li>For each ruler, the agent measures its length in the model&#39;s made-up units. Then &quot;real size divided by measured size&quot; is one vote for the scale factor.</li>
+<li>A person&#39;s vote is fuzzy (heights vary); a car model&#39;s vote is sharp. The math weights them accordingly: it multiplies the probability curves together and picks the scale that best satisfies all of them at once. This is a <strong>MAP estimate</strong> (maximum a posteriori: the single most likely answer given all the evidence). It works in <strong>log space</strong>, meaning it compares ratios rather than differences, so being off by &quot;twice too big&quot; counts the same as &quot;half too small.&quot;</li>
+<li>Some votes are just wrong: the agent misidentified an object, or picked the wrong edge. <strong>RANSAC</strong> (Random Sample Consensus, a classic outlier-rejection trick) tries each vote as the answer and counts how many others land within about 10% of it. The answer with the most agreeing votes wins; the rest are thrown out.</li>
+<li>Finally the method checks how spread out its final answer is. If the evidence is thin or contradictory, it <strong>refuses to answer</strong> for that image. It answers only when it&#39;s confident.</li>
+</ol>
+<p><strong>Analogy.</strong> Asking five people in a room to guess its length. Two are architects (narrow, trustworthy guesses), two are average people (fuzzy guesses), and one misheard the question and says &quot;300 meters.&quot; You drop the 300, lean on the architects, and if the architects disagree with each other, you say &quot;I don&#39;t know&quot; instead of averaging nonsense.</p>
+
+<h3 id="walkthrough-one-photo-three-rulers-my-round-numbers">Walkthrough: one photo, three rulers (my round numbers)</h3>
+<details class="walkthrough group">
+<summary class="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-md py-1 text-meta font-semibold text-accent [&::-webkit-details-marker]:hidden"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-3.5 transition-transform duration-200 group-open:rotate-90"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg><span class="group-open:hidden">Walk through it</span><span class="hidden group-open:inline">Hide the walkthrough</span></summary>
+<div class="mt-3 [&>*+*]:mt-4"><ol>
+<li>A kitchen photo. The depth model says the counter is 2.0 units long, but what&#39;s a unit?</li>
+<li>The agent finds a laptop and identifies it as a 13-inch MacBook Air. It looks up the width: about 30 cm. The laptop measures 0.30 units. Vote: 1 unit = 1.0 meter. Sharp vote.</li>
+<li>It finds a standard light switch plate, about 11.5 cm tall. It measures 0.115 units. Vote: 1 unit = 1.0 meter. Sharp vote, agrees.</li>
+<li>It finds a person, measured at 1.5 units. Adults are usually 1.5 to 1.9 m. Vote: 1 unit = roughly 1.0 to 1.27 meters. Fuzzy vote, consistent.</li>
+<li>It also &quot;finds&quot; a coffee mug, but mistook a tall vase for it. Vote: 1 unit = 2.5 meters. RANSAC sees nobody agrees and drops it.</li>
+<li>Combined answer: 1 unit = 1.0 meter, with a tight spread. Accepted. The counter is 2.0 m.</li>
+</ol>
+</div>
+</details>
+<h3 id="3-the-agent-behind-it-careful-measuring-not-just-guessing">3. The agent behind it: careful measuring, not just guessing</h3>
+<p><strong>What it is.</strong> The measuring is done by an agentic pipeline built around Google&#39;s Gemini 3.5 Flash, a <strong>vision-language model</strong> (VLM: a model that reads images and text together), plus specialist tools.</p>
+<p><strong>How it works.</strong></p>
+<ol>
+<li><strong>Find candidates.</strong> The VLM lists objects that could serve as rulers. <strong>SAM 3</strong> (Meta&#39;s Segment Anything model) outlines each one pixel-by-pixel, and a second VLM call double-checks each outline. In videos, a matching model (RoMa V2) tracks the same object across frames.</li>
+<li><strong>Pick exact endpoints.</strong> This is the clever bit. VLMs are notoriously bad at pointing at precise pixels. So instead of asking &quot;where&#39;s the laptop&#39;s corner?&quot;, the system computes candidate corner points along the object&#39;s outline (with a classic corner detector) and asks the VLM to <em>choose</em> two from a numbered set. Multiple choice beats free drawing.</li>
+<li><strong>Sanity checks.</strong> Endpoints can&#39;t sit on the image border (the object might be cut off). The measured width and height should be at right angles (within 25 degrees). In video, the measurement should stay consistent when projected into other frames.</li>
+<li><strong>Look up sizes</strong> with Google Search or reverse image search, as described above.</li>
+<li><strong>Combine</strong> with the voting from idea 2.</li>
+</ol>
+<p>The authors compared this to simply handing OpenAI&#39;s Codex coding agent the same tools and model and a description of the steps, letting it improvise. Their structured pipeline was much more accurate (error of 13.9% vs 21.3% across all images), so careful design still beat a general-purpose agent, at least with today&#39;s models.</p>
+
+<h3 id="4-the-agent-as-teacher-label-100-000-frames-then-train-a-fast-model">4. The agent as teacher: label 100,000 frames, then train a fast model</h3>
+<p><strong>What it is.</strong> The agent is slow (about 11 seconds per image of GPU time plus Gemini calls), costs about $1.44 per image, and only answers on about 7% of single photos. Useless as a product. But it&#39;s an excellent <strong>data labeler</strong>. The paper&#39;s real move is <strong>distillation</strong>: using a slow, careful system to create training data for a fast one.</p>
+<p><strong>How it works.</strong></p>
+<ol>
+<li>Start with 2.3 million video clips from public datasets: kitchen videos filmed from head-mounted cameras (EPIC-KITCHENS, HD-EPIC), people doing skilled activities (Ego-Exo4D), walk-through scenes (DL3DV-10K), and a large varied web video collection (SpatialVID, the biggest source).</li>
+<li>Run the agent. It labels 460,930 frames with a real-world scale.</li>
+<li>Keep only the 100,000 most confident labels (lowest spread). That&#39;s the dataset, called <strong>RulerDepth-100K</strong>.</li>
+<li>Take MoGe-3, a strong existing model that already predicts relative shape very well. <strong>Freeze</strong> its shape-predicting part (don&#39;t change it), copy its image-reading backbone (a <strong>DINOv2 ViT-L</strong>, a widely used Transformer image encoder from Meta), and train only that copy to output the one scale number. More confident labels get more weight during training.</li>
+<li>The result, <strong>MAGE</strong>, is an ordinary fast model: give it any photo, get real-meter 3D back, no agent, no web search, no refusal.</li>
+</ol>
+<p><strong>Analogy.</strong> A master tailor who measures by hand, slowly, and only when the light is perfect. You don&#39;t hire them for every customer. Instead, you have them carefully measure 100,000 people, then train apprentices on those measurements, and the apprentices learn to eyeball sizes on anyone, instantly.</p>
+<p><strong>Why it&#39;s surprising.</strong> Videos from the internet contain endless variety (gardens, garages, markets) that no sensor rig ever visited. The accidental-ruler trick turns any of them into training data with true scale. The authors found that training on their 100K frames beat training on MoGe-3&#39;s own data even when that had 50 times more frames.</p>
+
+<h2 id="what-they-showed">What they showed</h2>
+<p><strong>How to read the scores.</strong> <strong>AbsRel</strong> (absolute relative error) is the average percentage by which the predicted distance is off; lower is better, so 10 means &quot;typically 10% off.&quot; <strong>δ1</strong> (delta-1) is the share of pixels whose predicted depth is within 25% of the truth; higher is better.</p>
+<p><strong>The fast model (MAGE) on seven standard test sets, indoors and outdoors, photos it never trained on:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Average AbsRel (lower is better)</th>
+<th>Average δ1 (higher is better)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>MAGE</strong></td>
+<td><strong>10.88</strong></td>
+<td><strong>88.40</strong></td>
+</tr>
+<tr>
+<td>MoGe-2 (Microsoft)</td>
+<td>14.36</td>
+<td>79.83</td>
+</tr>
+<tr>
+<td>MoGe-3 (Microsoft)</td>
+<td>14.70</td>
+<td>77.18</td>
+</tr>
+<tr>
+<td>UniK3D</td>
+<td>14.78</td>
+<td>84.86</td>
+</tr>
+<tr>
+<td>Depth Anything 3 (ByteDance)</td>
+<td>15.55</td>
+<td>73.93</td>
+</tr>
+<tr>
+<td>Depth Pro (Apple, 2024)</td>
+<td>23.92</td>
+<td>62.70</td>
+</tr>
+</tbody></table>
+<p>That&#39;s a 24.2% cut in average error versus the best rival. But the average hides something: per dataset, MAGE wins only 4 of 7. It loses to specialists on NYUv2 (indoor rooms), KITTI (driving) and iBims-1 (indoor), where some rivals were trained on very similar data. MAGE&#39;s strength is being good everywhere rather than best somewhere. (Note: the newer Depth Pro 2 from Day 59 isn&#39;t in this table.)</p>
+<p><strong>The agent itself, when it chooses to answer:</strong></p>
+<ul>
+<li>On the 7.1% of single photos it accepted, error was 6.6%, versus 11.1% for MoGe-2 on those same photos.</li>
+<li>On the 18% of video clips it accepted, error was 6.0%, versus 11.3% for the best rival (Depth Anything 3).</li>
+<li>Forced to answer on every photo, it was still slightly better than MoGe-2 (13.9% vs 14.4%).</li>
+<li>Tighter confidence thresholds pushed error down to about 4%. The more the agent is allowed to say &quot;I don&#39;t know,&quot; the more accurate it is when it speaks.</li>
+</ul>
+<p><strong>What the ablations showed.</strong> Removing individual pieces of the agent (endpoint verification, RANSAC, weighted voting) each cost a little accuracy, not a lot; no single trick is the magic. About 100,000 training images turned out to be the sweet spot, and training cheaply with LoRA (only about 6% of the parameters) matched training everything.</p>
+
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li><strong>The agent rarely answers.</strong> It accepts 7.1% of photos and 18% of videos, because most scenes lack enough recognizable rulers with findable sizes. Fine for making training data, not as a live tool.</li>
+<li><strong>Garbage in from the VLM.</strong> If the model misidentifies an object or retrieves the wrong size, the whole scene is off. The paper&#39;s own failure case: on a road photo, the agent assumed the smallest standard traffic-sign size, but the signs were bigger, so the whole scene came out 14% too small.</li>
+<li><strong>Scale only.</strong> MAGE fixes the one global number. If the underlying depth model got the shape wrong (a bent wall, a squashed room), MAGE doesn&#39;t fix that.</li>
+<li><strong>Not the best everywhere.</strong> It loses to specialists on 3 of 7 test sets.</li>
+<li><strong>The careful pipeline may stop mattering.</strong> With a much stronger VLM (GPT-6 Astra), the gap between their hand-designed pipeline and a general agent nearly vanished (5.9% vs 5.1% error on a 40-image test). Future agents may not need the scaffolding.</li>
+<li><strong>No release announced.</strong> The paper points to a project page with interactive 3D results but doesn&#39;t say the code, dataset or model will be released.</li>
+<li><strong>Still roughly 10% average error.</strong> Great for research, but a 10% error on a 32-inch doorway is 3 inches. More on that below.</li>
+</ul>
+
+<h2 id="where-this-is-today">Where this is today</h2>
+<h3 id="how-it-is-used">How it IS used</h3>
+<ul>
+<li><strong>Metric depth from one camera is a real, shipping category.</strong> Microsoft&#39;s <strong>MoGe-2</strong> is open source under the MIT license with metric-scale checkpoints, and MoGe-3 (released August 2026) is the base MAGE is built on. ByteDance&#39;s <strong>Depth Anything 3</strong> has a &quot;Metric-Large&quot; variant that outputs depth in meters and is built into <strong>ComfyUI</strong>, the popular open-source tool for generative image and video workflows. Apple shipped <strong>Depth Pro</strong> and now Depth Pro 2 (Day 59).</li>
+<li><strong>Phones mostly measure with hardware, not AI.</strong> Apple&#39;s Measure app measures objects and, on Pro models from the iPhone 12 Pro onward, a person&#39;s height, using the LiDAR sensor. That&#39;s the reliable path today, and it only exists on premium devices.</li>
+<li><strong>MAGE itself</strong> is research from this month. I found no product using it, and no released code yet.</li>
+</ul>
+
+<h3 id="how-it-isn-t-used">How it ISN&#39;T used</h3>
+<ul>
+<li><strong>Deliberate reference objects</strong> (putting a credit card or a printed checkerboard in the shot) are the manual ancestor of accidental rulers. They work but require the user to plan ahead; MAGE&#39;s point is that the reference is usually already there.</li>
+<li><strong>Learning scale only from sensor-captured or synthetic data</strong> is the approach MAGE argues has hit its limits, because those datasets cover too few kinds of places.</li>
+<li><strong>Using an agent at test time for measurement</strong> is, per this paper, too slow, costly and picky for products. The agent&#39;s job is to make training data.</li>
+</ul>
+
+<h3 id="lineage">Lineage</h3>
+<p>Manual reference objects in photos -&gt; learned depth from sensor and synthetic data (Depth Pro, MoGe, Depth Anything) -&gt; agents that reason about 3D with tools (Day 72) -&gt; MAGE: an agent finds accidental rulers in web video, labels it, and a fast model learns real-world scale from those labels.</p>
+
+<h2 id="why-it-matters-for-brendan">Why it matters for Brendan</h2>
+<p><strong>Standard Physics.</strong> This is the most directly relevant paper to Standard Physics so far. Your core problem is turning a phone scan into trustworthy measurements, and most of your users won&#39;t have a LiDAR iPhone. Three takeaways. First, ADA spaces are <em>full</em> of accidental rulers with legally standard sizes: switch plates, outlet covers, standard door heights, toilets, grab bars, parking-space markings, bricks. A domain-specific &quot;ADA ruler library&quot; would be much sharper than the general web lookups MAGE uses. Second, copy the refusal habit: MAGE is only highly accurate when it says &quot;I&#39;m confident.&quot; For accessibility compliance, an honest &quot;couldn&#39;t verify this doorway; please measure it or add a reference&quot; is far better than a confident wrong pass. Third, be clear-eyed about precision: around 10% average error is a big research win but not enough for a 32-inch clear-width rule. The realistic product is a triage tool (flag likely problems, request a tape measure or LiDAR for borderline ones), not a certification tool.</p>
+<p><strong>The agent-as-teacher pattern</strong> applies more broadly: if you have a slow, expensive, careful process (an agent with web search, or a human expert), run it on lots of examples, keep only the confident answers, and train something cheap from them. That&#39;s how you could eventually build Standard Physics&#39; own model from scans your early users upload.</p>
+
+<h2 id="key-terms">Key terms</h2>
+<dl class="definitions grid gap-3"><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Relative geometry</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A scene&#39;s 3D shape with correct proportions but unknown units.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Metric scale</dt><dd class="mt-3 [&>*+*]:mt-3"><p>The single number that converts relative geometry into real meters.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Accidental ruler</dt><dd class="mt-3 [&>*+*]:mt-3"><p>An object already in a scene whose real size can be known or looked up.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">RANSAC</dt><dd class="mt-3 [&>*+*]:mt-3"><p>An outlier-rejection method that picks the answer most other measurements agree with.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Distillation</dt><dd class="mt-3 [&>*+*]:mt-3"><p>Training a fast model to imitate the outputs of a slower, better one.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">AbsRel</dt><dd class="mt-3 [&>*+*]:mt-3"><p>Average percentage error in predicted distance; lower is better.</p>
+</dd></div></dl>
+<h2 id="if-you-only-have-10-more-minutes">If you only have 10 more minutes</h2>
+<p>Look at <strong>Figure 1 and Figure 2</strong> (the pipeline diagram) to see the whole idea, then read <strong>Section 3.1</strong> on the three kinds of size distributions, which is the conceptual heart. Then skim <strong>Table 1</strong> and <strong>Figure 7</strong> (accuracy rising as the confidence threshold tightens), which is the best picture of &quot;refusing to answer pays off.&quot; Skip the training-loss details in Section 5 and most of the supplement unless you want the per-dataset numbers.</p>
+
+<h2 id="one-question-to-think-about">One question to think about</h2>
+<p>MAGE is most accurate when it&#39;s allowed to say &quot;I don&#39;t know&quot; on 93% of photos. For an accessibility-check product, what share of &quot;I can&#39;t tell, please measure this one by hand&quot; answers would users tolerate before the app stops feeling useful, and how would you design the experience so that a refusal feels helpful instead of like failure?</p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.17342">MAGE: Metric Agentic Geometry Estimation using Accidental Rulers (arXiv 2612.17342)</a></li>
+<li><a href="https://huggingface.co/papers/date/2026-12-14">Hugging Face Daily Papers, December 14, 2026</a></li>
+<li><a href="https://deeplearn.org/arxiv/892917/mage:-metric-agentic-geometry-estimation-using-accidental-rulers">deeplearn.org listing with submission date</a></li>
+<li><a href="https://github.com/microsoft/moge">Microsoft MoGe on GitHub (MoGe-2 and MoGe-3)</a></li>
+<li><a href="https://docs.comfy.org/tutorials/utility/depth-anything-3.md">ComfyUI docs: Depth Anything 3, including Metric-Large</a></li>
+<li><a href="https://seed.bytedance.com/en/blog/seed-research-depth-anything-3-a-single-transformer-architecture-for-space-reconstruction-from-any-views">ByteDance Seed: Depth Anything 3</a></li>
+<li><a href="https://support.apple.com/en-asia/102468">Apple Support: Use the Measure app</a></li>
+<li><a href="https://www.macrumors.com/2025/02/07/iphone-measure-persons-height">MacRumors: iPhones can measure a person&#39;s height (LiDAR models)</a></li>
+</ul>
+
+</div>
+</article>
+<nav aria-label="More papers" class="mt-20 grid gap-3 sm:grid-cols-2">
+<a href="/papers/day/81/" class="group rounded-card bg-surface-raised p-5 shadow-lift transition-colors hover:bg-line">
+<span class="inline-flex items-center gap-1.5 text-meta text-text-muted"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 transition-transform group-hover:-translate-x-0.5"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg> Day 81</span>
+<span class="mt-1 block font-semibold">X-Live (a voice AI with two mouths: one talks to you, one quietly runs your errands)</span>
+</a>
+
+</nav>
+</main>
+</body>
+</html>
