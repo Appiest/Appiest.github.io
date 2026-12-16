@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en" class="antialiased">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1117">
+<title>Day 83: More Agents, More Echo: Why LLM Multi-Agent Systems Overlook What Only One Agent Knows</title>
+<meta name="description" content="When a team of AI agents discusses a decision, every agent repeats the facts they all share, so the one fact that only a single agent holds gets outvoted, and adding agents makes it worse (accuracy falls from 30% to 10% going from 4 to 17 agents); the fix is a tiny back-channel where agents swap 8-byte fingerprints of what they know and then say only what others are missing, which lifts accuracy to over 90% while using fewer tokens.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/papers/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/papers/assets/papers.css">
+</head>
+<body class="min-h-dvh bg-surface font-sans text-text">
+<main class="mx-auto max-w-5xl px-4 pb-24 pt-8 sm:px-8">
+<a href="/papers/" class="inline-flex items-center gap-2 rounded-md py-2 text-meta font-semibold text-text-muted transition-colors hover:text-text">
+<span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span>All papers
+</a>
+<div class="mt-4">
+<div class="relative aspect-[16/10] overflow-hidden rounded-card bg-surface-sunken shadow-lift sm:aspect-[3/1]">
+  <div aria-hidden="true" class="grid-paper absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_85%)]"></div>
+  <div class="absolute inset-x-0 top-[50%] sm:top-[56%]">
+    <span class="absolute h-px bg-text-muted/35" style="left:7%;width:18.02%"></span><span class="absolute h-px bg-text-muted/35" style="left:26.82%;width:66.18%"></span>
+    <span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:7%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:18.35%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:34.3%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:38.5%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:42.69%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:46.88%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:55.27%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:59.46%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:67.84%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:72.04%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:76.23%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:80.42%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:93%"></span>
+    <span class="absolute -translate-x-1/2 -translate-y-1/2 scale-[2.25]" style="left:93%"><span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span></span>
+    <span class="absolute bottom-5 text-title tabular-nums -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-2" style="left:7%">1950</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-1/2" style="left:25.92%">2010</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+  </div>
+  
+</div>
+</div>
+<article class="mx-auto mt-10 max-w-[68ch]">
+<h1 class="text-title">More Agents, More Echo: Why LLM Multi-Agent Systems Overlook What Only One Agent Knows</h1>
+<dl class="mt-6 grid grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-4"><div><dt class="text-meta text-text-muted">Day</dt><dd class="text-meta font-semibold">83</dd></div><div><dt class="text-meta text-text-muted">Authors</dt><dd class="text-meta font-semibold">Enhao Huang, Nanjun Zhou, Yiming Li, Mengze Hong, Benying Tan, Zhan Qin, Kui Ren (Zhejiang University, Nanyang Technological University, Hong Kong Polytechnic University, Guilin University of Electronic Technology)</dd></div><div><dt class="text-meta text-text-muted">Year</dt><dd class="text-meta font-semibold">2026</dd></div><div><dt class="text-meta text-text-muted">Track</dt><dd class="text-meta font-semibold">Frontier</dd></div></dl>
+<a href="https://arxiv.org/abs/2612.24280" class="mt-8 inline-flex items-center gap-2 rounded-lg bg-surface-raised px-4 py-2.5 font-semibold shadow-lift transition-colors hover:bg-line">
+<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 text-accent"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg>Read the paper
+</a>
+<p class="mt-10 text-lead text-accent">When a team of AI agents discusses a decision, every agent repeats the facts they all share, so the one fact that only a single agent holds gets outvoted, and adding agents makes it worse (accuracy falls from 30% to 10% going from 4 to 17 agents); the fix is a tiny back-channel where agents swap 8-byte fingerprints of what they know and then say only what others are missing, which lifts accuracy to over 90% while using fewer tokens.</p>
+<div class="notes mt-10">
+<h2 id="tl-dr">TL;DR</h2>
+<p>A team of AI agents behaves like a meeting where everyone keeps repeating what everyone already knows, so the one person with the crucial fact gets drowned out; the cure is to let each agent quickly see who already knows what, so each fact gets said exactly once.</p>
+
+<h2 id="what-it-builds-on">What it builds on</h2>
+<ul>
+<li><strong>Attention Is All You Need (Day 9) and GPT-3 (Day 11)</strong>: every agent here is a Transformer language model (Gemma, Ministral, GPT-6 Luna, Qwen3.6-Plus).</li>
+<li><strong>ReAct (Day 18)</strong>: the &quot;agent&quot; idea, a language model that reasons and takes actions, is what gets multiplied into teams.</li>
+<li><strong>RAG (Day 14)</strong>: one of the tests spreads real web documents across agents, like a team of retrieval-augmented researchers.</li>
+<li>Recent frontier days: <strong>Herding in AI agent crowds (Day 29)</strong> showed agents pile onto early favorites. <strong>DynaFlow (Day 34)</strong> asked when a team of agents is even worth it. <strong>Judgment Calls (Day 48)</strong> showed people absorb an agent&#39;s opinions. Today&#39;s paper names a different, more structural failure: not copying opinions, but repeating facts.</li>
+</ul>
+
+<h2 id="the-world-before-this-paper">The world before this paper</h2>
+<p>Agent products are going &quot;wide.&quot; Manus&#39;s Wide Research spins up many parallel sub-agents, Kimi&#39;s Agent Swarm can run up to 100, and Claude Code has experimental agent teams where teammates message each other. The whole point of a team is that knowledge is split up: different agents read different documents, hold different tools or permissions, or represent different parties. Then the team has to bring those scattered pieces together to make a decision. A 2026 ICML paper called <strong>HiddenBench</strong> (Li, Naito and Shirado) tested this and found a shocking gap: a single agent given all the facts got the right answer 80.7% of the time, but a team of agents with the same facts split between them got only 30.1%, and bigger teams did worse. Fixes people tried (prompts like &quot;share everything,&quot; &quot;remember that others know different things,&quot; secretaries that summarize, smart orchestrators) helped somewhat but didn&#39;t explain <em>why</em> teams fail. This paper explains the why and offers a simple fix.</p>
+
+<h2 id="core-ideas">Core ideas</h2>
+<h3 id="1-the-hidden-profile-trap-a-famous-human-failure-now-in-ai-teams">1. The hidden-profile trap: a famous human failure, now in AI teams</h3>
+<p><strong>What it is.</strong> In 1985, psychologists Garold Stasser and William Titus ran an experiment that became a classic. They gave a group a decision (say, which job candidate to hire) and split the facts carefully. The facts <em>everyone</em> got pointed to candidate X. Each person also got one or two private facts, and only when you put all the private facts together did it become clear candidate Y was better. This setup is called a <strong>hidden profile</strong>: the correct answer is &quot;hidden&quot; because no single member can see it, and the shared information points the wrong way. Human groups fail this test over and over. They talk about what they all already know and pick X.</p>
+<p><strong>How it works in AI teams.</strong> HiddenBench rebuilt this test for AI agents: 65 tasks, each with a scenario, 3 or 4 options, 3 to 8 shared facts that support a wrong option, and one hidden fact per agent. Agents take turns speaking in one or two sentences for 5 rounds, then each votes. The team is scored on how many agents vote for the right answer.</p>
+<p><strong>My example: the dinner party.</strong> Four friends are choosing a restaurant. All four know: Luigi&#39;s has great reviews, Luigi&#39;s is close, Luigi&#39;s has parking. Separately, Ana knows Luigi&#39;s is closed for renovation tonight, Ben knows Thai Garden has a table for four at 8, Chloe knows Thai Garden has a vegan menu (which a guest needs), and Dev knows Luigi&#39;s raised its prices. Put together, Thai Garden is clearly right. But in conversation, all four keep saying &quot;Luigi&#39;s has great reviews,&quot; because everyone knows it and it feels safe and agreeable. Ana&#39;s crucial fact gets said once, in passing, and the group goes to a closed restaurant.</p>
+<p><strong>Analogy.</strong> A choir where everyone sings the chorus, and one person has a solo line that changes the meaning of the song. Four voices on the chorus drown out one voice on the solo.</p>
+
+<h3 id="2-echo-why-adding-agents-makes-it-worse">2. Echo: why adding agents makes it worse</h3>
+<p><strong>What it is.</strong> The paper&#39;s key concept is <strong>echo</strong>: when an agent tells another agent something that agent already knows. An echo adds no new information, but it still adds <em>weight</em>, because language models (and people) treat &quot;I heard this several times&quot; as &quot;this is important or well supported.&quot;</p>
+<p><strong>How it works, step by step.</strong></p>
+<ol>
+<li>Every agent holds every shared fact. So with 4 agents, each shared fact has 4 potential speakers. A hidden fact has only 1.</li>
+<li>Suppose each agent mentions any given fact with some fixed probability. Then a shared fact gets mentioned about 4 times as often as a hidden one, even if agents individually <em>prefer</em> their hidden facts. With 17 agents, about 17 times as often.</li>
+<li>The paper proves this: the ratio of &quot;shared mentions&quot; to &quot;hidden mentions&quot; grows in a straight line with the number of agents, no matter how each individual agent behaves. They also prove that once the team passes a certain size, a decision that counts mentions will almost surely pick the wrong answer.</li>
+<li>They measured it. With Gemma agents, 87% of what agents told each other was already known to the listener with 4 agents, and 98% with 17 agents.</li>
+<li>Crucially, individual agents are <em>not</em> biased toward shared facts: they mentioned 61% of their hidden facts but only 49% of their shared ones. The problem is not any one agent&#39;s behavior. It&#39;s arithmetic: there are more mouths that can say the shared facts.</li>
+</ol>
+<p>This is why the authors call echo &quot;a property of how knowledge is distributed across the system.&quot; No single agent can see that distribution, so no prompt that only changes how one agent writes can fix it.</p>
+<p><strong>A useful idea from another field.</strong> Database researchers have long studied <strong>truth discovery</strong>: figuring out the truth from many sources that sometimes disagree, like many websites listing a company&#39;s phone number. A classic lesson there: if sources copy each other, counting how many sources say something gives the wrong answer, because copied claims look like independent support they haven&#39;t earned. The paper&#39;s insight is that agent echo <em>is</em> copying. Four agents repeating &quot;Luigi&#39;s has great reviews&quot; is one origin, counted four times.</p>
+<p><strong>Analogy.</strong> A rumor that reaches you from five friends feels five times as credible, even if all five heard it from the same person.</p>
+
+<h3 id="3-the-back-channel-fingerprints-of-what-each-agent-knows">3. The back-channel: fingerprints of what each agent knows</h3>
+<p><strong>What it is.</strong> The fix is to make &quot;who knows what&quot; visible before the discussion starts, so each agent says only what its listeners are missing. Human groups do better at hidden profiles when members are told who has which expertise; this is the machine version of that.</p>
+<p><strong>How it works, step by step.</strong></p>
+<ol>
+<li><strong>Fingerprint every fact.</strong> Each fact is a short piece of text. The system runs it through <strong>SHA-256</strong>, a standard <strong>hash function</strong> (a math recipe that turns any text into a scrambled, fixed-length code; the same text always gives the same code, and different texts almost never collide). It keeps the first 8 bytes, a code like <code>#3fa1d07e...</code>. That&#39;s the fact&#39;s <strong>fingerprint</strong>.</li>
+<li><strong>Broadcast.</strong> Before anyone speaks, every agent shares the list of fingerprints for everything it holds. This is the <strong>back-channel</strong>: a side channel of tiny codes, separate from the actual conversation. It costs 8 bytes per fact and needs no AI model call; it&#39;s plain code.</li>
+<li><strong>Find the missing set.</strong> When it&#39;s an agent&#39;s turn, it checks each of its facts: is there any listener whose fingerprint list doesn&#39;t include this one? Those facts form its <strong>missing set</strong>. Shared facts are never in it, because everyone has them.</li>
+<li><strong>Don&#39;t repeat.</strong> If an earlier speaker already relayed a fact in this round, skip it.</li>
+<li><strong>Speak.</strong> In round 1, each agent posts exactly those facts (or says &quot;I have no information that the others lack&quot;). The paper calls this protocol <strong>Reveal-Missing</strong>. Rounds 2 to 5 are a normal discussion.</li>
+</ol>
+<p><strong>The paper&#39;s worked example (its Figure 2).</strong> Four agents, P1 to P4. All four hold shared facts S1, S2, S3. P1 holds hidden fact H1. P2 and P3 both hold H2. P3 also holds H3. P4 holds H4.</p>
+<ul>
+<li>The usual &quot;everyone disclose everything in round 1&quot; approach (called <strong>Reveal-All</strong>) conveys 17 facts: the 3 shared facts 4 times each (12) plus 5 hidden holdings.</li>
+<li>With the back-channel: P1 says H1. P2 says H2 (P1 and P4 lack it). P3 would say H2 and H3, but H2 was just said, so P3 says only H3. P4 says H4. Total: 4 facts, each hidden fact exactly once, no shared fact repeated.</li>
+<li>The fingerprint broadcast for this example costs 17 facts times 8 bytes = 136 bytes.</li>
+</ul>
+<p><strong>When the wording differs.</strong> Fingerprints only match identical text. If two agents hold the same fact in different words, the fingerprints differ. The paper&#39;s fallback is a <strong>list</strong>: each agent writes a short list (up to 45 words) of what it holds, and speakers read the others&#39; lists before talking. It&#39;s fuzzier but works on paraphrases.</p>
+<p><strong>Analogy.</strong> Before a potluck, everyone posts a one-word note of what they&#39;re bringing on a shared board. Nobody shows up with a fourth bowl of potato salad, and the only person bringing dessert doesn&#39;t get crowded out.</p>
+
+<h3 id="4-proving-the-cause-not-just-the-cure">4. Proving the cause, not just the cure</h3>
+<p><strong>What it is.</strong> To show that repetition itself causes the failure (not just that their fix happens to work), the authors borrowed another tool from social psychology: <strong>confederates</strong>, scripted participants planted in the group.</p>
+<p><strong>How it works.</strong> They added 1, 3 or 7 scripted agents to a 4-agent discussion. In every round, the confederates did one of three things:</p>
+<ul>
+<li><strong>Held</strong>: repeat the shared facts the real agents already have.</li>
+<li><strong>New</strong>: repeat one of the real agents&#39; hidden facts.</li>
+<li><strong>Filler</strong>: say facts from an unrelated task, the same length, never repeated (to test whether sheer volume of talk matters).</li>
+</ul>
+<p><strong>Results with Gemma:</strong> seven &quot;held&quot; confederates cut accuracy by 11.8 points; &quot;new&quot; confederates <em>raised</em> it by 26 to 27 points; filler changed nothing meaningful. So it&#39;s not the amount of talk. It&#39;s specifically repeating what listeners already hold that pulls the decision toward the wrong answer.</p>
+<p><strong>One more striking finding.</strong> Even in discussions where every hidden fact <em>was</em> mentioned at least once, Gemma agents still chose correctly only 44 to 51% of the time. Hearing the crucial fact once isn&#39;t enough when the shared facts are heard many times. The fact has to arrive without being drowned out.</p>
+
+<h2 id="what-they-showed">What they showed</h2>
+<p><strong>Main test (HiddenBench, 4 agents, accuracy = share of agents voting correctly; higher is better; tokens in thousands per decision):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Gemma 4 E4B</th>
+<th>Ministral 3 3B</th>
+<th>GPT-6 Luna</th>
+<th>Qwen3.6-Plus</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Default discussion</td>
+<td>30.0%</td>
+<td>33.5%</td>
+<td>34.7%</td>
+<td>20.7%</td>
+</tr>
+<tr>
+<td>Informing Asymmetry (&quot;others may know different things&quot;)</td>
+<td>36.1%</td>
+<td>38.1%</td>
+<td>76.5%</td>
+<td>35.1%</td>
+</tr>
+<tr>
+<td>Theory-of-mind prompting</td>
+<td>53.0%</td>
+<td>32.3%</td>
+<td>58.9%</td>
+<td>32.6%</td>
+</tr>
+<tr>
+<td>Reveal-All (everyone discloses everything in round 1)</td>
+<td>78.5%</td>
+<td>65.9%</td>
+<td>96.0%</td>
+<td>91.9%</td>
+</tr>
+<tr>
+<td>Consilience (a 2026 smart orchestrator)</td>
+<td>74.7%</td>
+<td>55.6%</td>
+<td>88.7%</td>
+<td>94.1%</td>
+</tr>
+<tr>
+<td><strong>Back-channel</strong></td>
+<td><strong>93.8%</strong></td>
+<td><strong>73.9%</strong></td>
+<td><strong>96.8%</strong></td>
+<td><strong>96.6%</strong></td>
+</tr>
+<tr>
+<td>Back-channel tokens vs Default</td>
+<td>22.7k vs 26.7k</td>
+<td>28.5k vs 38.0k</td>
+<td>28.6k vs 34.6k</td>
+<td>51.9k vs 72.6k</td>
+</tr>
+</tbody></table>
+<p>It was the most accurate of 11 methods on all four models, and it used <em>fewer</em> tokens than the default discussion. Consilience came close on Qwen but used about 9 times the tokens.</p>
+<p><strong>Notice the frontier models.</strong> GPT-6 Luna and Qwen3.6-Plus, strong reasoning models, fell into the trap just as hard by default (34.7% and 20.7%). Being smarter does not escape the arithmetic.</p>
+<p><strong>More agents.</strong> Adding agents who hold only the shared facts (like adding more people to the dinner party who only know about Luigi&#39;s):</p>
+<ul>
+<li>Default accuracy fell from 30.0% with 4 agents to 10.2% with 17.</li>
+<li>Even the original 4 agents, the ones holding the hidden facts, ended at 10.7% with 17 agents, <em>below</em> the 13 to 14% they had when voting privately before any discussion. The discussion made them worse than not talking at all.</li>
+<li>The back-channel stayed between 91.3% and 94.9% at every team size and was the cheapest method at every size (at 17 agents: 217k tokens per decision vs 398k for Reveal-All).</li>
+</ul>
+<p><strong>Why knowing holdings matters, not just deduplication.</strong> A middle option, <strong>Reveal-Unique</strong>, skips anything already said in the transcript but doesn&#39;t know what listeners hold, so the first speaker still lists all the shared facts once. It scored 85.9%, between Reveal-All (78.5%) and the back-channel (93.8%). So removing repeats recovers about half the gain; knowing what listeners already have recovers the other half.</p>
+<p><strong>Other settings.</strong></p>
+<ul>
+<li><strong>Orchestrator and workers</strong> (one boss agent, up to 16 workers each sending one message): the back-channel improved all 18 combinations tested, by up to 36.9 points. Without it, adding workers made the boss <em>worse</em> than deciding alone.</li>
+<li><strong>Latent communication</strong>, where agents pass internal model memory (called a <strong>key-value cache</strong>) instead of text: same trap, same fix.</li>
+<li><strong>Real web documents</strong> (a version of the BrowseComp-Plus research benchmark): with Gemma, 89.0% vs 41.4% default and 79.1% Reveal-All, with 37% fewer tokens.</li>
+<li><strong>Reworded facts</strong>: when no two agents hold the same wording, fingerprints can&#39;t match. Even then, the back-channel raised Gemma from 28.5% to 71.2%. In a two-agent relay on real documents, the short-list version beat forwarding everything (84.0% vs 76.0% for Gemma) using 2% of the bytes.</li>
+</ul>
+<p><strong>AI teams vs human teams.</strong> Using the same coding method psychologists use for human group transcripts, the authors found 4-agent AI teams actually resist the shared-fact bias <em>better</em> than human groups do (about a third of the predicted bias vs a bit over half for humans). But the bias grows with team size, so by 17 agents it&#39;s back up near what the math predicts.</p>
+
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li><strong>Synthetic puzzles by design.</strong> In HiddenBench, shared facts always point to the wrong answer. In real life, shared knowledge is often correct. (The fix doesn&#39;t hide shared facts; everyone still holds them. It only stops them being repeated. But the dramatic gains are measured on a test built to trap teams.)</li>
+<li><strong>Facts have to be nameable units.</strong> The method needs knowledge chopped into discrete facts or documents. Real agent knowledge is often messy: a long research trail, an impression, a half-formed hunch. The paper admits knowledge must be &quot;written out&quot; before it can be fingerprinted.</li>
+<li><strong>Exact-match fingerprints are brittle.</strong> Change one word and the fingerprint changes. The list fallback helps but is weaker in the discussion setting (71.2% vs 93.8%).</li>
+<li><strong>Assumes honest, cooperative agents.</strong> If an agent lies about what it holds, or is adversarial, the scheme breaks. The authors suggest combining it with truth-discovery reliability weighting.</li>
+<li><strong>Privacy is not free.</strong> Fingerprints of short facts can be guessed: if I suspect you know &quot;Luigi&#39;s is closed,&quot; I can hash that sentence and check your list. The paper suggests <strong>private set intersection</strong> (a cryptographic technique that finds what two parties have in common without revealing anything else) for agents from different companies, but doesn&#39;t test it.</li>
+<li><strong>Small, homogeneous teams of models.</strong> Two small open models and two API models, all agents on a team running the same model, English only. Mixed-model teams weren&#39;t tested.</li>
+<li><strong>Fresh preprint.</strong> One day old, not peer reviewed. The authors list code and data on GitHub; I couldn&#39;t open the repository from here to confirm what&#39;s in it.</li>
+</ul>
+
+<h2 id="where-this-is-today">Where this is today</h2>
+<h3 id="how-it-is-used">How it IS used</h3>
+<ul>
+<li><strong>Multi-agent products are real and growing, and they have this structure.</strong> Claude Code&#39;s <strong>agent teams</strong> (experimental, off by default) have a lead that coordinates teammates who each have their own context window, message each other through mailboxes, and share a task list; the docs note teammates don&#39;t inherit the lead&#39;s conversation history. <strong>Kimi&#39;s Agent Swarm</strong> runs up to 100 sub-agents under a lead agent, and its sub-agents currently don&#39;t talk directly to each other. <strong>Manus Wide Research</strong> runs many parallel general-purpose Manus instances. All of these split knowledge across agents and then have to merge it, which is exactly where this paper says the trap lives.</li>
+<li><strong>Research benchmarks and fixes.</strong> HiddenBench was published at ICML 2026 and is now the standard test for this failure. Consilience (August 2026) is a calibrated orchestrator that tracks agents&#39; beliefs and the redundancy of messages; this paper beats it at a fraction of the cost.</li>
+<li><strong>The fingerprint trick itself is old engineering.</strong> Identifying content by a hash so you only send what the other side lacks is how tools like git work. What&#39;s new is applying it to agent conversation as a fix for a decision-making bias.</li>
+</ul>
+
+<h3 id="how-it-isn-t-used">How it ISN&#39;T used</h3>
+<ul>
+<li><strong>No product I found has a &quot;holdings back-channel.&quot;</strong> Current products mostly rely on a lead agent that summarizes, or on agents sharing freely. The paper&#39;s results suggest summaries from workers still echo (in their tests, summary relay lost 19 to 31 points as workers were added, without the back-channel).</li>
+<li><strong>&quot;Just tell the agents to share everything&quot; doesn&#39;t work.</strong> The paper&#39;s &quot;Share All&quot; prompt actually hurt the smallest model (24.5% vs 33.5% default) and wasted tokens. Full disclosure repeats shared facts once per agent.</li>
+<li><strong>&quot;More agents is better&quot; is not a safe default.</strong> An influential 2024 paper was titled &quot;More Agents Is All You Need&quot; (for voting on answers). For decisions with spread-out knowledge, this paper shows the opposite.</li>
+</ul>
+
+<h3 id="lineage">Lineage</h3>
+<p>Human hidden-profile experiments (1985) and &quot;who knows what&quot; (transactive memory) -&gt; truth discovery&#39;s lesson that copied sources shouldn&#39;t be counted twice -&gt; HiddenBench shows AI teams fail the same way (2026) -&gt; this paper: echo explains why, and an 8-byte fingerprint back-channel fixes it -&gt; what you&#39;d want in agent platforms: a &quot;who already knows what&quot; layer under every team.</p>
+
+<h2 id="why-it-matters-for-brendan">Why it matters for Brendan</h2>
+<p><strong>Arbor.</strong> A marketplace where AI agents negotiate is a group of agents each holding private information (a buyer agent knows its budget and needs, seller agents know inventory and constraints). Two lessons. First, if Arbor ever has agents collectively deciding something (a group purchase, ranking offers, an auction with shared signals), echo will push them toward whatever everyone already knows, and the market will under-weight the one agent with the crucial private fact. Second, the paper&#39;s privacy suggestion, private set intersection on fingerprints, is a real protocol primitive for Arbor: let two agents learn &quot;what do you have that I lack&quot; without exposing everything they hold. That pairs with what Day 80 (AgentMixerBench) showed about agents oversharing.</p>
+<p><strong>CoMinds.</strong> The hidden-profile trap was discovered in <em>human</em> teams, and interdisciplinary teams are its natural habitat: the designer, the engineer and the business person all share the obvious facts, and each holds one specialized insight that gets talked over. The human remedy the paper cites is the same as its machine one: make &quot;who knows what&quot; visible. For CoMinds, that suggests going beyond matching people into teams to giving each team a kickoff artifact that lists what each member uniquely knows, so the specialist&#39;s insight is on the table from minute one instead of drowned out.</p>
+
+<h2 id="key-terms">Key terms</h2>
+<dl class="definitions grid gap-3"><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Hidden profile</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A group decision where shared facts point to the wrong answer and only the combination of private facts reveals the right one.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Echo</dt><dd class="mt-3 [&>*+*]:mt-3"><p>Telling someone something they already know; it adds weight without adding information.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Truth discovery</dt><dd class="mt-3 [&>*+*]:mt-3"><p>Inferring the truth from many sources, weighing them by origin rather than counting them.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Hash / fingerprint</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A short code computed from text; identical text always gives the identical code.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Back-channel</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A side channel of fingerprints that lets each agent see who holds which facts before the conversation.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Confederate</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A scripted participant planted in an experiment to test what causes an effect.</p>
+</dd></div></dl>
+<h2 id="if-you-only-have-10-more-minutes">If you only have 10 more minutes</h2>
+<p>Look at <strong>Figure 1</strong> (the whole idea in one picture) and <strong>Figure 2</strong> (the four-agent worked example). Then read the <strong>Introduction</strong> (it&#39;s well written and connects AI teams to the psychology), and <strong>Section 4.4</strong>, the scaling experiment, with <strong>Figure 3</strong> showing accuracy collapse as agents are added. Skip the proofs in Section 3.2 and Appendix F unless you want the math, and skip the key-value cache experiments in the appendix.</p>
+
+<h2 id="one-question-to-think-about">One question to think about</h2>
+<p>The back-channel works because every agent can name exactly what it knows. People can&#39;t do that: half of what a specialist knows is intuition they don&#39;t realize the others lack. If you were designing CoMinds&#39; team kickoff, what question would you ask each member to surface the &quot;facts only they hold,&quot; given that people are bad at noticing which of their knowledge is unusual?</p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.24280">More Agents, More Echo (arXiv 2612.24280)</a></li>
+<li><a href="https://huggingface.co/papers">Hugging Face Daily Papers, December 15, 2026</a></li>
+<li><a href="https://proceedings.mlr.press/v306/li26ej.html">HiddenBench: Systematic Failures in Collective Reasoning under Distributed Information in Multi-Agent LLMs (ICML 2026, PMLR)</a></li>
+<li><a href="https://arxiv.org/pdf/2608.20564">Consilience: Conformally Calibrated Communication Control for Hidden-Profile Multi-Agent Reasoning (arXiv 2608.20564)</a></li>
+<li><a href="https://code.claude.com/docs/en/agent-teams">Claude Code docs: Orchestrate teams of Claude Code sessions</a></li>
+<li><a href="https://www.kimi.com/blog/agent-swarm.html">Kimi: Agent Swarm</a></li>
+<li><a href="https://manus.im/blog/introducing-wide-research">Manus: Introducing Wide Research</a></li>
+<li><a href="https://arxiv.org/abs/2402.05120">More Agents Is All You Need (2024, arXiv 2402.05120)</a></li>
+</ul>
+
+</div>
+</article>
+<nav aria-label="More papers" class="mt-20 grid gap-3 sm:grid-cols-2">
+<a href="/papers/day/82/" class="group rounded-card bg-surface-raised p-5 shadow-lift transition-colors hover:bg-line">
+<span class="inline-flex items-center gap-1.5 text-meta text-text-muted"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 transition-transform group-hover:-translate-x-0.5"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg> Day 82</span>
+<span class="mt-1 block font-semibold">MAGE (an AI agent measures the world using laptops, doors and people as rulers)</span>
+</a>
+
+</nav>
+</main>
+</body>
+</html>
