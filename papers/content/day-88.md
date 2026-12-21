@@ -100,11 +100,11 @@ Five runs per task per setting, in simulation. Selected results:
 | Same four, real-time lag | -2.14 to -3.39 | 1.25 to 1.29 | 0.1% to 2.1% |
 | π0.5 (robot model), no lag | -0.36 | 1.06 | 0% |
 
-**Every AI partner made the team slower than the person alone.** Not one setting gave a positive score in simulation.
+**On average, every AI partner made the team slower than the person alone.** Across the four frontier models, five tasks and both settings, only 1 of 40 combinations beat the person working solo.
 
 **Why it fails, by the numbers.**
 
-- **Clumsy hands.** 15% to 18% of the frontier models' moves failed. In Fruit Skewer, they threaded **zero of 831** pieces of fruit, and dropped 293 of the 458 pieces they picked up onto the human's side.
+- **Clumsy hands.** 15% to 18% of the frontier models' moves failed. In Fruit Skewer, they threaded **zero of 831** pieces of fruit, and put 293 of the 458 pieces they picked up on the human's side of the table.
 - **Getting in the way.** The robot blocked the human in 52 to 80 of 80 runs per task, for 19 to 96 seconds each time. Blocking was the single biggest cause of human delay, which averaged 37% to 55% of the time it takes one person to do the whole job.
 - **Slow thinking.** With real-time lag, the robot's share of finished steps collapsed to about 2% or less.
 
@@ -134,7 +134,7 @@ Five runs per task per setting, in simulation. Selected results:
 
 ### How it IS used
 
-The paper is about five days old, so no product is built on it yet. The code is public on GitHub under an MIT license,, and the authors link a public leaderboard. Its conclusion, that remote human control is the practical option for now, matches what companies are actually shipping.
+The paper is about five days old, so no product is built on it yet. The code is public on GitHub under an MIT license, and the authors link a public leaderboard. Its conclusion, that remote human control is the practical option for now, matches what companies are actually shipping.
 
 - **1X NEO** is a humanoid home robot priced from $20,000 (or about $500 a month), with first US deliveries planned by the end of 2026. For chores it cannot do on its own, a remote 1X expert can take control at scheduled times. That is exactly the "teleoperation first" approach COOK-E supports, along with the privacy unease of a stranger seeing into your home.
 - **Miso Robotics' Flippy** fries food in restaurants like White Castle. It works at its own fry station, and the latest version cut staff interactions with the machine by 90%. It succeeds by doing one narrow job *separately* from people, not by sharing a counter.
