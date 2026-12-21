@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en" class="antialiased">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1117">
+<title>Day 88: COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks</title>
+<meta name="description" content="When today&#39;s best AI models control a robot arm as a person&#39;s cooking partner, the pair finishes kitchen tasks slower than the person would alone, because the robot fumbles, gets in the way and thinks too slowly, while a human steering the same robot remotely makes the team faster.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/papers/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/papers/assets/papers.css">
+</head>
+<body class="min-h-dvh bg-surface font-sans text-text">
+<main class="mx-auto max-w-5xl px-4 pb-24 pt-8 sm:px-8">
+<a href="/papers/" class="inline-flex items-center gap-2 rounded-md py-2 text-meta font-semibold text-text-muted transition-colors hover:text-text">
+<span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span>All papers
+</a>
+<div class="mt-4">
+<div class="relative aspect-[16/10] overflow-hidden rounded-card bg-surface-sunken shadow-lift sm:aspect-[3/1]">
+  <div aria-hidden="true" class="grid-paper absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_85%)]"></div>
+  <div class="absolute inset-x-0 top-[50%] sm:top-[56%]">
+    <span class="absolute h-px bg-text-muted/35" style="left:7%;width:18.02%"></span><span class="absolute h-px bg-text-muted/35" style="left:26.82%;width:66.18%"></span>
+    <span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:7%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:18.35%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:34.3%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:38.5%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:42.69%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:46.88%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:55.27%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:59.46%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:67.84%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:72.04%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:76.23%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:80.42%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:93%"></span>
+    <span class="absolute -translate-x-1/2 -translate-y-1/2 scale-[2.25]" style="left:93%"><span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span></span>
+    <span class="absolute bottom-5 text-title tabular-nums -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-2" style="left:7%">1950</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-1/2" style="left:25.92%">2010</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+  </div>
+  
+</div>
+</div>
+<article class="mx-auto mt-10 max-w-[68ch]">
+<h1 class="text-title">COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks</h1>
+<dl class="mt-6 grid grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-4"><div><dt class="text-meta text-text-muted">Day</dt><dd class="text-meta font-semibold">88</dd></div><div><dt class="text-meta text-text-muted">Authors</dt><dd class="text-meta font-semibold">Jin Hyeon Kim, Seonghu Jeon, Yuke Zhu, Danfei Xu, Jiajun Wu, Marc Pollefeys, Seungryong Kim, Yunsung Lee and others (KAIST, Seoul National University, MAUM.AI, Georgia Tech, UT Austin, Stanford, ETH Zurich and others)</dd></div><div><dt class="text-meta text-text-muted">Year</dt><dd class="text-meta font-semibold">2026</dd></div><div><dt class="text-meta text-text-muted">Track</dt><dd class="text-meta font-semibold">Frontier</dd></div></dl>
+<a href="https://arxiv.org/abs/2612.27404" class="mt-8 inline-flex items-center gap-2 rounded-lg bg-surface-raised px-4 py-2.5 font-semibold shadow-lift transition-colors hover:bg-line">
+<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 text-accent"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg>Read the paper
+</a>
+<p class="mt-10 text-lead text-accent">When today&#39;s best AI models control a robot arm as a person&#39;s cooking partner, the pair finishes kitchen tasks slower than the person would alone, because the robot fumbles, gets in the way and thinks too slowly, while a human steering the same robot remotely makes the team faster.</p>
+<div class="notes mt-10">
+<h2 id="tl-dr">TL;DR</h2>
+<p>Put the smartest AI models in charge of a robot arm and ask them to cook <em>with</em> a person, and the person ends up slower than if they had worked alone. The robot is not just unhelpful; it actively gets in the way.</p>
+
+<h2 id="what-it-builds-on">What it builds on</h2>
+<ul>
+<li><strong>The Transformer (Day 9)</strong> and <strong>GPT-3 (Day 11)</strong>: the large language models that act as the robot&#39;s brain here.</li>
+<li><strong>CLIP (Day 15)</strong>: linking images and words, so a model can look at a camera feed and understand the scene.</li>
+<li><strong>ReAct (Day 18)</strong>: the look, think, act loop. Each robot decision here is one turn of that loop.</li>
+<li><strong>RT-2 (Day 21)</strong>: the first well-known <strong>vision-language-action model</strong>, a model that takes in images and an instruction and outputs robot movements directly. Two newer models of that kind are tested here.</li>
+</ul>
+
+<h2 id="the-world-before-this-paper">The world before this paper</h2>
+<p>Robot demo videos are everywhere: arms folding laundry, wiping counters, making coffee. Almost all of them show a robot working <em>alone</em>. The tests researchers used for robots working <em>with</em> people had four blind spots. Many had no human at all. Some used a scripted fake human who always does the same thing. Many simplified the job, for example by letting the robot pick from ready-made skills like &quot;pick up the bread&quot; instead of actually moving its arm. And nearly all of them paused the world while the AI thought, which hides one of the biggest real problems: a model that takes 10 seconds to decide is useless when a person is reaching for the same plate. So nobody had a fair answer to a simple question: is a robot partner actually helpful yet?</p>
+
+<h2 id="core-ideas">Core ideas</h2>
+<h3 id="1-a-kitchen-built-to-test-teamwork-not-solo-skill">1. A kitchen built to test teamwork, not solo skill</h3>
+<p><strong>What it is.</strong> COOK-E (short for COllaborative Open Kitchen-Evaluation) is a <strong>benchmark</strong>, meaning a standard set of tests that lets different systems be compared fairly. It has five cooking tasks, each designed to stress a different kind of teamwork. A person and a two-armed robot share one tabletop and can both see the recipe.</p>
+<p><strong>The five tasks.</strong></p>
+<ol>
+<li><strong>Sandwich</strong> (11 steps): layers must go on in order. Put the cheese on too early and someone has to fix it. This tests <strong>sequential</strong> work, where each step depends on the last.</li>
+<li><strong>Canapé</strong> (18 steps): six small snacks on three shared plates, built from separate stations. This tests <strong>parallel</strong> work, where both partners should be busy at once.</li>
+<li><strong>Fruit Skewer</strong> (20 steps): threading fruit onto sticks. This tests <strong>fine manipulation</strong>, delicate hand work, and whether the robot knows what it is bad at.</li>
+<li><strong>S&#39;mores</strong> (18 steps): marshmallows must come off the heat after 40 seconds of toasting and before they fall at 70. This tests <strong>time pressure</strong>.</li>
+<li><strong>Cleanup</strong> (10 steps): one brush and one towel, shared. This tests <strong>shared resources</strong>, where you have to take turns.</li>
+</ol>
+<p><strong>Analogy.</strong> Most robot tests are like a solo cooking audition. COOK-E is a shift on a busy restaurant line. Being a good cook alone does not make you a good line cook. You also have to stay out of the way, hand things over, and move fast.</p>
+
+<h3 id="2-a-simulated-human-who-actually-reacts">2. A simulated human who actually reacts</h3>
+<p><strong>What it is.</strong> You cannot run hundreds of trials with real people, so the authors built an <strong>adaptive human simulator</strong>: a virtual full-body person who makes decisions and responds to what the robot does.</p>
+<p><strong>How it works, step by step.</strong></p>
+<ol>
+<li>A <strong>state engine</strong>, an ordinary rule-based program, keeps score of the kitchen: what is done, what can be started, what is blocked, and what needs repairing.</li>
+<li>Every few seconds, an AI model (Qwen3.5-27B) acting as the human&#39;s brain looks at four camera views, the recipe, the conversation so far and that score sheet.</li>
+<li>It picks an action: start a step, keep going, or wait. It can also send the robot a short message, up to 20 words, like &quot;Can you move your arm?&quot;</li>
+<li>Its virtual body then carries out the move in 3D. Because the body takes up real space, the robot can physically block it.</li>
+<li>If the robot is in the way, the human asks it to move. If that does not work, the human eventually gives up on that step and does something else.</li>
+</ol>
+<p><strong>Was it realistic?</strong> Twenty lab members watched replays and judged the simulated human&#39;s choices sensible 81% of the time and its replies to the robot appropriate 92% of the time.</p>
+<p><strong>Analogy.</strong> It is like a flight simulator with an AI co-pilot who has opinions, instead of a cardboard cut-out in the other seat.</p>
+
+<h3 id="3-two-switches-thinking-time-and-talking">3. Two switches: thinking time and talking</h3>
+<p><strong>What it is.</strong> Every test can run with two settings switched on or off.</p>
+<ul>
+<li><strong>Latency-free vs. latency-aware.</strong> <strong>Latency</strong> is the delay between asking a model something and getting its answer. In latency-free mode, the world freezes while the robot thinks, like pausing a video game. In latency-aware mode, the clock keeps running, just like real life.</li>
+<li><strong>Communication on vs. off.</strong> With it on, the human and robot can message each other. With it off, they must coordinate just by watching.</li>
+</ul>
+<p><strong>How the robot is controlled.</strong> Each of the four frontier models (GPT-6 Astra, Gemini 4 Argon, Claude Opus 5.5 and Claude Fable 5.2) gets photos from three cameras and is asked for one decision every 2 seconds. Its only tool is &quot;move my hand(s) here&quot;: an exact position and angle for each gripper, plus how open the gripper should be. A planner then works out the joint movements. There are no shortcuts like a ready-made &quot;pick up bread&quot; button. The two vision-language-action models (π0.5 from Physical Intelligence and MolmoAct 2) instead output joint movements directly, a second at a time.</p>
+<p><strong>Worked example: why speed matters (my arithmetic, from the paper&#39;s numbers).</strong> The robot is supposed to decide every 2 seconds, which is 30 decisions per minute. The frontier models took a median of 5 to 24 seconds per decision, so in real time they managed only about 6 to 8 per minute. Now picture the S&#39;mores task: a 30-second window to pull a marshmallow off the fire. A robot that sees the marshmallow, thinks for 24 seconds, then reaches for where things <em>used to be</em>, has burned most of that window on one thought.</p>
+
+<h3 id="4-measuring-help-the-way-a-teammate-would">4. Measuring help the way a teammate would</h3>
+<p><strong>What it is.</strong> Finishing the task is not enough. A helper who makes you do more work is not helping. So the paper uses six measures, all compared against one person working alone.</p>
+<ul>
+<li><strong>Team efficiency (S)</strong>: how fast the team makes progress. It is scaled so that one person alone scores <strong>0</strong> and two people together score <strong>1</strong>. Below 0 means the team is <em>slower than the person alone</em>.</li>
+<li><strong>Human burden (B)</strong>: how much active work the person does. Alone is 1.0. With a second human it drops to 0.57. Above 1.0 means the robot is <em>making more work</em>.</li>
+<li><strong>Human delay (W)</strong>: time the person spends blocked, waiting or fixing the robot&#39;s mistakes.</li>
+<li><strong>Robot contribution (C)</strong>: the share of steps the robot actually completed.</li>
+<li>Also: whether the job got done in time, and how long each robot decision took.</li>
+</ul>
+<p><strong>Worked example (my illustration, simplified).</strong> Say a person alone makes the sandwich in 100 seconds, and two people do it in 60. The second person saves 40 seconds, and that gap is what counts as &quot;1&quot;. A team efficiency of -2.28 means the robot team is off by about 2.28 of those gaps in the <em>wrong</em> direction: roughly 90 seconds slower than the person alone. (The real measure uses the area under a progress curve, not just finish time, so this is only a rough picture.)</p>
+
+<h2 id="what-they-showed">What they showed</h2>
+<p>Five runs per task per setting, in simulation. Selected results:</p>
+<table>
+<thead>
+<tr>
+<th>Partner</th>
+<th>Team efficiency (0 = alone, 1 = two people)</th>
+<th>Human burden (1 = alone)</th>
+<th>Steps robot did</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Two humans</td>
+<td>1.00</td>
+<td>0.57</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>GPT-6 Astra, no lag</td>
+<td>-2.28</td>
+<td>1.26</td>
+<td>9.9%</td>
+</tr>
+<tr>
+<td>Claude Fable 5.2, no lag</td>
+<td>-2.32</td>
+<td>1.29</td>
+<td>13.3%</td>
+</tr>
+<tr>
+<td>Claude Opus 5.5, no lag</td>
+<td>-3.06</td>
+<td>1.29</td>
+<td>8.0%</td>
+</tr>
+<tr>
+<td>Gemini 4 Argon, no lag</td>
+<td>-2.60</td>
+<td>1.30</td>
+<td>10.6%</td>
+</tr>
+<tr>
+<td>Same four, real-time lag</td>
+<td>-2.14 to -3.39</td>
+<td>1.25 to 1.29</td>
+<td>0.1% to 2.1%</td>
+</tr>
+<tr>
+<td>π0.5 (robot model), no lag</td>
+<td>-0.36</td>
+<td>1.06</td>
+<td>0%</td>
+</tr>
+</tbody></table>
+<p><strong>Every AI partner made the team slower than the person alone.</strong> Not one setting gave a positive score in simulation.</p>
+<p><strong>Why it fails, by the numbers.</strong></p>
+<ul>
+<li><strong>Clumsy hands.</strong> 15% to 18% of the frontier models&#39; moves failed. In Fruit Skewer, they threaded <strong>zero of 831</strong> pieces of fruit, and dropped 293 of the 458 pieces they picked up onto the human&#39;s side.</li>
+<li><strong>Getting in the way.</strong> The robot blocked the human in 52 to 80 of 80 runs per task, for 19 to 96 seconds each time. Blocking was the single biggest cause of human delay, which averaged 37% to 55% of the time it takes one person to do the whole job.</li>
+<li><strong>Slow thinking.</strong> With real-time lag, the robot&#39;s share of finished steps collapsed to about 2% or less.</li>
+</ul>
+<p><strong>The surprise: lag sometimes <em>helped</em>.</strong> For three of the four frontier models, team efficiency went <em>up</em> once real-time lag was added. Why? A robot that acts less also blocks less. The paper puts it neatly: &quot;Latency changes how the agents fail rather than whether they fail.&quot;</p>
+<p><strong>The other surprise: the &quot;useless&quot; robot models looked best.</strong> π0.5 scored closest to zero, but it completed <strong>no</strong> steps at all. It scored well mostly by not interfering. A robot that does nothing costs you only a little; a robot that tries and fumbles costs you a lot.</p>
+<p><strong>Talking helps, until it doesn&#39;t.</strong> Without lag, letting the pair communicate improved every frontier model. Claude Opus 5.5 went from -4.27 to -1.86, and the share of delay caused by blocking fell from 35% to 15%. But with real-time lag, the robot ignored 13% to 41% of the human&#39;s requests, because by the time it had read &quot;please move,&quot; the moment had passed.</p>
+<p><strong>Safety.</strong> The robot and human made physical contact in 14% to 50% of runs, depending on the task.</p>
+<p><strong>Real world.</strong> The authors rebuilt all five tasks with the same robot (a two-armed I2RT YAM) and five real people. Frontier models scored between -2.69 and -2.05 and completed at most 5.1% of steps. <strong>But when a team member steered the same robot by remote control (teleoperation), the team scored +0.69</strong>, the robot did 27.6% of the steps, and the person&#39;s workload dropped to 0.78. So the hardware is capable. The AI driving it is the bottleneck.</p>
+<p><strong>Why it is convincing.</strong> Strong labs, real hardware, both simulation and real-world trials pointing the same way, and a remote-control comparison that rules out &quot;the robot body is just bad.&quot;</p>
+
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li><strong>Small real-world study.</strong> Only five participants, all from the research team, three trials per condition.</li>
+<li><strong>The human is mostly simulated.</strong> The simulated person is a reasonable stand-in but not a real cook. It finished tasks 3% to 18% later than a perfectly scripted one.</li>
+<li><strong>Public APIs add delay.</strong> The frontier models ran through internet services, so some of the lag is network and server time, not the model itself. A model running on the robot might be faster.</li>
+<li><strong>Medium effort only.</strong> Models ran at medium reasoning settings with no cooking-specific training or examples. A system built and tuned for this job could do better.</li>
+<li><strong>Very low-level control.</strong> Giving models only &quot;move hand to exact coordinates&quot; is fair, but harsh. Real products often add ready-made skills. The authors argue that would hide the real difficulty.</li>
+<li><strong>No automatic &quot;step back.&quot;</strong> The robot was not given a rule to pull its arm out of the shared space when idle. The authors say deciding <em>when</em> to get out of the way is part of collaboration, which is fair, but it also makes blocking numbers higher than a simple safety rule might.</li>
+<li><strong>Kitchen only.</strong> Five tabletop food tasks. Whether this holds in warehouses or hospitals is untested.</li>
+</ul>
+
+<h2 id="where-this-is-today">Where this is today</h2>
+<h3 id="how-it-is-used">How it IS used</h3>
+<p>The paper is about five days old, so no product is built on it yet. The code is public on GitHub under an MIT license,, and the authors link a public leaderboard. Its conclusion, that remote human control is the practical option for now, matches what companies are actually shipping.</p>
+<ul>
+<li><strong>1X NEO</strong> is a humanoid home robot priced from $20,000 (or about $500 a month), with first US deliveries planned by the end of 2026. For chores it cannot do on its own, a remote 1X expert can take control at scheduled times. That is exactly the &quot;teleoperation first&quot; approach COOK-E supports, along with the privacy unease of a stranger seeing into your home.</li>
+<li><strong>Miso Robotics&#39; Flippy</strong> fries food in restaurants like White Castle. It works at its own fry station, and the latest version cut staff interactions with the machine by 90%. It succeeds by doing one narrow job <em>separately</em> from people, not by sharing a counter.</li>
+<li><strong>Factory cobots</strong> (&quot;collaborative robots&quot;) do share space with workers, under the 2025 revision of the ISO 10218 safety standard. It now treats any setup where a person and robot share space as a &quot;collaborative application,&quot; and defines a low-risk class of robots limited to 10 kg payload, 50 newtons of force and 250 mm per second. That kind of collaboration works because the task is fixed and the robot is slow and gentle.</li>
+<li><strong>π0.5</strong>, one of the robot models tested here, is openly available through Physical Intelligence&#39;s openpi project. It can tidy kitchens and bedrooms it has never seen, working alone.</li>
+</ul>
+
+<h3 id="how-it-isn-t-used">How it ISN&#39;T used</h3>
+<ul>
+<li><strong>No general-purpose AI kitchen partner exists in products.</strong> Nothing on the market lets a frontier language model control an arm side by side with you in an unscripted kitchen, and this paper explains why.</li>
+<li><strong>&quot;Pause the world while the AI thinks&quot; testing is on its way out.</strong> COOK-E is part of a push toward measuring robots in real time, where lag counts against them.</li>
+<li><strong>Measuring &quot;did the robot finish its task?&quot; is being replaced</strong> by measuring whether the <em>person</em> was helped. That shift is the paper&#39;s main legacy if it catches on.</li>
+</ul>
+
+<h3 id="lineage">Lineage</h3>
+<p>Robots fenced off in factory cells -&gt; slow, force-limited cobots sharing fixed tasks -&gt; language models and vision-language-action models driving robot arms (RT-2, π0.5) -&gt; COOK-E testing them as true teammates -&gt; what you can use today: remote-assisted home robots like NEO and single-station robots like Flippy.</p>
+
+<h2 id="why-it-matters-for-brendan">Why it matters for Brendan</h2>
+<p><strong>Unstall.</strong> Your voice chief of staff is not a robot arm, but it is a partner working alongside a busy person, and this paper&#39;s measures transfer directly. The key question is not &quot;did the AI do its tasks?&quot; but &quot;did the agent&#39;s day get <em>easier</em>?&quot;, which is the paper&#39;s human burden score. Two lessons carry over. First, a helper that does something wrong costs more than one that does nothing, so Unstall should prefer staying quiet when unsure over acting and making the agent clean up. Second, timing is part of correctness. A reminder about a showing that arrives after the agent has already left the office is the voice version of reaching for the marshmallow too late. Ask both questions when you test it.</p>
+<p><strong>CoMinds.</strong> The paper&#39;s scoring trick is something you could borrow for hackathon teams. It scores a team on a scale where one person alone is 0 and a well-matched pair is 1, which makes it obvious when adding a teammate <em>hurts</em>. Measuring your matched teams against the same baseline (did this team beat what its strongest member would have done solo?) would give you an honest test of whether your matching works.</p>
+
+<h2 id="key-terms">Key terms</h2>
+<dl class="definitions grid gap-3"><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Benchmark</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A fixed set of tests that lets different systems be compared fairly.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Latency</dt><dd class="mt-3 [&>*+*]:mt-3"><p>The delay between asking a model for a decision and receiving it.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Vision-language-action model</dt><dd class="mt-3 [&>*+*]:mt-3"><p>An AI model that takes in camera images and an instruction and outputs robot movements directly.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Teleoperation</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A person controlling a robot remotely, in real time.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Human burden</dt><dd class="mt-3 [&>*+*]:mt-3"><p>How much active work the person does compared with doing the whole job alone.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Adaptive human simulator</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A virtual person driven by an AI model who reacts to the robot, used in place of real participants.</p>
+</dd></div></dl>
+<h2 id="if-you-only-have-10-more-minutes">If you only have 10 more minutes</h2>
+<p>Read <strong>Section 3.1 (Task design)</strong> for the five tasks, which are easy to picture, then <strong>Section 4.3 (Sources of failure)</strong>, which explains in plain numbers why the robot hurts more than it helps. Glance at <strong>Section 4.7 (Real world)</strong> for the teleoperation result. Skip Appendices B and C (simulator and control details) and the metric formulas unless you plan to build something like this.</p>
+
+<h2 id="one-question-to-think-about">One question to think about</h2>
+<p>A robot that did nothing scored better than robots that tried hard and fumbled. In your own products, when should an AI helper choose to do nothing, and how would it know?</p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.27404">COOK-E paper (arXiv abstract page)</a></li>
+<li><a href="https://arxiv.org/html/2612.27404">COOK-E paper (full text, HTML)</a></li>
+<li><a href="https://huggingface.co/papers/2612.27404">Hugging Face paper page</a></li>
+<li><a href="https://github.com/worv-ai/COOK-E">COOK-E code on GitHub</a></li>
+<li><a href="https://trendoday.com/hugging-face/papers/2026/12/18">Trendoday: Hugging Face Daily Papers for December 18, 2026</a></li>
+<li><a href="https://blockchain.news/news/cook-e-human-robot-collaboration-benchmark">Blockchain.news: COOK-E benchmark summary</a></li>
+<li><a href="https://aiweekly.co/alerts/cook-e-frontier-ai-agents-slow-human-robot-kitchen-teams">AI Weekly: COOK-E summary</a></li>
+<li><a href="https://www.notebookcheck.net/1X-NEO-household-robot-set-to-launch-by-the-end-of-2026-but-with-a-controversial-catch.1295772.0.html">Notebookcheck: 1X NEO launch and remote experts</a></li>
+<li><a href="https://fortune.com/2026/02/26/robot-disruption-fast-food-short-order-cook-flippy-labor-shortage/">Fortune: Flippy and robot fry cooks</a></li>
+<li><a href="https://www.therobotreport.com/evolving-robot-standards-mean-cobots-implementations/">The Robot Report: ISO 10218 changes for cobots</a></li>
+<li><a href="https://pi.website/blog/pi05">Physical Intelligence: π0.5</a></li>
+<li><a href="https://github.com/Physical-Intelligence/openpi">openpi on GitHub (π0.5 checkpoints)</a></li>
+</ul>
+
+</div>
+</article>
+<nav aria-label="More papers" class="mt-20 grid gap-3 sm:grid-cols-2">
+<a href="/papers/day/87/" class="group rounded-card bg-surface-raised p-5 shadow-lift transition-colors hover:bg-line">
+<span class="inline-flex items-center gap-1.5 text-meta text-text-muted"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 transition-transform group-hover:-translate-x-0.5"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg> Day 87</span>
+<span class="mt-1 block font-semibold">SubtleLens (teaching AI to notice the half-second smile)</span>
+</a>
+
+</nav>
+</main>
+</body>
+</html>
