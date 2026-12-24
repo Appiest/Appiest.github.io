@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en" class="antialiased">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1117">
+<title>Day 91: MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction</title>
+<meta name="description" content="MiniSkydive turns an ordinary vision-language model, with no extra training, into a voice-controlled desktop agent that listens and watches the screen continuously, acts first and checks its work afterwards, and keeps a small rolling memory, which makes it about as accurate as a slow, careful agent on standard computer tasks while acting more than twice as fast.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/papers/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/papers/assets/papers.css">
+</head>
+<body class="min-h-dvh bg-surface font-sans text-text">
+<main class="mx-auto max-w-5xl px-4 pb-24 pt-8 sm:px-8">
+<a href="/papers/" class="inline-flex items-center gap-2 rounded-md py-2 text-meta font-semibold text-text-muted transition-colors hover:text-text">
+<span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span>All papers
+</a>
+<div class="mt-4">
+<div class="relative aspect-[16/10] overflow-hidden rounded-card bg-surface-sunken shadow-lift sm:aspect-[3/1]">
+  <div aria-hidden="true" class="grid-paper absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_85%)]"></div>
+  <div class="absolute inset-x-0 top-[50%] sm:top-[56%]">
+    <span class="absolute h-px bg-text-muted/35" style="left:7%;width:18.02%"></span><span class="absolute h-px bg-text-muted/35" style="left:26.82%;width:66.18%"></span>
+    <span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:7%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:18.35%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:34.3%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:38.5%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:42.69%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:46.88%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:55.27%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:59.46%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:67.84%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:72.04%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:76.23%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:80.42%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:93%"></span>
+    <span class="absolute -translate-x-1/2 -translate-y-1/2 scale-[2.25]" style="left:93%"><span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span></span>
+    <span class="absolute bottom-5 text-title tabular-nums -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-2" style="left:7%">1950</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-1/2" style="left:25.92%">2010</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+  </div>
+  
+</div>
+</div>
+<article class="mx-auto mt-10 max-w-[68ch]">
+<h1 class="text-title">MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction</h1>
+<dl class="mt-6 grid grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-4"><div><dt class="text-meta text-text-muted">Day</dt><dd class="text-meta font-semibold">91</dd></div><div><dt class="text-meta text-text-muted">Authors</dt><dd class="text-meta font-semibold">MiG Team, Nanjing University (contributors: Chang Nie, Xiaoyu Liu, Yuhao Ji, Shaoqi Dong, Yuxuan Du, Chaoyou Fu)</dd></div><div><dt class="text-meta text-text-muted">Year</dt><dd class="text-meta font-semibold">2026</dd></div><div><dt class="text-meta text-text-muted">Track</dt><dd class="text-meta font-semibold">Frontier</dd></div></dl>
+<a href="https://arxiv.org/abs/2612.35593" class="mt-8 inline-flex items-center gap-2 rounded-lg bg-surface-raised px-4 py-2.5 font-semibold shadow-lift transition-colors hover:bg-line">
+<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 text-accent"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg>Read the paper
+</a>
+<p class="mt-10 text-lead text-accent">MiniSkydive turns an ordinary vision-language model, with no extra training, into a voice-controlled desktop agent that listens and watches the screen continuously, acts first and checks its work afterwards, and keeps a small rolling memory, which makes it about as accurate as a slow, careful agent on standard computer tasks while acting more than twice as fast.</p>
+<div class="notes mt-10">
+<h2 id="tl-dr">TL;DR</h2>
+<p>You can get a &quot;talk to your computer and watch it work&quot; assistant out of a normal AI model, without retraining it, by splitting listening, watching and acting into separate always-running streams, letting the model act on a reflex and only think afterwards to check, and keeping a small rolling memory with the full history saved on disk.</p>
+
+<h2 id="what-it-builds-on">What it builds on</h2>
+<ul>
+<li><strong>The Transformer (Day 9)</strong> and <strong>GPT-3 (Day 11)</strong>: the &quot;brain&quot; here is a large language model, a Transformer trained to predict text.</li>
+<li><strong>CLIP (Day 15)</strong>: the idea of one model that understands both pictures and words. MiniSkydive&#39;s brain is a <strong>vision-language model</strong>, a model that reads screenshots as well as text.</li>
+<li><strong>Chain-of-Thought (Day 17)</strong>: the &quot;think step by step before answering&quot; trick. MiniSkydive deliberately moves most of that thinking to <em>after</em> the action.</li>
+<li><strong>ReAct (Day 18)</strong>: the &quot;think, act, look at the result, repeat&quot; loop that nearly every computer-use agent still follows. This paper is an attempt to break that loop&#39;s waiting.</li>
+<li><strong>Whisper (Day 19)</strong>: speech recognition. MiniSkydive uses a small, fast streaming recognizer so it can read your words while you&#39;re still saying them.</li>
+<li>On this site&#39;s frontier days: <strong>OpenGCUA (Day 25)</strong> was a careful, turn-based computer-use agent. <strong>NightWatch (Day 63)</strong> used a tiny watcher to tell a slow agent when the screen changed, which is close to MiniSkydive&#39;s visual stream. <strong>Letting Models Manage Their Own Context (Day 67)</strong> was about what an agent should forget. <strong>Duopra (Day 68)</strong> and <strong>X-Live (Day 81)</strong> were voice AIs that talk and act at the same time; MiniSkydive brings that to controlling a whole desktop.</li>
+</ul>
+
+<h2 id="the-world-before-this-paper">The world before this paper</h2>
+<p>On December 14, 2026, OpenAI launched <strong>Skydive</strong>, a ChatGPT mode for Mac where you talk to your computer and it clicks and types for you while you watch. It hears your voice directly, watches a live video feed of your screen, can start before you finish your sentence, and can change course if you change your mind. OpenAI says it reacts 17 times faster than its previous computer-use tool. But it is closed: no one outside OpenAI knows how it works. Open-source <strong>computer-use agents</strong> (AI programs that operate a computer through the screen, mouse and keyboard) mostly work like a stop-motion film: take a screenshot, think hard, click once, take another screenshot, think hard again. That is accurate but slow, and it cannot react to things that happen between screenshots or to you speaking up mid-task. Meanwhile, <strong>full-duplex</strong> voice models (models that can listen and talk at the same time, like a phone call rather than a walkie-talkie) are great at conversation but nearly useless at desktop tasks. A few open projects tried to copy Skydive, but they were still mostly turn-based and had no real memory or planning. The question: can you build a Skydive-style agent in the open, from an off-the-shelf model, without any special training?</p>
+
+<h2 id="core-ideas">Core ideas</h2>
+<h3 id="1-separate-ears-eyes-and-hands-that-never-wait-for-each-other-decoupled-perception-and-execution">1. Separate ears, eyes and hands that never wait for each other (decoupled perception and execution)</h3>
+<p><strong>What it is.</strong> Instead of one loop that does &quot;look, think, act&quot; in strict order, MiniSkydive runs separate streams that are always on: an <strong>audio stream</strong> (the ears), a <strong>visual stream</strong> (the eyes) and an <strong>execution stream</strong> (the hands). The paper calls this <strong>decoupled perception and execution</strong>. &quot;Perception&quot; just means taking in the world; &quot;execution&quot; means doing things.</p>
+<p><strong>How it works, step by step.</strong></p>
+<ol>
+<li><strong>The ears.</strong> A <strong>voice activity detector</strong> (a small program that only answers &quot;is someone talking right now?&quot;, here one called Silero-VAD) listens constantly. When you start talking, a <strong>streaming speech recognizer</strong> (by default a small on-device model called SenseVoice-Small) turns your speech into text <em>as you speak</em>, producing <strong>partial transcripts</strong>: &quot;Open the...&quot; then &quot;Open the PDF...&quot; then &quot;Open the PDF from yesterday.&quot;</li>
+<li><strong>The eyes.</strong> A screen monitor checks the screen many times a second (every 85 milliseconds in one of their tests) and notices when something changes. When it does, it collects the burst of changed frames.</li>
+<li><strong>Wake-ups.</strong> The model is only woken up when something worth reacting to happens. There are two kinds: a <strong>speech barge-in</strong> (you said something new) and a <strong>frames wake-up</strong> (the screen changed). Otherwise it stays quiet, which saves time and money.</li>
+<li><strong>The hands.</strong> When the model decides what to do, it sends commands one by one as they&#39;re produced, rather than waiting to finish a whole plan. Commands include open an app, click, type and scroll. It can also draw on a transparent layer over your screen (circles, ink, labels, captions) to point at things, or reply out loud, or deliberately stay silent.</li>
+<li><strong>Interrupting.</strong> If you say something new while commands are still queued up, the pending commands are canceled, so &quot;no, the other one&quot; actually stops it.</li>
+</ol>
+<p><strong>Analogy.</strong> A good assistant sitting next to you at your desk. They don&#39;t wait for you to finish a full sentence and then stare silently for ten seconds before moving the mouse. They hear &quot;open the...&quot; and are already reaching for the trackpad, while keeping one eye on the screen in case a pop-up appears, and they stop the moment you say &quot;wait.&quot;</p>
+<p><strong>A mental picture (from the paper&#39;s case study).</strong> A user asks it to open an academic PDF. MiniSkydive starts opening the document 0.4 seconds in, while the user is still talking. At 2.8 seconds the user interrupts to redirect it to a specific table; within 340 milliseconds it has moved its on-screen highlight to Table 3.</p>
+
+<h3 id="2-act-on-reflex-think-afterwards-system-1-and-system-2-in-one-shared-memory">2. Act on reflex, think afterwards (System 1 and System 2 in one shared memory)</h3>
+<p><strong>What it is.</strong> The names come from psychology: <strong>System 1</strong> is fast, automatic thinking (catching a ball), and <strong>System 2</strong> is slow, deliberate thinking (doing long division). MiniSkydive runs the same AI model in two modes.</p>
+<ul>
+<li><strong>System 1 (fast mode)</strong>: the model&#39;s &quot;thinking&quot; feature is switched off. When woken up by your voice or a screen change, it immediately outputs a short burst of actions.</li>
+<li><strong>System 2 (slow mode)</strong>: a short, low-effort round of reasoning that kicks in <em>after</em> an action burst, when the screen has stopped changing, or when a multi-step goal needs checking.</li>
+</ul>
+<p><strong>How it works, step by step.</strong></p>
+<ol>
+<li>You say &quot;Make the title bold.&quot; System 1 fires right away: select the title, press bold.</li>
+<li>Then System 2 looks at the <em>actual screen after the action</em> and asks: did that work? Its answer is a small structured note (in a format called <strong>JSON</strong>, which is just a tidy list of labeled fields): either &quot;verified, next step is X&quot; or a request to use a tool.</li>
+<li>The tools System 2 can call are <strong>run_bash</strong> (run a command in the computer&#39;s terminal, for example to check files or run tests) and <strong>recall_history</strong> (look back at what was on the screen during an earlier moment).</li>
+<li>Crucially, both modes share <strong>one context</strong>, meaning one running record of the conversation, screens and actions, so the fast reflex and the slow check always know the same things. No handing notes between two different AIs.</li>
+<li>System 2&#39;s reasoning text is thrown away afterwards. Only the actions and the verified results stay in the record, so the record stays short.</li>
+</ol>
+<p>The paper calls this <strong>post-action reasoning</strong>: most agents think <em>before</em> they act (&quot;Chain-of-Thought, then click&quot;). MiniSkydive acts first and thinks while checking the result, because looking at what actually happened is often easier than predicting it.</p>
+<p><strong>Analogy.</strong> A chef during dinner service. They don&#39;t deliberate before every flip of the pan. They flip by reflex, then glance at the result and adjust. The slow, careful thinking happens in short check-ins, not before every move.</p>
+<p><strong>Why this matters in numbers.</strong> On a standard benchmark, turning off System 1 made the agent slightly more accurate (+0.8 points) but more than doubled its response time, from about 1.1 seconds to 2.5 seconds, and its score on tasks that need coordinating sound and sight dropped to zero. Turning off System 2 instead crashed accuracy from about 47% to about 22%. So you need both: reflexes for speed, checks for correctness.</p>
+
+<h3 id="3-a-short-notepad-plus-a-full-archive-rolling-context-and-on-demand-recall">3. A short notepad plus a full archive (rolling context and on-demand recall)</h3>
+<p><strong>What it is.</strong> An AI model can only &quot;see&quot; a limited amount of recent text and images at once, called its <strong>context window</strong>. A desktop agent that watches the screen nonstop would overflow it in minutes, and every extra screenshot makes each step slower and more expensive. MiniSkydive keeps a small <strong>rolling context</strong> (a short notepad that keeps only the most relevant recent turns) and saves everything else to disk.</p>
+<p><strong>How it works, step by step.</strong> The rolling context follows three simple rules, with no extra AI call to write summaries:</p>
+<ol>
+<li><strong>Pin the essentials.</strong> The system instructions and the current task goal always stay in.</li>
+<li><strong>Drop the boring moments.</strong> &quot;Silent ticks&quot;, moments where the agent checked the screen and nothing happened, are filtered out. In one test this threw away 73.1% of these passive moments.</li>
+<li><strong>Keep words, drop old pictures.</strong> For older turns, the raw screenshots are removed but the text log of what happened stays (&quot;clicked Save, file dialog closed&quot;).</li>
+</ol>
+<p>Meanwhile, every raw event (your speech, the commands, outputs and timestamped screenshots) is archived on disk. When the agent needs something old, System 2 can call recall_history for a time range (&quot;what was on screen two minutes ago?&quot;), and recall also happens automatically when a burst of screen motion settles down. A notepad holding the last 16 turns worked best; doubling it to 32 used 43.9% more input and made it 18.4% slower without helping.</p>
+<p><strong>Analogy.</strong> A film editor&#39;s assistant. They don&#39;t hold every frame of every take in their head. They keep a short list of what&#39;s happening in the current scene and a note of the director&#39;s goal, and when someone asks &quot;what did the actor do in take three?&quot;, they pull up the footage from the archive.</p>
+<p><strong>A mental picture (from the paper&#39;s case study).</strong> In a memory task, cards on screen show orders, then flip face-down, and the user says out loud to swap two orders. MiniSkydive ties the spoken swap to the cards it saw, keeps that in its notepad, and scores 934 out of 1,000. Agents without memory forget once the cards flip.</p>
+
+<h3 id="4-a-new-test-for-real-time-agents-skydive-arena">4. A new test for real-time agents (Skydive-Arena)</h3>
+<p><strong>What it is.</strong> Standard computer-use benchmarks measure whether an agent finishes a task, not whether it can keep up with a moving screen, react to sound, or remember things over minutes. So the authors built <strong>Skydive-Arena</strong>: 13 tasks in five categories (dynamic vision, audio-visual coordination, real-time collaboration, long-horizon memory, and combined tasks), each scored automatically from 0 to 1,000 on accuracy, timing and penalties. Tasks get harder in levels as you go, like a game.</p>
+<p><strong>Why it&#39;s worth knowing.</strong> It&#39;s the paper&#39;s way of making &quot;feels fast and responsive&quot; measurable. But because the authors built it, treat their scores on it with a bit of caution (see Limitations).</p>
+
+<h2 id="walkthrough-one-spoken-request-second-by-second">Walkthrough: one spoken request, second by second</h2>
+<details class="walkthrough group">
+<summary class="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-md py-1 text-meta font-semibold text-accent [&::-webkit-details-marker]:hidden"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-3.5 transition-transform duration-200 group-open:rotate-90"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg><span class="group-open:hidden">Walk through it</span><span class="hidden group-open:inline">Hide the walkthrough</span></summary>
+<div class="mt-3 [&>*+*]:mt-4"><p>My illustration, stitched together from how the paper describes the system. You say: &quot;Open my budget spreadsheet and... actually, the Q4 one, then highlight anything over a thousand.&quot;</p>
+<ol>
+<li><strong>0.0 s.</strong> The voice detector hears you start. The speech recognizer begins producing partial text.</li>
+<li><strong>About 0.4 s.</strong> &quot;Open my budget spreadsheet&quot; is enough for a speech barge-in. System 1 wakes and fires: open the spreadsheet app, search &quot;budget.&quot;</li>
+<li><strong>About 1.5 s.</strong> You say &quot;actually, the Q4 one.&quot; New speech arrives, so pending commands are canceled. System 1 fires again: click the Q4 file instead.</li>
+<li><strong>The screen changes</strong> as the file opens. A frames wake-up triggers. System 1 starts selecting cells.</li>
+<li><strong>The screen settles.</strong> System 2 runs a short check on the real screen: &quot;Is the Q4 file open? Yes. Next: apply a rule to highlight cells over 1,000.&quot; It writes a small JSON note with that plan.</li>
+<li><strong>System 1 executes</strong> the highlight steps. System 2 checks again and marks the goal verified.</li>
+<li><strong>Throughout</strong>, the notepad keeps your goal pinned, drops idle ticks, and swaps old screenshots for text. Every raw frame is saved to disk in case you later ask, &quot;what was the total before I changed it?&quot;</li>
+</ol>
+</div>
+</details>
+<h2 id="what-they-showed">What they showed</h2>
+<p><strong>The brain.</strong> Everything runs on one off-the-shelf model, <strong>DeepSeek-V4.1-Flash</strong>, with no special training for duplex or computer use. That&#39;s the headline claim: the gains come from the design around the model, not from new training.</p>
+<p><strong>Standard desktop tasks (OSWorld-Verified).</strong> OSWorld is a widely used test where agents complete 360 real tasks in real apps (documents, spreadsheets, browsers), here with up to 30 steps each.</p>
+<table>
+<thead>
+<tr>
+<th>Agent</th>
+<th>Success rate</th>
+<th>Average steps</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MiniSkydive</td>
+<td>about 47%</td>
+<td>16.8</td>
+</tr>
+<tr>
+<td>Same model as a careful, turn-based agent (&quot;Baseline CUA&quot;)</td>
+<td>about 47%</td>
+<td>20.6</td>
+</tr>
+<tr>
+<td>GUI-Owl-1.5-32B (a model trained specially for computer use)</td>
+<td>39%</td>
+<td></td>
+</tr>
+<tr>
+<td>OpenCUA-72B</td>
+<td>30%</td>
+<td></td>
+</tr>
+<tr>
+<td>Freefall (open real-time Skydive-style project)</td>
+<td>19%</td>
+<td></td>
+</tr>
+<tr>
+<td>Open-Skydive (another open copy)</td>
+<td>14%</td>
+<td></td>
+</tr>
+</tbody></table>
+<p>The key comparison is the first two rows: same brain, same accuracy, but MiniSkydive needs 18% fewer steps and its time per action drops from 2.67 seconds to 1.10 seconds. On a 20-task subset, its typical step took 0.8 seconds versus 2.7 seconds, about 3.4 times faster. And over a long 30-step task, the careful agent got slower and slower (from 2.3 to 5.2 seconds per step, as its record filled up), while MiniSkydive stayed under 1 second.</p>
+<p><strong>Real-time tasks (Skydive-Arena).</strong> MiniSkydive scored 453 out of 1,000, the best among open systems, ahead of the careful same-model agent (343), Open-Skydive (227) and Freefall (200). But OpenAI&#39;s closed Skydive scored 815, far ahead. The abstract&#39;s &quot;22.6%&quot; improvement over Open-Skydive is measured in points on the 1,000 scale; in raw terms MiniSkydive roughly doubles its score.</p>
+<p><strong>Watching video and responding (OmniInteract).</strong> On a separate benchmark of 250 videos testing whether an assistant answers at the right moments, including speaking up unprompted when something relevant appears, MiniSkydive reached a score of 0.494 at 865 milliseconds of delay. The paper says that beats live voice-and-video models including Google&#39;s Gemini 2.5 Flash Live and MiniCPM-o 4.5 by at least 12.9%.</p>
+<p><strong>What each piece is worth (ablations).</strong> Removing one idea at a time:</p>
+<ul>
+<li>No System 2 checks: OSWorld accuracy falls from 47.5% to 21.7%.</li>
+<li>No System 1 reflexes: accuracy is about the same, but responses take 2.5 seconds instead of 1.1.</li>
+<li>No shared context (two separate models passing text notes): Skydive-Arena score drops from 453 to 268.</li>
+<li>No rolling memory and recall: OSWorld falls to 41.5%, Skydive-Arena to 281.</li>
+<li>No separate streams: Skydive-Arena falls to 369.</li>
+</ul>
+<p><strong>It isn&#39;t tied to one model.</strong> Wrapping smaller models (for example Qwen3.5-9B) in the same design improved them too, and sped them up by 1.0 to 2.1 times.</p>
+<p><strong>Why it&#39;s convincing.</strong> The &quot;same brain, two designs&quot; comparison isolates the design itself. Getting equal accuracy at more than twice the speed, with no training at all, is a strong result for something anyone can download.</p>
+
+<h2 id="limitations">Limitations</h2>
+<p>The authors list three in their error analysis:</p>
+<ul>
+<li><strong>Tasks that need planning before acting.</strong> On complex multi-cell spreadsheet formulas, acting on reflex hurts: MiniSkydive scored 29.8% versus 44.7% for the careful agent. Some jobs really do need thinking first.</li>
+<li><strong>The reflex and the checker get in each other&#39;s way on very fast tasks.</strong> On two sub-second tasks, switching System 2 <em>off</em> raised scores a lot (for one, from 330 to 530). The background checks slow the reflexes down.</li>
+<li><strong>It can&#39;t hear music.</strong> The audio stream is built for speech, so pitch and rhythm are lost. On music tasks, the open systems stayed below 100 out of 1,000, while OpenAI&#39;s Skydive, which hears audio directly, scored 430 and 754.</li>
+<li><strong>Noticing problems no one mentioned is still unsolved.</strong> On a cooking-video test where the assistant should spot mistakes without being asked, every system scored near zero.</li>
+</ul>
+<p>Things I&#39;d add:</p>
+<ul>
+<li><strong>A big gap to the closed product remains.</strong> 453 versus 815 on the authors&#39; own benchmark.</li>
+<li><strong>The authors built the hardest benchmark they report.</strong> Skydive-Arena is new and theirs, so independent tests will matter.</li>
+<li><strong>Privacy.</strong> The design saves every timestamped screenshot and your speech to disk, and sends screens to whatever AI model you plug in, often a cloud service. That is powerful for recall and risky for passwords, client data or anything sensitive. The paper doesn&#39;t spend much time on this.</li>
+<li><strong>It&#39;s a research release.</strong> The GitHub app is a native macOS menu-bar app, the repository is small and new, and it is not peer reviewed.</li>
+</ul>
+
+<h2 id="where-this-is-today">Where this is today</h2>
+<h3 id="how-it-is-used">How it IS used</h3>
+<ul>
+<li><strong>OpenAI Skydive</strong> (launched December 14, 2026) is the commercial version of the same idea: voice plus a live screen feed, acting before you finish speaking, drawing on the screen. It runs in the ChatGPT Mac app for Pro and Business Premium users on macOS 26 or later, with weekly hour limits, and Windows is planned. OpenAI says tasks on the OSWorld 2.1 benchmark took about 2 minutes versus 11 with its earlier tool, at similar accuracy. MiniSkydive is explicitly an open exploration of Skydive, so this is the closest real-world relative, though their internals are unrelated as far as anyone outside OpenAI knows.</li>
+<li><strong>MiniSkydive itself</strong> is open source under the Apache-2.0 license as a macOS app. It works with any vision model that speaks the common OpenAI-style interface. According to Pandaily, it also offers an MCP server and a SKILL.md skill, so coding tools like Codex, Cursor and Claude Code can use its computer control. That&#39;s a direct, as-is use, but it&#39;s days old, so real adoption is unknown.</li>
+<li><strong>Earlier open Skydive-style projects</strong>, Freefall and Open-Skydive, exist on GitHub and served as baselines. The paper&#39;s results suggest they are much weaker.</li>
+<li><strong>SenseVoice-Small</strong>, the default speech recognizer, is an open model from the FunAudioLLM group. Its model page says it handles 10 seconds of audio in about 70 milliseconds, 15 times faster than Whisper-Large, which is why it suits a streaming agent.</li>
+</ul>
+
+<h3 id="how-it-isn-t-used">How it ISN&#39;T used</h3>
+<ul>
+<li><strong>The turn-based screenshot loop is still the default for most agents.</strong> Anthropic&#39;s computer-use tool for Claude, for example, works as a request-and-response cycle: the model asks for actions, your app runs them and sends back screenshots, and the loop repeats until the model is done. That&#39;s reliable and easy to build on, but it&#39;s exactly the &quot;stop-motion&quot; pattern MiniSkydive moves away from. Most products haven&#39;t switched, and for tasks where accuracy matters more than speed (or that need planning first, like spreadsheet formulas) there may be no reason to.</li>
+<li><strong>Speech-to-text-then-model pipelines are being challenged.</strong> MiniSkydive transcribes speech into text first. Its own music results show what&#39;s lost, and OpenAI&#39;s Skydive and full-duplex models hear audio directly. Expect the open versions to move toward models that take raw audio.</li>
+<li><strong>Training special computer-use models isn&#39;t the only path.</strong> Models built specifically for computer use (like GUI-Owl and OpenCUA) did worse here than a general model in a good harness, echoing Freehand (Day 70): the scaffolding around a strong general model can matter as much as specialized training. That said, the authors plan to pair their design with specialized models next.</li>
+</ul>
+
+<h3 id="lineage">Lineage</h3>
+<p>ReAct&#39;s &quot;think, act, look&quot; loop (2022) -&gt; turn-based computer-use agents that click from screenshots (Claude computer use, OpenGCUA) -&gt; continuous, voice-driven agents that act while you talk (OpenAI Skydive, and now MiniSkydive in the open).</p>
+
+<h2 id="why-it-matters-for-brendan">Why it matters for Brendan</h2>
+<ul>
+<li><strong>Unstall.</strong> This is close to a blueprint for a voice-first chief of staff. A real estate agent in a car says, &quot;Send the Elm Street listing to the Johnsons... actually, the Parkers,&quot; and expects the system to start immediately and switch without fuss. Three patterns transfer directly: cancel queued actions the moment new speech arrives; act fast on simple steps and verify afterwards (&quot;did the email actually go to the Parkers?&quot;); and pin the current goal while dropping idle chatter. The spreadsheet-formula failure is also a useful warning: for high-stakes steps like sending an offer or editing a contract, Unstall should plan <em>before</em> acting, not after.</li>
+<li><strong>Amelia and your relationship-memory startups.</strong> MiniSkydive&#39;s memory is &quot;small notepad plus timestamped archive you can query by time range.&quot; That&#39;s a clean, simple pattern for conversation memory: keep the active summary short and let the system pull up &quot;what was said between 2:10 and 2:15&quot; on demand. It also makes the privacy question concrete. MiniSkydive saves everything by default; a <em>permissioned</em> memory product would need to decide what gets archived, who can recall it, and when it&#39;s deleted.</li>
+</ul>
+
+<h2 id="key-terms">Key terms</h2>
+<dl class="definitions grid gap-3"><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Computer-use agent</dt><dd class="mt-3 [&>*+*]:mt-3"><p>An AI that operates a computer through the screen, mouse and keyboard, like a person would.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Full-duplex</dt><dd class="mt-3 [&>*+*]:mt-3"><p>Listening and acting (or speaking) at the same time, like a phone call, instead of taking strict turns.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Barge-in</dt><dd class="mt-3 [&>*+*]:mt-3"><p>Interrupting the system mid-action by speaking, which makes it stop and listen.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">System 1 / System 2</dt><dd class="mt-3 [&>*+*]:mt-3"><p>Fast, reflexive responses versus slower, deliberate checking; here, the same model in two modes.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Post-action reasoning</dt><dd class="mt-3 [&>*+*]:mt-3"><p>Acting first, then thinking while looking at the real result, instead of thinking before every action.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Rolling context</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A bounded &quot;notepad&quot; of recent, relevant turns, with older material moved to an archive that can be recalled.</p>
+</dd></div></dl>
+<h2 id="if-you-only-have-10-more-minutes">If you only have 10 more minutes</h2>
+<p>Read <strong>Section 1 (Introduction)</strong> with <strong>Figure 2</strong>, which shows the whole system in one diagram, then <strong>Section 3.2 (System 1 and 2 coordination)</strong>, the paper&#39;s most transferable idea. Then look at <strong>Table 3</strong> (OSWorld results) and <strong>Table 6</strong> (the ablations), and skim <strong>Appendix E</strong> for the case-study timelines, which make the speed tangible. Skip <strong>Section 4</strong> (benchmark setup details), <strong>Appendix F</strong> (system prompts) and most of <strong>Appendix C</strong> unless you&#39;re building one.</p>
+
+<h2 id="one-question-to-think-about">One question to think about</h2>
+<p>MiniSkydive acts first and checks afterwards, which is fast but sometimes wrong. For an assistant acting on your behalf with other people (sending emails, booking showings, messaging clients), which actions are safe to do on reflex and fix later, and which must always wait for a moment of thought or a &quot;yes&quot; from you?</p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.35593">MiniSkydive paper (arXiv abstract page)</a></li>
+<li><a href="https://arxiv.org/html/2612.35593">MiniSkydive paper (full text, HTML)</a></li>
+<li><a href="https://github.com/MiG-NJU/MiniSkydive">MiniSkydive code repository</a></li>
+<li><a href="https://huggingface.co/papers/2612.35593">Hugging Face paper page</a></li>
+<li><a href="https://pandaily.com/nanjing-university-mig-miniskydive-open-source-real-time-desktop-agent">Pandaily: Nanjing University MiG releases MiniSkydive</a></li>
+<li><a href="https://www.therundown.ai/articles/openai-skydive-runs-your-computer-by-voice">The Rundown: OpenAI&#39;s Skydive runs your computer by voice</a></li>
+<li><a href="https://newatlas.com/ai-humanoids/openai-skydive-computer-control/">New Atlas: OpenAI&#39;s Skydive could render your mouse and keyboard obsolete</a></li>
+<li><a href="https://www.mindstudio.ai/blog/chatgpt-skydive-overview">MindStudio: ChatGPT Skydive explained</a></li>
+<li><a href="https://platform.claude.com/docs/en/agents-and-tools/computer-use">Anthropic: Claude computer use documentation</a></li>
+<li><a href="https://huggingface.co/FunAudioLLM/SenseVoiceSmall">SenseVoice-Small model page (FunAudioLLM)</a></li>
+</ul>
+
+</div>
+</article>
+
+</main>
+</body>
+</html>
