@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en" class="antialiased">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1117">
+<title>Day 93: Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents</title>
+<meta name="description" content="Instead of asking a big general chatbot to jot down notes about you, MemoraX trains a small 9-billion-parameter model whose only job is writing structured, source-linked memories, rewards it by whether those memories later answer questions correctly and penalizes it for wordiness, and it beats Mem0, Supermemory, MemOS and others on a memory benchmark while a second version stores half as much for a 3-point drop.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/papers/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/papers/assets/papers.css">
+</head>
+<body class="min-h-dvh bg-surface font-sans text-text">
+<main class="mx-auto max-w-5xl px-4 pb-24 pt-8 sm:px-8">
+<a href="/papers/" class="inline-flex items-center gap-2 rounded-md py-2 text-meta font-semibold text-text-muted transition-colors hover:text-text">
+<span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span>All papers
+</a>
+<div class="mt-4">
+<div class="relative aspect-[16/10] overflow-hidden rounded-card bg-surface-sunken shadow-lift sm:aspect-[3/1]">
+  <div aria-hidden="true" class="grid-paper absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_85%)]"></div>
+  <div class="absolute inset-x-0 top-[50%] sm:top-[56%]">
+    <span class="absolute h-px bg-text-muted/35" style="left:7%;width:18.02%"></span><span class="absolute h-px bg-text-muted/35" style="left:26.82%;width:66.18%"></span>
+    <span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:7%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:18.35%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:34.3%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:38.5%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:42.69%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:46.88%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:55.27%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:59.46%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:67.84%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:72.04%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:76.23%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:80.42%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:93%"></span>
+    <span class="absolute -translate-x-1/2 -translate-y-1/2 scale-[2.25]" style="left:93%"><span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span></span>
+    <span class="absolute bottom-5 text-title tabular-nums -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-2" style="left:7%">1950</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-1/2" style="left:25.92%">2010</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+  </div>
+  
+</div>
+</div>
+<article class="mx-auto mt-10 max-w-[68ch]">
+<h1 class="text-title">Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents</h1>
+<dl class="mt-6 grid grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-4"><div><dt class="text-meta text-text-muted">Day</dt><dd class="text-meta font-semibold">93</dd></div><div><dt class="text-meta text-text-muted">Authors</dt><dd class="text-meta font-semibold">Heng You, Jinyi Liu, Haoran Li, Yuanliang Zhu, Hao Wei, Xiaoyong Chen, Qiyu Wu, Dong Li, Yan Zheng, Jianye Hao (MemoraX AI Team)</dd></div><div><dt class="text-meta text-text-muted">Year</dt><dd class="text-meta font-semibold">2026</dd></div><div><dt class="text-meta text-text-muted">Track</dt><dd class="text-meta font-semibold">Frontier</dd></div></dl>
+<a href="https://arxiv.org/abs/2612.37536" class="mt-8 inline-flex items-center gap-2 rounded-lg bg-surface-raised px-4 py-2.5 font-semibold shadow-lift transition-colors hover:bg-line">
+<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 text-accent"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg>Read the paper
+</a>
+<p class="mt-10 text-lead text-accent">Instead of asking a big general chatbot to jot down notes about you, MemoraX trains a small 9-billion-parameter model whose only job is writing structured, source-linked memories, rewards it by whether those memories later answer questions correctly and penalizes it for wordiness, and it beats Mem0, Supermemory, MemOS and others on a memory benchmark while a second version stores half as much for a 3-point drop.</p>
+<div class="notes mt-10">
+<h2 id="tl-dr">TL;DR</h2>
+<p>Remembering well is a skill worth training on its own: a small model trained only to write tidy, source-linked notes, and graded on whether those notes later help answer real questions, beats much bigger general models and the popular memory products at it.</p>
+
+<h2 id="what-it-builds-on">What it builds on</h2>
+<ul>
+<li><strong>GPT-3 (Day 11)</strong> and <strong>InstructGPT (Day 16)</strong>: the writer is a language model fine-tuned to follow a strict output format. InstructGPT&#39;s recipe (supervised fine-tuning, then reinforcement learning from a reward) is the same skeleton used here.</li>
+<li><strong>RAG (Day 14)</strong>: every memory system is a cousin of retrieval-augmented generation. You store text, search it later, and paste the relevant bits into the model&#39;s prompt. This paper focuses on the step RAG mostly skipped: deciding what gets stored in the first place.</li>
+<li><strong>word2vec (Day 4)</strong>: memories are found later by &quot;vector search,&quot; which turns text into lists of numbers (embeddings) so similar meanings land close together.</li>
+<li>On this site&#39;s frontier days: <strong>MemoryTax (Day 28)</strong>, <strong>The components of agent memory (Day 45)</strong>, <strong>Leto (Day 62)</strong> and <strong>pix2mem-agent (Day 78)</strong> all wrestled with what agent memory should store. <strong>The Memory Trap (Day 47)</strong> showed what goes wrong when sloppy memories overgeneralize. This paper is the most direct attempt yet to <em>train</em> the writing step.</li>
+</ul>
+
+<h2 id="the-world-before-this-paper">The world before this paper</h2>
+<p>By late 2026, almost every serious AI assistant has some form of long-term memory: ChatGPT keeps &quot;saved memories&quot; and can reference past chats, and developers bolt on memory layers like Mem0, Supermemory or Zep. Almost all of them share one hidden design choice. After each conversation, they send the transcript to a general-purpose model like GPT or Claude with a prompt that says, roughly, &quot;extract the important facts about the user.&quot; That works, but it is unreliable in three ways the paper names: <strong>completeness</strong> (it forgets the condition, like &quot;only on weekdays,&quot; or the date), <strong>structural consistency</strong> (the same kind of fact gets written differently each time, which makes it hard to find or update), and <strong>cost</strong> (a big model writes long, chatty notes, and you pay to store, search and reread every word, forever). Nobody was training a model specifically to be good at this one job.</p>
+
+<h2 id="core-ideas">Core ideas</h2>
+<h3 id="1-a-dedicated-memory-writer-separate-from-the-chatbot">1. A dedicated memory writer, separate from the chatbot</h3>
+<p><strong>What it is.</strong> A memory system has roughly three jobs: <strong>write</strong> (decide what to save from a conversation), <strong>retrieve</strong> (find the right saved memories later) and <strong>answer</strong> (the main model uses them). The paper pulls the <em>write</em> job out and gives it to its own model, MemoraX W1, built on <strong>Qwen3.5-9B</strong>, an open model from Alibaba with 9 billion <strong>parameters</strong> (the adjustable numbers inside a neural network; more parameters usually means more capable and more expensive). The writer does nothing else. It never chats with the user.</p>
+<p><strong>How it works, step by step.</strong></p>
+<ol>
+<li>A new chunk of conversation arrives (the paper calls it <code>current_turn</code>), optionally with a few earlier turns for context (<code>history_turns</code>).</li>
+<li>The writer reads it and outputs zero or more memory records in a fixed format (idea 2).</li>
+<li>If nothing in the chunk is worth keeping, the right answer is to output nothing. The training data deliberately includes these &quot;empty&quot; cases, so the model learns that silence is sometimes correct.</li>
+<li>Records are saved to a store. Later, a separate retriever and answer model use them.</li>
+</ol>
+<p><strong>Analogy.</strong> On a film set, the director doesn&#39;t also keep continuity notes. A dedicated script supervisor watches every take and writes down exactly what matters (&quot;glass half full, left hand, take 4&quot;) in a standard format. They&#39;re not the most powerful person on set, but they are trained for that job, and the whole production depends on their notes.</p>
+<p><strong>Why separate it?</strong> A specialist can be much smaller and cheaper than the general model, and you can train it directly on the thing you care about. The paper even trains a 0.8-billion-parameter version that scores about 90% as well as the 9B one with under a tenth of the size, which is small enough to imagine running on a phone or laptop.</p>
+
+<h3 id="2-a-five-field-memory-format-that-keeps-its-receipts">2. A five-field memory format that keeps its receipts</h3>
+<p><strong>What it is.</strong> Every memory the writer produces has exactly five fields:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it holds</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>bucket_type</code></td>
+<td>the category of memory (the appendix examples include &quot;evidence&quot; and &quot;timeline&quot;)</td>
+<td>organized storage</td>
+</tr>
+<tr>
+<td><code>subject_key</code></td>
+<td>who or what the memory is about</td>
+<td>stops facts about your sister being filed under you</td>
+</tr>
+<tr>
+<td><code>predicate_key</code></td>
+<td>the relation, like a preference, a plan, a current state</td>
+<td>makes the same kind of fact look the same every time</td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td>one self-contained sentence that keeps conditions, time and state</td>
+<td>readable on its own, months later</td>
+</tr>
+<tr>
+<td><code>source_ids</code></td>
+<td>pointers back to the exact messages it came from</td>
+<td>traceability: you can always check the original</td>
+</tr>
+</tbody></table>
+<p><strong>A real example from the paper&#39;s appendix.</strong> Bucket &quot;evidence,&quot; subject &quot;task:project_timeline_reminder,&quot; predicate &quot;task.goal,&quot; text: the user asked for a reminder to send the revised timeline to the design team at 9:30 AM on June 18, 2026, source [&quot;m1&quot;]. Notice the text keeps the time, the date and the recipient. A lazy summary (&quot;user has a deadline&quot;) would be useless.</p>
+<p><strong>Analogy.</strong> A library catalog card versus a sticky note. A sticky note says &quot;good book about birds.&quot; A catalog card says title, author, subject, shelf location and where it was acquired. Five fields seems fussy, but it&#39;s what lets you find, compare and audit things at scale.</p>
+<p><strong>Add-only.</strong> The writer only <em>adds</em> records. It never edits or deletes old ones, and it doesn&#39;t even look at what&#39;s already stored. Handling &quot;I moved from Boston to LA&quot; (which should retire an old fact) is left to some other component. This keeps the writer simple, but it&#39;s also the paper&#39;s biggest limitation (see below).</p>
+
+<h3 id="3-grading-notes-by-whether-they-work-later-reward-future-answers-minus-wordiness">3. Grading notes by whether they work later (reward = future answers minus wordiness)</h3>
+<p><strong>What it is.</strong> How do you train a model to &quot;write good memories&quot; when there&#39;s no single right answer? The paper&#39;s trick is to judge memories by their <em>usefulness downstream</em>.</p>
+<p><strong>How it works, step by step.</strong></p>
+<ol>
+<li><strong>Supervised fine-tuning (SFT).</strong> First, the model is shown many example chunks paired with ideal memory records, drawn from finance, healthcare, companion chat, office tasks and fiction, and learns to imitate them. (&quot;Fine-tuning&quot; means further training an existing model on a narrower task.) This teaches the format.</li>
+<li><strong>Reinforcement learning (RL).</strong> Then the model practices. For each source chunk, the authors prepared questions that the memories <em>should</em> be able to answer (&quot;retention&quot; questions) and checks on things that <em>shouldn&#39;t</em> be invented (&quot;omission&quot; questions). The writer produces memories; a <strong>frozen</strong> (unchanging) answer model tries to answer the questions using only those memories; a frozen <strong>judge</strong> model scores the answers from 0 to 1.</li>
+<li><strong>Length penalty.</strong> The score is reduced if the memories are long relative to the original chunk. So the writer is pushed to be complete <em>and</em> brief.</li>
+<li><strong>GRPO.</strong> The specific RL method is <strong>Group Relative Policy Optimization</strong>: for each chunk, the model writes several different attempts, and each attempt is rewarded for being better than the group&#39;s average. It&#39;s a cheaper relative of the RLHF method from Day 16, popularized by DeepSeek. A <strong>KL penalty</strong> keeps the model from drifting too far from its starting behavior (so it doesn&#39;t find weird shortcuts that game the judge).</li>
+</ol>
+<p><strong>Analogy.</strong> Imagine training a new assistant to take meeting notes. You don&#39;t grade the notes on style. A week later you ask them, &quot;What did the client say about the budget?&quot; If their notes let them answer correctly, they get credit. If their notes were ten pages long, they lose some.</p>
+<p><strong>A mental picture.</strong> Chunk: &quot;My daughter is allergic to peanuts, so for her birthday on the 14th please find a bakery that&#39;s nut-free.&quot; Test question later: &quot;What constraint applies to the bakery order?&quot; A note that says &quot;user planning birthday&quot; scores 0. A note that says &quot;user&#39;s daughter: birthday party on the 14th; bakery must be nut-free (daughter allergic to peanuts)&quot; scores 1. (My illustration.)</p>
+
+<h3 id="4-two-dials-a-quality-writer-and-an-efficient-writer-then-one-model-with-a-switch">4. Two dials: a Quality Writer and an Efficient Writer, then one model with a switch</h3>
+<p><strong>What it is.</strong> The RL runs in two phases with different strictness about length:</p>
+<ul>
+<li><strong>Quality Writer</strong>: a relaxed length penalty. Writes richer memories.</li>
+<li><strong>Efficient Writer</strong>: starts from the Quality Writer and trains again with a much stronger length penalty.</li>
+</ul>
+<p>The trade-off: the Efficient Writer stores <strong>52.1% fewer memory tokens</strong> (tokens are word-pieces, the unit models read and bill by) for a drop of only <strong>3.13 points</strong> in question-answering accuracy (92.49 down to 89.36 on internal tests).</p>
+<p><strong>One model, two modes.</strong> Running two separate models is annoying in production. So in an extra offline experiment, the authors merged them into one model that switches mode based on a line in its <strong>system prompt</strong> (the hidden instruction at the top of a conversation). They used <strong>DPO</strong> (Direct Preference Optimization: training on pairs of &quot;this output is better than that one&quot;) and <strong>distillation</strong> (training a student model to copy teachers), with both writers as teachers. The merged model&#39;s Quality mode stayed close to the Quality teacher, its Efficient mode slightly <em>beat</em> the Efficient teacher, and in 98% of cases Efficient mode was strictly shorter.</p>
+<p><strong>Analogy.</strong> A court stenographer versus a reporter&#39;s notebook. Same person, two modes: verbatim when it matters, shorthand when space is tight.</p>
+
+<h2 id="walkthrough-one-conversation-becomes-memories">Walkthrough: one conversation becomes memories</h2>
+<details class="walkthrough group">
+<summary class="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-md py-1 text-meta font-semibold text-accent [&::-webkit-details-marker]:hidden"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-3.5 transition-transform duration-200 group-open:rotate-90"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg><span class="group-open:hidden">Walk through it</span><span class="hidden group-open:inline">Hide the walkthrough</span></summary>
+<div class="mt-3 [&>*+*]:mt-4"><p>My illustration, using the paper&#39;s format and pipeline.</p>
+<ol>
+<li><strong>Conversation.</strong> A real estate client says: &quot;We&#39;re pre-approved up to 1.2 million. My wife works from home, so we need a real office, not a nook. And no HOA, we had a bad experience.&quot;</li>
+<li><strong>Writer runs.</strong> It outputs three records, for example:<ul>
+<li>subject &quot;client:the_parks&quot;, predicate &quot;budget.max&quot;, text &quot;Pre-approved for up to $1.2M (as of this call).&quot;, source [m3]</li>
+<li>subject &quot;client:the_parks&quot;, predicate &quot;preference.required_feature&quot;, text &quot;Need a dedicated home office (spouse works from home); a nook is not acceptable.&quot;, source [m3]</li>
+<li>subject &quot;client:the_parks&quot;, predicate &quot;preference.exclusion&quot;, text &quot;No HOA properties, due to a past bad experience.&quot;, source [m3]</li>
+</ul>
+</li>
+<li><strong>Nothing else.</strong> Small talk about the weather produces no records.</li>
+<li><strong>Storage.</strong> Each record is turned into an embedding and stored with its source link.</li>
+<li><strong>Two months later.</strong> The agent asks the assistant, &quot;Which new listings fit the Parks?&quot; The retriever does a <strong>vector search</strong> (find records whose meaning is closest to the question), removes duplicates, and returns the three records in source order. The answer model filters listings using them.</li>
+<li><strong>Audit.</strong> If the client says &quot;I never said no HOA,&quot; the agent clicks the source link and sees the exact message.</li>
+<li><strong>What&#39;s missing.</strong> If the client later says &quot;Actually we&#39;re fine with a small HOA,&quot; the writer just adds a new record. Nothing in this paper&#39;s writer retires the old &quot;No HOA&quot; one; the system above it has to handle that conflict.</li>
+</ol>
+</div>
+</details>
+<h2 id="what-they-showed">What they showed</h2>
+<p><strong>Training progress (internal tests, 600 questions over 298 chunks).</strong></p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>QA score</th>
+<th>Storage (relative)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>After SFT only</td>
+<td>76.68</td>
+<td>32% of Quality</td>
+</tr>
+<tr>
+<td>Quality Writer</td>
+<td>92.49</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>Efficient Writer</td>
+<td>89.36</td>
+<td>48%</td>
+</tr>
+</tbody></table>
+<p>So RL added about 16 points over plain imitation. Interesting detail: the SFT model was <em>shorter</em> than either RL model. It was brief because it was missing things.</p>
+<p><strong>The main benchmark: MemoraX-MemBench</strong> (the authors&#39; own, private, 31 sources, seven capability families, scores 0 to 100). Every system used the same answer model and judge, so only the memory system differs.</p>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Overall</th>
+<th>Fact recall</th>
+<th>Temporal</th>
+<th>Personalization</th>
+<th>Rules and examples</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>W1 Quality</td>
+<td><strong>75.54</strong></td>
+<td><strong>82.81</strong></td>
+<td><strong>85.38</strong></td>
+<td>57.57</td>
+<td><strong>36.84</strong></td>
+</tr>
+<tr>
+<td>W1 Efficient</td>
+<td>71.78</td>
+<td>78.69</td>
+<td>78.53</td>
+<td><strong>61.45</strong></td>
+<td>32.87</td>
+</tr>
+<tr>
+<td>EverMemOS</td>
+<td>64.99</td>
+<td>73.66</td>
+<td>66.58</td>
+<td>55.34</td>
+<td>19.13</td>
+</tr>
+<tr>
+<td>Supermemory</td>
+<td>58.31</td>
+<td>65.79</td>
+<td>50.73</td>
+<td>52.74</td>
+<td>24.50</td>
+</tr>
+<tr>
+<td>Mem0</td>
+<td>57.60</td>
+<td>64.77</td>
+<td>52.73</td>
+<td>57.82</td>
+<td>15.82</td>
+</tr>
+<tr>
+<td>Qwen3.5-9B, untrained</td>
+<td>56.54</td>
+<td>61.77</td>
+<td>57.33</td>
+<td>41.10</td>
+<td>22.27</td>
+</tr>
+<tr>
+<td>Hy-Memory</td>
+<td>53.38</td>
+<td>59.09</td>
+<td>50.68</td>
+<td>44.02</td>
+<td>18.60</td>
+</tr>
+<tr>
+<td>MemOS</td>
+<td>41.39</td>
+<td>46.14</td>
+<td>34.12</td>
+<td>39.95</td>
+<td>15.32</td>
+</tr>
+</tbody></table>
+<p>(The full table also has multi-hop, &quot;governance&quot; and safety-and-privacy columns. The Quality Writer leads six of the seven categories. The one it loses is personalization, to its own Efficient sibling, with Mem0 close behind at 57.82.)</p>
+<p>Two things stand out. First, the <strong>temporal</strong> column: 85 versus roughly 50 to 67 for the others. Keeping dates and &quot;as of when&quot; in the text field really pays off. Second, the untrained 9B model already roughly matches Mem0, which mostly relies on prompting much bigger models. Specialization is doing real work.</p>
+<p><strong>Eight public benchmarks.</strong> LoCoMo and a refined version (long multi-session chats, from Snap Research), PersonaMem and PersonaMem-v2 (tracking a user&#39;s evolving persona), ScriptMem, Travel, Shop and BEAM-1M (very long contexts). The Quality Writer scored highest on six; the Efficient Writer took Travel and Shop. I could only read who won, not the exact numbers, since those are in a chart.</p>
+<p><strong>Small model.</strong> The 0.8B writer improved 22.87 points over its own base and reached about 90.4% of the 9B Quality Writer&#39;s overall score.</p>
+<p><strong>Why it&#39;s convincing.</strong> The comparison holds the answer model and judge fixed, so it isolates the memory system. And the gains line up with the design: the source-linked, condition-preserving format is exactly what you&#39;d expect to help on temporal and fact-recall questions.</p>
+
+<h2 id="limitations">Limitations</h2>
+<p>What the authors say:</p>
+<ul>
+<li><strong>Add-only.</strong> The writer never reads existing memories, so it can&#39;t merge duplicates, resolve contradictions, update stale facts or delete anything. For real people whose lives change, that&#39;s a big missing piece.</li>
+<li><strong>System-level scores.</strong> Results measure the whole pipeline (writer plus their retriever, answer model and judge). Swap any of those and the rankings could shift.</li>
+<li><strong>Annotation errors.</strong> The training examples themselves can drop conditions or misattribute facts, and spot checks can&#39;t rule that out. Other languages and new domains are untested.</li>
+<li><strong>Two checkpoints</strong> are awkward to deploy; the merged one-model version is only an offline experiment so far.</li>
+</ul>
+<p>What summaries and I would add:</p>
+<ul>
+<li><strong>The home-team benchmark.</strong> MemoraX-MemBench is private and was also used to pick which checkpoint to keep, so its scores aren&#39;t truly &quot;held-out&quot; (data the model was never tuned against). The public benchmarks matter more, and I couldn&#39;t verify their exact margins.</li>
+<li><strong>Token savings aren&#39;t cost savings.</strong> They don&#39;t report training cost, latency or serving cost.</li>
+<li><strong>No ablations of the format.</strong> They never test, say, four fields versus five, so we don&#39;t know which parts of the schema matter most.</li>
+<li><strong>Not released.</strong> Weights and the evaluation harness aren&#39;t public; access is by request. This is also a company&#39;s technical report comparing itself to competitors, which deserves extra skepticism until others reproduce it.</li>
+<li><strong>Judge-graded.</strong> Both training and scoring rely on AI judges, which can have blind spots.</li>
+</ul>
+
+<h2 id="where-this-is-today">Where this is today</h2>
+<h3 id="how-it-is-used">How it IS used</h3>
+<ul>
+<li><strong>The &quot;extract facts with a model&quot; pattern is everywhere.</strong> <strong>Mem0</strong>, the most widely used open-source memory layer, raised $24M in October 2025, reported 41,000+ GitHub stars, 186 million API calls a quarter, and was named the exclusive memory provider for AWS&#39;s Agent SDK. Its own 2025 paper describes the approach MemoraX is trying to improve on: a general model extracts salient facts from each conversation, and a second step decides whether to add, update or delete stored ones. Mem0 claimed over 90% token savings versus stuffing the whole history into the prompt. Mem0 is one of the baselines MemoraX beats here.</li>
+<li><strong>Consumer assistants ship memory.</strong> ChatGPT has had saved memories since 2024 and, since April 2025, can reference past chats, with user controls to view, delete or turn memory off. Claude, Gemini and others have similar features. These products don&#39;t publish exactly how they write memories.</li>
+<li><strong>Research memory &quot;operating systems.&quot;</strong> EverMemOS (which turns dialogue into &quot;MemCells&quot; and groups them into themed &quot;MemScenes&quot;) and MemOS are active open research systems, both compared in this paper.</li>
+<li><strong>MemoraX itself</strong> is brand new. It offers API access on request through memoraxai.com; I found no public adoption numbers.</li>
+</ul>
+
+<h3 id="how-it-isn-t-used">How it ISN&#39;T used</h3>
+<ul>
+<li><strong>Trained, dedicated writers are not the norm yet.</strong> As far as I could find, the mainstream products still use prompted general models for extraction. That&#39;s the gap this paper targets, so if it holds up, expect copycats.</li>
+<li><strong>Write-only is not enough in practice.</strong> Production systems like Mem0 already treat <em>updating and deleting</em> as essential. MemoraX W1 deliberately leaves that out, so it would have to slot inside a bigger system, not replace one.</li>
+<li><strong>&quot;Just use a giant context window&quot; didn&#39;t win either.</strong> Models can now read very long inputs, but rereading everything every time is slow and expensive, which is why memory layers exist at all. Benchmarks like BEAM-1M exist precisely to test this.</li>
+</ul>
+
+<h3 id="lineage">Lineage</h3>
+<p>RAG (2020, retrieve documents into the prompt) -&gt; prompted memory extraction (MemGPT and Mem0, 2023 to 2025; ChatGPT memory, 2024) -&gt; memory &quot;operating systems&quot; (MemOS, EverMemOS) -&gt; MemoraX W1: a small model trained with reinforcement learning purely to write structured, source-linked memories.</p>
+
+<h2 id="why-it-matters-for-brendan">Why it matters for Brendan</h2>
+<ul>
+<li><strong>Your relationship-continuity and memory startups.</strong> This is close to a blueprint for the core of a permissioned memory product. The five-field record with <code>source_ids</code> is exactly what &quot;permissioned&quot; needs: if every memory points back to the message it came from, you can show a user <em>why</em> the AI believes something, let them revoke the source, and delete everything derived from it. And <code>subject_key</code> is how you keep facts about one person from bleeding into another&#39;s profile. The add-only gap is your opportunity: an &quot;editor&quot; layer that reconciles, expires and forgets is unsolved here.</li>
+<li><strong>Amelia.</strong> Per-person conversation memory is literally subject-keyed memory. Pair Amelia&#39;s speaker identification (who said it) with a dedicated writer (what&#39;s worth keeping about them), and the 0.8B result suggests the writer could be small enough to run close to the device.</li>
+<li><strong>Unstall.</strong> A real estate chief of staff lives on details with conditions and dates (&quot;pre-approved up to X as of March,&quot; &quot;no showings before 10 on weekdays&quot;). The paper&#39;s biggest win was on temporal questions, exactly the kind of memory a sloppy summary drops.</li>
+</ul>
+
+<h2 id="key-terms">Key terms</h2>
+<dl class="definitions grid gap-3"><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Memory writer</dt><dd class="mt-3 [&>*+*]:mt-3"><p>The component that decides what from a conversation gets saved, and in what form.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Structured memory schema</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A fixed set of fields every memory must fill in, here five, so memories are consistent and searchable.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Provenance (source_ids)</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A link from each memory back to the original message, so it can be checked or deleted.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">GRPO</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A reinforcement learning method where the model tries several answers and each is rewarded for beating the group average.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Length penalty</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A deduction in the reward for longer outputs, used here to keep memories brief.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Distillation</dt><dd class="mt-3 [&>*+*]:mt-3"><p>Training one model to copy the behavior of one or more &quot;teacher&quot; models.</p>
+</dd></div></dl>
+<h2 id="if-you-only-have-10-more-minutes">If you only have 10 more minutes</h2>
+<p>Read <strong>the section introducing the five-field protocol and the appendix example records</strong> (the most reusable idea for your own products), then look at <strong>Table 3, the MemoraX-MemBench results</strong>, to see where structured memory wins and where it doesn&#39;t. Read <strong>Section 8, Limitations</strong>, which is unusually candid. Skip the RL training details and the DPO-plus-distillation section unless you plan to train a model yourself.</p>
+
+<h2 id="one-question-to-think-about">One question to think about</h2>
+<p>This writer is trained to save what will help answer <em>future questions</em>. But in a relationship-memory product, some of the most important decisions are about what <em>not</em> to save, or what to forget when asked. How would you design a reward that teaches a model good discretion, not just good recall?</p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.37536">Learning What to Remember (arXiv abstract)</a></li>
+<li><a href="https://arxiv.org/pdf/2612.37536">Learning What to Remember (arXiv PDF)</a></li>
+<li><a href="https://hyper.ai/en/papers/2612.37536">HyperAI summary of the paper</a></li>
+<li><a href="https://arxivsignals.io/papers/2612.37536">ArXivSignals summary of the paper</a></li>
+<li><a href="https://blockchain.news/news/memorax-w1-memory-writers-ai">Blockchain.News: MemoraX W1 memory writers</a></li>
+<li><a href="https://trendoday.com/hugging-face/papers/2026/12/24">Hugging Face daily papers ranking, December 24, 2026 (Trendoday)</a></li>
+<li><a href="https://techcrunch.com/2025/10/28/mem0-raises-24m-from-yc-peak-xv-and-basis-set-to-build-the-memory-layer-for-ai-apps">TechCrunch: Mem0 raises $24M to build the memory layer for AI apps</a></li>
+<li><a href="https://huggingface.co/papers/2504.19413">Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory</a></li>
+<li><a href="https://techcrunch.com/2025/04/10/openai-updates-chatgpt-to-reference-your-other-chats/">TechCrunch: ChatGPT can now reference your other chats</a></li>
+<li><a href="https://arxiv.org/abs/2601.02163v1">EverMemOS: A Self-Organizing Memory Operating System</a></li>
+</ul>
+
+</div>
+</article>
+<nav aria-label="More papers" class="mt-20 grid gap-3 sm:grid-cols-2">
+<a href="/papers/day/92/" class="group rounded-card bg-surface-raised p-5 shadow-lift transition-colors hover:bg-line">
+<span class="inline-flex items-center gap-1.5 text-meta text-text-muted"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 transition-transform group-hover:-translate-x-0.5"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg> Day 92</span>
+<span class="mt-1 block font-semibold">SIMON (an AI coder that teaches a humanoid robot to move by writing and fixing programs)</span>
+</a>
+
+</nav>
+</main>
+</body>
+</html>
