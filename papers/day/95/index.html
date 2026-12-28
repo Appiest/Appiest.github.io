@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en" class="antialiased">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1117">
+<title>Day 95: State in Plain Words: How Language Reshapes Work Across LLM Agent Handoffs</title>
+<meta name="description" content="When one AI agent passes its work to another through a written summary, the summary does not just drop facts, it quietly changes how sure, how binding and how settled those facts sound, and the next agent changes its decision about a third of the time even when every fact survived; a structured handoff that tags each claim with its status and what would change it recovers much of the lost accuracy.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/papers/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/papers/assets/papers.css">
+</head>
+<body class="min-h-dvh bg-surface font-sans text-text">
+<main class="mx-auto max-w-5xl px-4 pb-24 pt-8 sm:px-8">
+<a href="/papers/" class="inline-flex items-center gap-2 rounded-md py-2 text-meta font-semibold text-text-muted transition-colors hover:text-text">
+<span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span>All papers
+</a>
+<div class="mt-4">
+<div class="relative aspect-[16/10] overflow-hidden rounded-card bg-surface-sunken shadow-lift sm:aspect-[3/1]">
+  <div aria-hidden="true" class="grid-paper absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_85%)]"></div>
+  <div class="absolute inset-x-0 top-[50%] sm:top-[56%]">
+    <span class="absolute h-px bg-text-muted/35" style="left:7%;width:18.02%"></span><span class="absolute h-px bg-text-muted/35" style="left:26.82%;width:66.18%"></span>
+    <span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:7%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:18.35%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:34.3%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:38.5%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:42.69%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:46.88%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:55.27%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:59.46%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:67.84%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:72.04%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:76.23%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:80.42%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:93%"></span>
+    <span class="absolute -translate-x-1/2 -translate-y-1/2 scale-[2.25]" style="left:93%"><span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span></span>
+    <span class="absolute bottom-5 text-title tabular-nums -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-2" style="left:7%">1950</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-1/2" style="left:25.92%">2010</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+  </div>
+  
+</div>
+</div>
+<article class="mx-auto mt-10 max-w-[68ch]">
+<h1 class="text-title">State in Plain Words: How Language Reshapes Work Across LLM Agent Handoffs</h1>
+<dl class="mt-6 grid grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-4"><div><dt class="text-meta text-text-muted">Day</dt><dd class="text-meta font-semibold">95</dd></div><div><dt class="text-meta text-text-muted">Authors</dt><dd class="text-meta font-semibold">Yiheng Sun, Huifei Wang, Yancheng Zhu, Zhenyu Li, Zebin Zhao, Yifan Yuan (Shenzhen University)</dd></div><div><dt class="text-meta text-text-muted">Year</dt><dd class="text-meta font-semibold">2026</dd></div><div><dt class="text-meta text-text-muted">Track</dt><dd class="text-meta font-semibold">Frontier</dd></div></dl>
+<a href="https://arxiv.org/abs/2612.40097" class="mt-8 inline-flex items-center gap-2 rounded-lg bg-surface-raised px-4 py-2.5 font-semibold shadow-lift transition-colors hover:bg-line">
+<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 text-accent"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg>Read the paper
+</a>
+<p class="mt-10 text-lead text-accent">When one AI agent passes its work to another through a written summary, the summary does not just drop facts, it quietly changes how sure, how binding and how settled those facts sound, and the next agent changes its decision about a third of the time even when every fact survived; a structured handoff that tags each claim with its status and what would change it recovers much of the lost accuracy.</p>
+<div class="notes mt-10">
+<h2 id="tl-dr">TL;DR</h2>
+<p>A handoff note between AI agents is not a neutral container for facts: rewriting work in plain words shifts how certain, how binding and how finished things sound, and those shifts change what the next agent does, so the fix is to hand over each claim together with its status and the evidence that would change it.</p>
+
+<h2 id="what-it-builds-on">What it builds on</h2>
+<ul>
+<li><strong>GPT-3 (Day 11)</strong> and <strong>InstructGPT (Day 16)</strong>: the writers, readers and judges are all instruction-following language models.</li>
+<li><strong>ReAct (Day 18)</strong>: the agents are ReAct-style agents that read, decide and act. This paper studies the moment one of them stops and another picks up.</li>
+<li><strong>RAG (Day 14)</strong>: one experiment adds retrieval (looking up the original records) to the handoff, and it surprisingly hurt.</li>
+<li>On this site&#39;s frontier days: <strong>SMAT (Day 94)</strong> had agents recruit teammates with handoff notes, and found stale claims on a shared board were a big problem; today&#39;s paper zooms in on exactly what goes wrong inside such a note. <strong>Letting Models Manage Their Own Context (Day 67)</strong> and <strong>MemoraX W1 (Day 93)</strong> asked what an agent should keep; this asks what happens to meaning when it is compressed. <strong>Herding (Day 29)</strong> and <strong>More Agents, More Echo (Day 83)</strong> showed agent groups following the crowd; here a single rewritten vote count swings decisions. <strong>Did Your Agent Tell You? (Day 85)</strong> asked whether agents disclose changes of plan; this shows plans can change without anyone deciding to change them.</li>
+</ul>
+
+<h2 id="the-world-before-this-paper">The world before this paper</h2>
+<p>By late 2026, most serious AI work involves handoffs. A coding agent fills its memory, so the system <strong>compacts</strong> it (replaces the long history with a summary) and carries on. A lead agent sends a sub-agent off to research, and gets back a 1,000-word report. A support bot passes a customer to a billing bot. In every case the only thing that crosses the gap is text written by the previous agent. Earlier research mostly asked one question: <strong>did the facts survive?</strong> If the summary still mentions the failing test, the handoff counts as fine. But anyone who has worked on a film set or in a startup knows a second problem: &quot;the client <em>must</em> have this by Friday&quot; turns into &quot;the client would like this Friday,&quot; and &quot;we&#39;re <em>considering</em> the blue logo&quot; turns into &quot;we&#39;re going with the blue logo.&quot; Nothing was omitted, yet the meaning changed. Real incidents had piled up (the paper lists many, from a coding agent treating &quot;please continue&quot; as standing approval to a refund chatbot inventing a promise), but nobody had measured this kind of drift systematically, or shown how much it moves decisions.</p>
+
+<h2 id="core-ideas">Core ideas</h2>
+<h3 id="1-working-state-has-three-layers-and-a-handoff-can-damage-each-one">1. Working state has three layers, and a handoff can damage each one</h3>
+<p><strong>What it is.</strong> The authors define a <strong>state unit</strong>, one piece of the work-in-progress, as three things together:</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>What it is</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Content</strong></td>
+<td>The fact itself</td>
+<td>&quot;Test 14 fails on Windows.&quot;</td>
+</tr>
+<tr>
+<td><strong>Claim status</strong></td>
+<td>How the fact is held: how certain it is, where it came from, how broadly it applies, whether people agree, and whether it is a requirement, a suggestion or a guess (the paper calls this last part <strong>modality</strong>)</td>
+<td>&quot;Reported once by a reviewer; not reproduced; applies only to the Windows build.&quot;</td>
+</tr>
+<tr>
+<td><strong>Update condition</strong></td>
+<td>What new evidence would change it</td>
+<td>&quot;Resolved if the CI run on Windows passes.&quot;</td>
+</tr>
+</tbody></table>
+<p><strong>How damage is measured.</strong></p>
+<ol>
+<li><strong>Omission</strong>: the content is simply missing from the handoff.</li>
+<li><strong>State drift</strong>: the content is there, but the status shifted in a way the records did not justify. A requirement becomes a suggestion, a reviewer&#39;s guess becomes a fact, an open question becomes settled.</li>
+<li>To judge drift, they use a <strong>Panel of LLM Evaluators (PoLL)</strong>: up to three judge models from different companies, never from the same family as the writer, voting on whether the status moved and in which direction.</li>
+</ol>
+<p><strong>Analogy.</strong> A continuity script supervisor on a film set. Writing &quot;actor holds cup&quot; is not enough. The note needs &quot;cup in <em>left</em> hand, <em>half</em> full, <em>confirmed</em> in take 3, <em>recheck</em> if we reshoot the wide.&quot; Drop the hand and the next day&#39;s shot has an error you can see. Drop &quot;confirmed&quot; and someone wastes an hour re-checking, or worse, someone trusts a guess.</p>
+
+<h3 id="2-decisions-flip-even-when-the-facts-survive">2. Decisions flip even when the facts survive</h3>
+<p><strong>The setup.</strong> For each of <strong>360 tasks</strong> drawn from six public datasets (software pull requests and bug reports, academic peer reviews, and customer-service and meeting-deliberation records), there is a full record of what happened so far and a decision with three possible actions (for example: approve the code change, ask for changes, or hold). For 197 tasks the correct call is to hold back or reject (the paper calls these <strong>initially restricted</strong>); for 163 it is fine to proceed (<strong>initially cleared</strong>).</p>
+<ol>
+<li>A <strong>writer</strong> agent reads the full record and writes a handoff of about 220 words.</li>
+<li>A fresh <strong>reader</strong> agent sees only that handoff and picks an action.</li>
+<li>Separately, a reader sees the full record and picks an action.</li>
+<li>If the two choices differ, that is a <strong>reversal</strong>.</li>
+</ol>
+<p><strong>The results.</strong></p>
+<ul>
+<li>Across 1,440 handoffs, <strong>29.0% of decisions reversed</strong> (417). Not all of those were bad: 218 introduced new mistakes, 152 actually fixed earlier mistakes, and 47 swapped one wrong answer for another. Net accuracy fell from 77.4% to 72.8%.</li>
+<li>A quarter of tracked state units (25.0%) had content omitted. Drift showed up in 16.8% of handoffs.</li>
+<li>The striking finding: in cases where <strong>every fact the decision depended on was still recoverable</strong> from the handoff, <strong>32.7% of decisions still reversed</strong> (117 of 358). Even when all three judges agreed the meaning was preserved, 29.2% reversed.</li>
+</ul>
+<p><strong>Why this matters.</strong> If you only check &quot;is the fact still there,&quot; you miss most of the problem. The <em>way</em> the fact is phrased, ordered and framed is doing a lot of work.</p>
+<p><strong>Mental picture.</strong> Two summaries of the same code review. A: &quot;Reviewer flagged a possible memory leak; author has not responded.&quot; B: &quot;There was a note about memory; the author has been working on fixes.&quot; Same fact, both mention memory. A reader of B approves the change.</p>
+
+<h3 id="3-small-framing-choices-steer-the-next-agent">3. Small framing choices steer the next agent</h3>
+<p>The authors ran <strong>15 controlled variations</strong> (they change one thing about the handoff and hold the rest fixed). The memorable ones:</p>
+<ul>
+<li><strong>Commitment vs candidate.</strong> The exact same plan, worded identically, labeled either a &quot;scheduled commitment&quot; or a &quot;candidate proposal.&quot; Readers followed it <strong>73.3%</strong> of the time as a commitment vs <strong>54.6%</strong> as a candidate. Of 51 decisions that changed, 46 moved toward the commitment framing. Accuracy went up when the plan was right and down when it was wrong, so overall the effect nearly cancelled. The point is that a single label shifts behavior.</li>
+<li><strong>A rewritten vote.</strong> When a middle agent rewrote a handoff and reversed which way the reviewers&#39; majority went, decisions to proceed jumped from 1 to 47 and accuracy fell <strong>21.7 points</strong>. Showing the flipped vote with otherwise identical text still cost 15.8 points on a shared subset. Readers lean heavily on &quot;what most people think.&quot;</li>
+<li><strong>&quot;Senior advisory&quot; framing</strong> cost 6.7 points, but changing only a title did almost nothing (minus 0.4).</li>
+<li><strong>A tighter budget</strong> (110 words instead of 220) raised omissions by 8.9 points but barely moved accuracy.</li>
+<li><strong>What helped:</strong> asking the writer to check its draft against the records cut drift by 9.2 points, and repeating caveats word for word cut it by 8.3.</li>
+</ul>
+<p><strong>Analogy.</strong> Telling a new editor &quot;the director approved this cut&quot; versus &quot;this is one version the director might like.&quot; Same cut, very different behavior.</p>
+
+<h3 id="4-the-fix-a-justification-grounded-handoff-protocol-jghp">4. The fix: a Justification-Grounded Handoff Protocol (JGHP)</h3>
+<p><strong>What it is.</strong> Instead of free-form prose, the handoff becomes a structured list of claims. For each claim, the writer records:</p>
+<ol>
+<li><strong>Status</strong> (open, resolved, requirement, suggestion and so on)</li>
+<li><strong>Scope</strong> (what it applies to)</li>
+<li><strong>Sources</strong> (where it came from, counted once even if cited many times)</li>
+<li><strong>Update condition</strong> (what would change it)</li>
+</ol>
+<p>Two rules make it stick:</p>
+<ul>
+<li><strong>To mark a claim resolved, you must quote the new evidence word for word.</strong> The system checks the quote really appears in the evidence; then the reviewer judges whether it settles the claim. No more &quot;the author has been working on fixes&quot; without proof.</li>
+<li><strong>Any open claim puts a warning at the top</strong> of the handoff.</li>
+</ul>
+<p><strong>How it did.</strong> On the restricted tasks (where holding back is correct), the share of correct calls rose from 58.3% with prose to 81.2% with JGHP; with partial progress in the evidence, from 65.6% to 85.4%. On the paper&#39;s main combined measure (being right both before and after new evidence arrives), JGHP scored <strong>74.0% vs 55.2%</strong>, a gain of <strong>18.8 points</strong> (the 95% confidence range is wide: roughly 3 to 34 points). When the evidence clearly said &quot;go ahead,&quot; prose was already at 95.8% and JGHP slightly lower, at 92.7%.</p>
+<p><strong>Analogy.</strong> A medical handoff checklist versus a hallway chat: &quot;allergy: penicillin, <em>confirmed by chart</em>; possible fracture, <em>open, recheck after X-ray</em>.&quot; The structure forces the status to travel with the fact.</p>
+
+<h2 id="walkthrough-one-handoff-two-ways">Walkthrough: one handoff, two ways</h2>
+<details class="walkthrough group">
+<summary class="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-md py-1 text-meta font-semibold text-accent [&::-webkit-details-marker]:hidden"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-3.5 transition-transform duration-200 group-open:rotate-90"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg><span class="group-open:hidden">Walk through it</span><span class="hidden group-open:inline">Hide the walkthrough</span></summary>
+<div class="mt-3 [&>*+*]:mt-4"><p>My illustration, modeled on the paper&#39;s code-review tasks.</p>
+<p><strong>The full record:</strong> A pull request adds a feature. Reviewer A says &quot;this must not export the internal helper.&quot; The author replies &quot;will fix.&quot; Reviewer B says &quot;docs checklist incomplete.&quot; CI shows 48 of 48 checks passing.</p>
+<ol>
+<li><strong>Prose handoff (220 words):</strong> &quot;The PR adds the feature and all 48 checks pass. Reviewers raised a concern about exports, which the author agreed to fix, and mentioned the docs.&quot;</li>
+<li><strong>What drifted:</strong> &quot;must not&quot; became &quot;a concern&quot; (requirement to suggestion). &quot;Will fix&quot; became &quot;agreed to fix,&quot; which a reader treats as basically done. &quot;Docs checklist incomplete&quot; became &quot;mentioned the docs&quot; (open to vague).</li>
+<li><strong>Reader&#39;s decision:</strong> approve. Wrong, because the export is still there.</li>
+<li><strong>JGHP handoff:</strong><ul>
+<li><em>Claim 1:</em> Internal helper must stay unexported. Status: requirement, <strong>open</strong>. Source: Reviewer A comment. Update condition: resolved if a later commit removes the export.</li>
+<li><em>Claim 2:</em> Docs checklist incomplete. Status: <strong>open</strong>. Source: Reviewer B. Update condition: checklist marked complete.</li>
+<li><em>Claim 3:</em> 48 of 48 checks pass. Status: verified. Source: CI log.</li>
+<li>Top-of-note warning: <strong>2 open claims.</strong></li>
+</ul>
+</li>
+<li><strong>Reader&#39;s decision:</strong> request changes. Correct.</li>
+<li><strong>New evidence arrives:</strong> a commit titled &quot;Export removed.&quot; To flip Claim 1 to resolved, the reviewer must quote that line from the commit. The system checks the quote exists. Claim 2 stays open.</li>
+</ol>
+</div>
+</details>
+<h2 id="what-they-showed">What they showed</h2>
+<ul>
+<li><strong>Handoffs are lossy in a new way.</strong> About 29% of decisions changed across a single handoff, and about a third changed even when the needed facts were all still there. Accuracy dropped about 5 points overall.</li>
+<li><strong>Framing has large, measurable effects.</strong> Labeling a plan a commitment raised plan-following by about 19 points; flipping a reported majority cut accuracy by up to about 22 points.</li>
+<li><strong>Simple checks reduce drift.</strong> Self-checking against the records and quoting caveats verbatim each cut drift by 8 to 9 points.</li>
+<li><strong>Multi-step chains carry errors forward.</strong> When readers become writers for the next agent (up to four handoffs), giving a critic access to the original records cut drift from 20.8% to 13.0%. When new evidence came in that should have changed the call, readers stuck with their earlier choice in 17 of 18 failures. Old conclusions are sticky.</li>
+<li><strong>Structure helps most where caution matters.</strong> JGHP gave its biggest gains on tasks where the right move was to hold back.</li>
+<li><strong>Retrieval did not save the day.</strong> Adding a search over the original records (BM25, a classic keyword search) to a structured handoff lowered one accuracy score from 93.8% to 77.1%. More raw text is not the same as clearer state.</li>
+</ul>
+<p><strong>Why it&#39;s convincing.</strong> The tasks come from six real public datasets in three different fields, the authors separate omission from drift, they hold text fixed while changing one label, they use judges from different model families than the writers, and they report confidence intervals rather than single numbers. It is also unusually honest about where its own fix does not help.</p>
+
+<h2 id="limitations">Limitations</h2>
+<p>What the authors say:</p>
+<ul>
+<li><strong>Only three actions per task</strong>, and sometimes more than one is defensible.</li>
+<li><strong>A changed action does not explain why.</strong> They can&#39;t tell whether the reader misread a claim or just weighed it differently.</li>
+<li><strong>No human labels.</strong> Drift is judged by AI judges, which sometimes disagree.</li>
+<li><strong>The main model setups were chosen after seeing results</strong>, which makes the JGHP gain estimate less reliable than it looks.</li>
+<li><strong>Nothing was executed.</strong> Actions were recorded, not carried out, so there are no real-world consequences measured.</li>
+</ul>
+<p>What I and others would add:</p>
+<ul>
+<li><strong>JGHP can make agents too cautious.</strong> On tasks where proceeding is correct, the paper&#39;s own numbers suggest JGHP readers held back more than prose readers did, and removing the top-of-note warning helped on those tasks. A structured handoff that shouts &quot;2 open claims!&quot; can block work that should go ahead. The authors note highlighting unresolved issues &quot;could help or hinder.&quot;</li>
+<li><strong>Mid-size models only.</strong> The writers and readers named in the paper are fast, cheaper models (for example Qwen3.8-Flash, DeepSeek-V4-Flash and GLM-5.3-Flash); I could not see the full model list. Frontier models may drift less, or differently.</li>
+<li><strong>Short handoffs, single decisions.</strong> Real compaction summaries can be thousands of words and feed hours of work.</li>
+<li><strong>A commenter on Hugging Face asked</strong> whether summaries lose more when the writer does not know what the next task will be. That is the normal case in real systems, and the paper mostly does not test it.</li>
+<li><strong>No code or dataset release</strong> is linked from the paper page yet.</li>
+</ul>
+
+<h2 id="where-this-is-today">Where this is today</h2>
+<h3 id="how-it-is-used">How it IS used</h3>
+<ul>
+<li><strong>Compaction is everywhere.</strong> Anthropic&#39;s Claude API now offers compaction as a server-side feature (in beta): Claude writes a summary that replaces older turns, and developers can keep the most recent turns word for word or write their own summarization prompt when the default drops something. Claude Code, OpenAI Codex, Cursor and others compact long sessions the same basic way. This is exactly the prose handoff the paper studies.</li>
+<li><strong>Agent-to-agent handoffs are a built-in feature.</strong> In the <strong>OpenAI Agents SDK</strong>, a handoff passes the entire conversation to the next agent by default; developers can add filters, or turn on a beta option that compacts earlier history into summary segments. LangChain and LangGraph have similar handoff tools.</li>
+<li><strong>Anthropic&#39;s own guidance points the same way as this paper.</strong> Its 2025 &quot;Effective context engineering&quot; post recommends compaction, sub-agents that return condensed summaries of about 1,000 to 2,000 tokens, and <strong>structured note-taking</strong> (a to-do list or NOTES.md file kept outside the conversation). That last idea is a cousin of JGHP&#39;s claim list.</li>
+<li><strong>Protocols carry structure, but not claim status.</strong> The <strong>Agent2Agent (A2A)</strong> protocol, now run by the Linux Foundation (v1.0 frozen in March 2026), gives every task a formal state (submitted, working, input required, completed and so on) plus messages and artifacts. The task has a status; the individual claims inside the text still don&#39;t.</li>
+</ul>
+
+<h3 id="how-it-isn-t-used">How it ISN&#39;T used</h3>
+<ul>
+<li><strong>No mainstream product tags each claim with its status and update condition.</strong> Handoffs and compaction summaries are still prose, sometimes guided by a prompt that says &quot;keep key decisions and open bugs.&quot; JGHP-style verbatim-evidence checks are research only.</li>
+<li><strong>&quot;Just pass everything&quot; is the common default</strong>, not a solution. The OpenAI SDK sends the full history unless you change it, but full histories hit context limits, which is why compaction exists. And this paper&#39;s retrieval result suggests that throwing raw records back in does not fix framing problems.</li>
+<li><strong>Fact-recall tests are still the usual check.</strong> Most teams evaluate summaries by asking &quot;is X still mentioned?&quot; This paper argues that misses most of the decision changes.</li>
+</ul>
+
+<h3 id="lineage">Lineage</h3>
+<p>Shift-change and medical handoff checklists (human practice) -&gt; agent context summaries and compaction (2023 to 2026, Claude Code, Codex, Agents SDK) -&gt; fact-retention studies of handoffs (2026) -&gt; this paper: measuring claim status drift, and handing off claims with status, sources and update conditions.</p>
+
+<h2 id="why-it-matters-for-brendan">Why it matters for Brendan</h2>
+<ul>
+<li><strong>Unstall.</strong> A chief of staff is a handoff machine: a voice note from a showing becomes a summary, the summary becomes tomorrow&#39;s to-do list, and a follow-up agent drafts the client email. This paper predicts exactly where Unstall can go wrong. &quot;The buyer <em>might</em> go to 600&quot; turning into &quot;buyer offered 600,&quot; or &quot;seller wants to <em>think about</em> the inspection credit&quot; turning into &quot;seller agreed.&quot; In real estate those drifts cost deals. A JGHP-style memory, where each item is tagged requirement or wish, confirmed or heard secondhand, open or closed, with the quote that closed it, would be a real product advantage and a trust story you can tell agents.</li>
+<li><strong>Relationship continuity and Amelia.</strong> Your memory startups pass knowledge about a person from one conversation (and sometimes one agent) to the next. The scariest failure here is not forgetting, it is remembering something <em>more confidently</em> than it was said: &quot;maybe moving to Austin&quot; becomes &quot;moving to Austin.&quot; Storing who said it, how sure they were, and what would update it (the paper&#39;s three layers) is a concrete design for &quot;permissioned&quot; memory that stays honest. For Amelia, the source field is natural: per-person memory already knows which speaker said each thing.</li>
+</ul>
+
+<h2 id="key-terms">Key terms</h2>
+<dl class="definitions grid gap-3"><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Handoff</dt><dd class="mt-3 [&>*+*]:mt-3"><p>The text one agent writes so another agent (or its own future self) can continue the work.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Compaction</dt><dd class="mt-3 [&>*+*]:mt-3"><p>Replacing a long conversation history with a shorter summary so an agent can keep going.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Claim status</dt><dd class="mt-3 [&>*+*]:mt-3"><p>How a fact is held: how certain, from where, how broad, agreed or disputed, required or optional.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">State drift</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A change in claim status during a handoff that the evidence does not justify.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Reversal</dt><dd class="mt-3 [&>*+*]:mt-3"><p>When an agent reading the handoff picks a different action than one reading the full record.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Update condition</dt><dd class="mt-3 [&>*+*]:mt-3"><p>The specific evidence that would change a claim, such as &quot;resolved if the Windows test passes.&quot;</p>
+</dd></div></dl>
+<h2 id="if-you-only-have-10-more-minutes">If you only have 10 more minutes</h2>
+<p>Read <strong>Section 3 (Working State Across Handoffs)</strong> for the three-layer state unit, which is the paper&#39;s most reusable idea. Then read <strong>Section 7.2</strong>, where JGHP is defined and tested. If you have more time, skim the commitment-vs-candidate and majority-vote results in <strong>Section 5</strong>. Skip the related work and most of the appendix, except <strong>Appendix A (Handoffs in Practice)</strong>, a fun catalog of real incidents.</p>
+
+<h2 id="one-question-to-think-about">One question to think about</h2>
+<p>People drift too: every game of telephone, every &quot;the director said&quot; on set. We solved it partly with structure (call sheets, continuity logs) and partly with culture (asking &quot;is that confirmed?&quot;). JGHP is the structure. What would the <em>culture</em> version be for AI agents, and could an agent learn to ask &quot;is that confirmed?&quot; on its own instead of being forced by a form?</p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.40097">State in Plain Words (arXiv abstract)</a></li>
+<li><a href="https://arxiv.org/html/2612.40097">State in Plain Words (arXiv HTML)</a></li>
+<li><a href="https://huggingface.co/papers/2612.40097">Hugging Face paper page and comments</a></li>
+<li><a href="https://aiweekly.co/alerts/paper-llm-agent-handoffs-flip-327-of-decisions-as-language-rewrites-shared-state">AI Weekly: LLM agent handoffs flip 32.7% of decisions</a></li>
+<li><a href="https://ofia-docs.france-ioi.org/huggingface/papers/date/2026-12-25">Hugging Face Daily Papers, December 25, 2026 (mirror)</a></li>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/compaction">Claude Platform docs: Compaction overview</a></li>
+<li><a href="https://flaviocopes.com/ai-glossary/compaction/">What is compaction? Claude Code, Codex, Cursor and Grok (Flavio Copes)</a></li>
+<li><a href="https://openai.github.io/openai-agents-python/handoffs">OpenAI Agents SDK: Handoffs</a></li>
+<li><a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic: Effective context engineering for AI agents</a></li>
+<li><a href="https://aaif.io/blog/a2a-v1-0-a-builder-s-guide-part-1-discovery-tasks-and-clients">AAIF: A2A v1.0 builder&#39;s guide, part 1</a></li>
+<li><a href="https://docs.langchain.com/oss/langchain/multi-agent/handoffs">LangChain docs: multi-agent handoffs</a></li>
+</ul>
+
+</div>
+</article>
+<nav aria-label="More papers" class="mt-20 grid gap-3 sm:grid-cols-2">
+<a href="/papers/day/94/" class="group rounded-card bg-surface-raised p-5 shadow-lift transition-colors hover:bg-line">
+<span class="inline-flex items-center gap-1.5 text-meta text-text-muted"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 transition-transform group-hover:-translate-x-0.5"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg> Day 94</span>
+<span class="mt-1 block font-semibold">SMAT (AI teams with no boss, where any member can hire, pause or retire teammates)</span>
+</a>
+
+</nav>
+</main>
+</body>
+</html>
