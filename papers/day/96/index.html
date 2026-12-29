@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en" class="antialiased">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1117">
+<title>Day 96: Memory as Program: Should Agents Run Their Experience Instead of Rereading It?</title>
+<meta name="description" content="Instead of pasting an AI agent&#39;s past experience into its prompt and hoping it takes the hint, MemAP turns that experience into small programs that block actions which failed before and score the rest by how well similar actions worked, which more than doubles the success of note-style memory on a hard web-browsing benchmark while using fewer tokens per solved task.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/papers/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/papers/assets/papers.css">
+</head>
+<body class="min-h-dvh bg-surface font-sans text-text">
+<main class="mx-auto max-w-5xl px-4 pb-24 pt-8 sm:px-8">
+<a href="/papers/" class="inline-flex items-center gap-2 rounded-md py-2 text-meta font-semibold text-text-muted transition-colors hover:text-text">
+<span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span>All papers
+</a>
+<div class="mt-4">
+<div class="relative aspect-[16/10] overflow-hidden rounded-card bg-surface-sunken shadow-lift sm:aspect-[3/1]">
+  <div aria-hidden="true" class="grid-paper absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_85%)]"></div>
+  <div class="absolute inset-x-0 top-[50%] sm:top-[56%]">
+    <span class="absolute h-px bg-text-muted/35" style="left:7%;width:18.02%"></span><span class="absolute h-px bg-text-muted/35" style="left:26.82%;width:66.18%"></span>
+    <span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:7%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:18.35%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:34.3%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:38.5%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:42.69%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:46.88%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:55.27%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:59.46%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:67.84%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:72.04%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:76.23%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:80.42%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:93%"></span>
+    <span class="absolute -translate-x-1/2 -translate-y-1/2 scale-[2.25]" style="left:93%"><span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span></span>
+    <span class="absolute bottom-5 text-title tabular-nums -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-2" style="left:7%">1950</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-1/2" style="left:25.92%">2010</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+  </div>
+  
+</div>
+</div>
+<article class="mx-auto mt-10 max-w-[68ch]">
+<h1 class="text-title">Memory as Program: Should Agents Run Their Experience Instead of Rereading It?</h1>
+<dl class="mt-6 grid grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-4"><div><dt class="text-meta text-text-muted">Day</dt><dd class="text-meta font-semibold">96</dd></div><div><dt class="text-meta text-text-muted">Authors</dt><dd class="text-meta font-semibold">Tianyi Tang, Yuyang Li, Jie-Jing Shao, Haiyan Yin (A*STAR, Singapore; National University of Singapore)</dd></div><div><dt class="text-meta text-text-muted">Year</dt><dd class="text-meta font-semibold">2026</dd></div><div><dt class="text-meta text-text-muted">Track</dt><dd class="text-meta font-semibold">Frontier</dd></div></dl>
+<a href="https://arxiv.org/abs/2612.38570" class="mt-8 inline-flex items-center gap-2 rounded-lg bg-surface-raised px-4 py-2.5 font-semibold shadow-lift transition-colors hover:bg-line">
+<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 text-accent"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg>Read the paper
+</a>
+<p class="mt-10 text-lead text-accent">Instead of pasting an AI agent&#39;s past experience into its prompt and hoping it takes the hint, MemAP turns that experience into small programs that block actions which failed before and score the rest by how well similar actions worked, which more than doubles the success of note-style memory on a hard web-browsing benchmark while using fewer tokens per solved task.</p>
+<div class="notes mt-10">
+<h2 id="tl-dr">TL;DR</h2>
+<p>Memory that an AI only <em>reads</em> is advice it can ignore; memory that an AI <em>runs</em> as code becomes a rule it has to follow, and on web tasks that switch turned a 23% agent into a 58% one using the exact same experience.</p>
+
+<h2 id="what-it-builds-on">What it builds on</h2>
+<ul>
+<li><strong>DQN (Day 6)</strong>: the idea of an <strong>action value</strong> (a number estimating how good an action is, learned from rewards) and the balance between <strong>exploiting</strong> what worked and <strong>exploring</strong> what has not been tried. MemAP brings both back, without any neural network training.</li>
+<li><strong>ReAct (Day 18)</strong>: the agent underneath is a ReAct-style agent that reasons, then clicks or types on a web page.</li>
+<li><strong>RAG (Day 14)</strong>: retrieval is half the system. The difference is what happens after retrieval: RAG pastes what it finds into the prompt; MemAP feeds it into code.</li>
+<li><strong>GPT-3 (Day 11)</strong> and <strong>InstructGPT (Day 16)</strong>: GPT-4o and GPT-5 propose the candidate actions and do the bookkeeping.</li>
+<li>On this site&#39;s frontier days: <strong>MemoryTax (Day 28)</strong> asked whether agent memory is worth its cost; this paper reports the lowest tokens per solved task of anything it compared. <strong>The Memory Trap (Day 47)</strong> showed a harmless note can be overgeneralized into skipping safety checks; MemAP&#39;s rules only fire in a precisely matching situation, which is one answer to that problem. <strong>Leto (Day 62)</strong> judged memories by whether they help later; MemAP literally scores past actions by their outcomes. <strong>MAPE (Day 51)</strong> let an AI invent memory systems as code. <strong>Freehand (Day 70)</strong> argued the best harness makes the fewest decisions in code; today&#39;s paper argues the opposite for one specific job.</li>
+</ul>
+
+<h2 id="the-world-before-this-paper">The world before this paper</h2>
+<p>By late 2026, almost every AI memory system works the same way at the last step. Whether it stores facts (Mem0), linked notes (A-MEM), reusable workflows (Agent Workflow Memory) or skills, it eventually <strong>pastes text into the prompt</strong> and lets the model decide what to do with it. The authors call this memory as <strong>context</strong>. It works for facts like &quot;the user is vegetarian.&quot; It works badly for lessons like &quot;last time you clicked Export on this report page before choosing a date range, the task failed.&quot; The model reads that, and then, quite often, does the same thing again, especially when its own instinct points the other way. The note is advice, not a rule. Meanwhile, decades of older AI research (classical planners that check preconditions, &quot;shields&quot; that block unsafe actions in robots, &quot;episodic control&quot; that values actions by remembered outcomes) knew how to make experience binding. Nobody had cleanly combined those tools into the memory of a modern LLM agent, built from the agent&#39;s own experience with no hand-written rules and no training.</p>
+
+<h2 id="core-ideas">Core ideas</h2>
+<h3 id="1-memory-as-control-not-context">1. Memory as control, not context</h3>
+<p><strong>What it is.</strong> The paper&#39;s central claim is a change of role. In a normal system, memory is something the model <strong>reads</strong>. In MemAP (Memory as Program), memory is the <strong>settings of a small fixed program</strong> that sits between the model and the world. The model still proposes what to do. The program decides which proposals are allowed and which one wins.</p>
+<p><strong>How it works, step by step.</strong></p>
+<ol>
+<li>Every step the agent takes is saved as a <strong>record</strong> with four parts: the situation it was in (the <strong>decision context</strong>), the action it took, how well it turned out (the <strong>return</strong>, a score from success to failure), and an <strong>admissibility label</strong> (a yes or no tag meaning &quot;this action is allowed here&quot; or &quot;this action is known to be wrong here&quot;).</li>
+<li>At each new step, the language model proposes five candidate actions in one call.</li>
+<li>A set of fixed functions (the paper calls them programs) look up relevant records, delete any forbidden candidates, score the survivors, and pick one.</li>
+<li>The language model never has to &quot;remember to remember.&quot; The past acts on the decision directly.</li>
+</ol>
+<p><strong>Analogy.</strong> Think of a film production after a bad shoot day. The context approach is writing &quot;remember, the generator at Location B fails in the heat&quot; in the crew newsletter. The program approach is putting a rule in the scheduling software: you literally cannot book Location B after noon in July without a backup generator. Same lesson, but one is advice and one is enforced.</p>
+<p><strong>Why it matters.</strong> The cleanest experiment in the paper (Core idea 4 and &quot;What they showed&quot;) gives the model the exact same experience both ways. Read as text: 22.7% success. Run as code: 57.9%.</p>
+
+<h3 id="2-a-programmable-view-of-experience-turning-web-pages-into-typed-structures">2. A &quot;programmable&quot; view of experience: turning web pages into typed structures</h3>
+<p><strong>What it is.</strong> Code can&#39;t reason about vague prose, so MemAP first translates each situation into a structured form the programs can compare. This is the <strong>programmable symbolic interface</strong>.</p>
+<p><strong>How it works.</strong></p>
+<ol>
+<li>A <strong>parser</strong> (an LLM call that converts text into structured data) turns the current page and task into <strong>entities</strong> with <strong>types</strong> and <strong>predicates</strong> (conditions). For example, the task &quot;top-selling brand in Q1 2022&quot; becomes: an entity of type <em>product</em>, with a predicate on <em>time</em> using <em>equals</em>.</li>
+<li>A target button is described by what it is and where it sits (its accessible name, like &quot;Show Report,&quot; its role, its parent group and neighbors), not by the page&#39;s internal ID number. That is what lets a lesson from one page apply to a similar page.</li>
+<li>MemAP keeps a <strong>transferability graph</strong>: a table of weights saying how well experience with one kind of situation carries over to another. In the paper&#39;s case study, experience with <em>orders filtered by a date range</em> transfers to <em>products filtered by an exact date</em> with a weight of 1.0 (fully), while some other pairs score near 0.07 (barely).</li>
+<li>These weights start at fixed defaults and are adjusted from feedback over time.</li>
+</ol>
+<p><strong>Analogy.</strong> A good assistant director doesn&#39;t remember &quot;on Tuesday, Sam broke the light in Room 3.&quot; They remember &quot;tall stands, narrow doorways, inexperienced grips: watch out.&quot; They&#39;ve abstracted the situation into types, so it applies to new rooms and new crews. The transferability graph is a running estimate of which abstractions actually carry over.</p>
+<p><strong>Mental picture.</strong> Two pages: a &quot;Bestsellers report&quot; and an &quot;Orders report.&quot; Both have a Period dropdown, From and To date boxes and a Show Report button. As raw HTML they look different. As typed structures they look nearly identical, so a lesson learned on one applies to the other.</p>
+
+<h3 id="3-four-small-programs-retrieve-block-score-explore">3. Four small programs: retrieve, block, score, explore</h3>
+<p>This is the heart of the system. Every step runs the same four functions in order.</p>
+<p><strong>a. Retrieval program.</strong> Find past records whose situation is transferable enough to the current one: their transferability score must clear a threshold (a minimum cutoff the system learns). Irrelevant memories never enter.</p>
+<p><strong>b. Constraint program (the gate).</strong> For each candidate action, check whether any record says that exact action is <strong>inadmissible</strong> in an <strong>identical</strong> symbolic situation. If so, the candidate is deleted. If every candidate gets deleted, the model is asked for fresh proposals. Importantly, the gate is narrow: a failure on one kind of page does not ban the action everywhere. (A blunt version that blocks every previously failed action on the same page reached only 18.2%, versus 57.9% for the full system.)</p>
+<p><strong>c. Value program.</strong> For each surviving candidate, average the returns of similar past actions, weighted by how transferable each memory is. This gives a score: &quot;actions like this, in situations like this, usually worked about this well.&quot;</p>
+<p><strong>d. Novelty program and the choice.</strong> If the best value clears a second threshold (enough evidence to trust it), pick that action: <strong>exploit</strong>. If no candidate has enough evidence, pick the one <em>least</em> covered by past experience: <strong>explore</strong>. Untried options get a chance instead of the agent dithering.</p>
+<p><strong>Worked example (from the paper&#39;s case study).</strong> Task: &quot;What is the top-1 best-selling brand in Quarter 1 2022?&quot; The agent is on the Bestsellers report settings page. The model proposes five actions, and the value program scores them:</p>
+<table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th>Value score</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Choose &quot;Year&quot; in the Period dropdown</td>
+<td>0.571</td>
+</tr>
+<tr>
+<td>Click the &quot;Order Qty&quot; column header</td>
+<td>0.485</td>
+</tr>
+<tr>
+<td>Click &quot;Export&quot;</td>
+<td>0.385</td>
+</tr>
+<tr>
+<td>Click &quot;Show Report&quot;</td>
+<td>0.381</td>
+</tr>
+<tr>
+<td>Click the &quot;From&quot; date box</td>
+<td>0.379</td>
+</tr>
+</tbody></table>
+<p>The top score clears the threshold, so MemAP exploits and sets the period first. Past experience has taught it that configuring the report before pressing Show Report or Export is what works.</p>
+<p><strong>Analogy.</strong> A seasoned casting director with a mental rolodex. Retrieval: &quot;who have I seen in roles like this?&quot; Gate: &quot;never cast someone who walked off a set like this one.&quot; Value: &quot;how did people like this do in parts like this?&quot; Explore: &quot;when I have no track record to go on, see someone new.&quot;</p>
+
+<h3 id="4-learning-how-to-use-experience-while-the-code-stays-fixed">4. Learning how to use experience, while the code stays fixed</h3>
+<p><strong>What it is.</strong> After each task, a <strong>reflection agent</strong> (another LLM call that reviews what happened) updates the <strong>program state</strong>: the records, their returns and labels, the transferability weights and the two thresholds. The four functions themselves never change. What changes is the settings they run on.</p>
+<p><strong>How it works.</strong></p>
+<ol>
+<li>The reflection agent looks at the whole trajectory and the outcome.</li>
+<li>It assigns or revises returns and admissibility labels for the steps.</li>
+<li>It adjusts the transferability weights it used and tunes the thresholds (how similar is &quot;similar enough,&quot; how much evidence is &quot;enough&quot;).</li>
+<li>It also reviews every action the gate blocked, alongside the record that blocked it, and fixes records that contradict what was actually observed. So a rule is binding in the moment but can be overturned later.</li>
+</ol>
+<p><strong>Why this matters.</strong> Hard gates are dangerous if a memory is wrong: a bad record can block the right action forever. The authors tested this directly by poisoning the memory, flipping the labels on the correct action at 86 critical decisions so the agent believed the right move was forbidden. Success crashed to 23.3%. With reflection, it recovered to 88.3% within three rounds; without reflection, it stayed at 6.7%. Because every block points to the record that caused it, errors can be traced and fixed.</p>
+<p><strong>Analogy.</strong> A studio&#39;s rulebook is printed once, but the specific blacklists, budgets and approval limits inside it are updated after every production wrap meeting.</p>
+
+<h2 id="walkthrough-one-decision-two-ways">Walkthrough: one decision, two ways</h2>
+<details class="walkthrough group">
+<summary class="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-md py-1 text-meta font-semibold text-accent [&::-webkit-details-marker]:hidden"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-3.5 transition-transform duration-200 group-open:rotate-90"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg><span class="group-open:hidden">Walk through it</span><span class="hidden group-open:inline">Hide the walkthrough</span></summary>
+<div class="mt-3 [&>*+*]:mt-4"><p>My illustration, built from the paper&#39;s mechanics.</p>
+<ol>
+<li><strong>The situation.</strong> An agent is on a store&#39;s admin panel and must cancel an order. Last week, on a similar page, it clicked &quot;Delete&quot; instead of &quot;Cancel,&quot; and the task failed.</li>
+<li><strong>Memory as context.</strong> The prompt now includes: &quot;Previous attempt: clicking Delete on the order page failed; Cancel was correct.&quot; The model reads this, but &quot;Delete&quot; is big and red and looks right, so in some fraction of runs it clicks it anyway. In the paper&#39;s repeated-error test, note-style memory still repeated a recorded failure 10.6% of the time overall, and 30.6% of the time when the model&#39;s own instinct favored the bad action.</li>
+<li><strong>Memory as program.</strong> The model proposes five actions, including &quot;click Delete.&quot; The gate finds a record: same symbolic context (order page, cancel task), action Delete, label inadmissible. Delete is removed before the choice is made. Of the remaining candidates, &quot;click Cancel&quot; has the highest value from past returns, so it is chosen. In the same test, MemAP repeated a recorded failure 0.3% of the time overall, and 1.2% when the model&#39;s instinct fought it.</li>
+<li><strong>After the task.</strong> The reflection agent confirms the record was right, and nudges the transferability weights so this lesson also applies to, say, &quot;cancel a subscription.&quot;</li>
+</ol>
+</div>
+</details>
+<h2 id="what-they-showed">What they showed</h2>
+<p><strong>The main benchmark.</strong> WebArena: 812 realistic web tasks across a shopping site, a store admin panel, a Reddit clone, GitLab, a map service, and cross-site tasks. Success is checked automatically by looking at the final state of the website.</p>
+<table>
+<thead>
+<tr>
+<th>System (GPT-4o unless noted)</th>
+<th>Kind</th>
+<th>WebArena success</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ReAct baseline</td>
+<td>no memory</td>
+<td>12.3%</td>
+</tr>
+<tr>
+<td>A-MEM</td>
+<td>note-style memory</td>
+<td>27.7%</td>
+</tr>
+<tr>
+<td>ASI</td>
+<td>skill library</td>
+<td>29.4%</td>
+</tr>
+<tr>
+<td>AWM</td>
+<td>reusable workflows</td>
+<td>35.5%</td>
+</tr>
+<tr>
+<td>WebOperator</td>
+<td>tree search, no long-term memory</td>
+<td>54.6%</td>
+</tr>
+<tr>
+<td>NesyProAct</td>
+<td>symbolic checks on actions</td>
+<td>58.2%</td>
+</tr>
+<tr>
+<td>WALT (GPT-5)</td>
+<td>multi-agent</td>
+<td>50.1%</td>
+</tr>
+<tr>
+<td><strong>MemAP</strong></td>
+<td>memory as program</td>
+<td><strong>61.9%</strong></td>
+</tr>
+<tr>
+<td><strong>MemAP (GPT-5)</strong></td>
+<td>memory as program</td>
+<td><strong>68.7%</strong></td>
+</tr>
+</tbody></table>
+<ul>
+<li>The gap to text-based memory is huge: 26 to 34 percentage points over A-MEM, ASI and AWM. The closest rival, NesyProAct, also checks rules on candidate actions, and MemAP beats it in five of six domains (NesyProAct wins on the Reddit clone, 85.8% vs 77.4%). MemAP&#39;s biggest leads are on the admin panel and cross-site tasks, where lessons have to carry across pages.</li>
+<li><strong>Upgrading the model helps.</strong> Swapping GPT-4o for GPT-5 adds 6.8 points, spread across every domain.</li>
+</ul>
+<p><strong>Does retrieval survive a growing memory?</strong> They hid one useful memory among more and more irrelevant ones, from 59 records to 2,325, and measured <strong>Hit@5</strong> (how often the useful memory shows up in the top five results). MemAP lost 14 points; standard embedding search lost 29 and A-MEM lost 35. At the largest size, MemAP found the right memory twice as often as A-MEM.</p>
+<p><strong>Does it transfer to real websites it has never seen?</strong> Memory built only on the benchmark&#39;s fake shopping site was used, unchanged, on live Amazon and Target (simple no-login search and filter tasks).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Amazon (39 tasks)</th>
+<th>Target (36 tasks)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>No memory</td>
+<td>5.1%</td>
+<td>13.9%</td>
+</tr>
+<tr>
+<td>A-MEM</td>
+<td>15.4%</td>
+<td>11.1%</td>
+</tr>
+<tr>
+<td>NesyProAct</td>
+<td>12.8%</td>
+<td>13.9%</td>
+</tr>
+<tr>
+<td><strong>MemAP</strong></td>
+<td><strong>25.6%</strong></td>
+<td><strong>19.4%</strong></td>
+</tr>
+</tbody></table>
+<p>Notice that A-MEM actually did <em>worse</em> than no memory on Target: having old experience isn&#39;t automatically helpful. MemAP also finished successful tasks in fewer steps. On 300 open-ended tasks on live websites (Online-Mind2Web), starting from empty memory, MemAP reached 32.3% vs 27.0% for NesyProAct and 16.0% for ASI.</p>
+<p><strong>The ablations: which parts matter?</strong> On WebArena-Lite (a smaller, cleaned-up subset of WebArena):</p>
+<table>
+<thead>
+<tr>
+<th>Variant</th>
+<th>Success</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Full MemAP</td>
+<td>57.9%</td>
+</tr>
+<tr>
+<td>Swap structured retrieval for ordinary embedding search</td>
+<td>31.8%</td>
+</tr>
+<tr>
+<td>Remove the gate</td>
+<td>34.5%</td>
+</tr>
+<tr>
+<td>Remove scoring</td>
+<td>40.9%</td>
+</tr>
+<tr>
+<td>Freeze the program state (no learning from feedback)</td>
+<td>33.5%</td>
+</tr>
+<tr>
+<td>Same experience, pasted into the prompt (&quot;memory as context&quot;)</td>
+<td>22.7%</td>
+</tr>
+<tr>
+<td>No memory</td>
+<td>11.5%</td>
+</tr>
+</tbody></table>
+<p>The most convincing test: they handed the model <em>exactly</em> the structured information the programs use (which actions are forbidden, what the scores are) and told it to apply them itself. That got 29.1%. Running only the gate as code jumped to 50.3%. Even when explicitly told an action was forbidden, the model still took it in up to 6.3% of the relevant decisions. That&#39;s the paper&#39;s thesis in one number.</p>
+<p><strong>Cost.</strong> MemAP makes about 12 LLM calls per task (more than a plain ReAct agent&#39;s 8, fewer than NesyProAct&#39;s 20) and takes about 33 seconds per task. Because it succeeds far more often, it uses the <strong>fewest tokens per solved task</strong> of anything compared: 125,000, versus 218,500 for A-MEM and 472,000 for plain ReAct. Swapping the parser and reflection models for the much cheaper GPT-4o-mini still gave 45.5%.</p>
+<p><strong>Why it&#39;s convincing.</strong> The memory-as-context comparison holds everything else fixed: same model, same actions, same experience. Only <em>how</em> memory reaches the decision changes, and the result more than doubles.</p>
+
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li><strong>Web only.</strong> Everything is tested on websites, where pages have a clean structure (buttons with names, groups, neighbors) that is easy to parse into types. The authors say extending the symbolic interface to other environments is open. Messy settings like a live conversation or a robot&#39;s camera feed are much harder to type cleanly.</li>
+<li><strong>Wrong rules bite until fixed.</strong> The authors acknowledge that an incorrect record can block a valid action until reflection revises it. The poisoning study shows recovery takes a few rounds, and that without reflection the damage is severe (6.7%).</li>
+<li><strong>Apples and oranges in the big table.</strong> Only A-MEM and ASI were rerun by the authors under their own setup. Most other baseline numbers are copied from those papers&#39; own reports, with different prompts and settings. The ablations are cleaner evidence than the leaderboard-style table.</li>
+<li><strong>Not the top of the public leaderboard.</strong> Independent WebArena leaderboards list systems at around 71% to 74% (for example WebTactix and OpAgent), above MemAP&#39;s 68.7% with GPT-5. Settings differ, so it&#39;s not a direct comparison, but &quot;best among memory methods&quot; is the accurate claim, not &quot;best web agent.&quot;</li>
+<li><strong>Small live-site tests.</strong> The Amazon and Target results are 39 and 36 tasks, absolute success is still low (19% to 26%), and tasks were limited to search and navigation with no logins or purchases.</li>
+<li><strong>The code isn&#39;t fully out.</strong> The submitter&#39;s comment on Hugging Face says the GitHub repository currently has only the framework skeleton, so nobody has independently reproduced the numbers yet. A reproducibility tracker (OpenTrain) marks the benchmark evidence as not yet verified.</li>
+<li><strong>Who writes the labels?</strong> Returns and admissibility labels are assigned by an LLM reflection agent, not by ground truth. That&#39;s flexible but means the system is only as good as that judge, and the poisoning study shows what happens when it&#39;s wrong.</li>
+</ul>
+
+<h2 id="where-this-is-today">Where this is today</h2>
+<h3 id="how-it-is-used">How it IS used</h3>
+<ul>
+<li><strong>Almost all production memory is still &quot;memory as context,&quot; the approach this paper argues against.</strong> <strong>Mem0</strong>, which raised $24M in 2025, reports hundreds of millions of API calls and is the exclusive memory provider for AWS&#39;s Agent SDK, stores and retrieves memories and hands them to the model. <strong>A-MEM</strong>, the main baseline here, was a NeurIPS 2025 paper and is widely copied in open-source agents.</li>
+<li><strong>Agent Skills sit in between.</strong> Anthropic&#39;s Agent Skills standard, donated to the Linux Foundation&#39;s Agentic AI Foundation in October 2026 and adopted by more than 70 platforms including ChatGPT, Cursor, GitHub Copilot and VS Code, is the main way products give agents procedural know-how. The instructions in a skill are text that loads into context (advisory, in this paper&#39;s terms), but a skill can bundle scripts that the agent runs as code without reading them, which Anthropic describes as &quot;consistent and repeatable.&quot; That is a coarse, human-written version of the same intuition: when something must happen reliably, run it, don&#39;t just describe it.</li>
+<li><strong>The individual ingredients are old and widely used.</strong> Precondition checks (from the 1971 STRIPS planner), &quot;shields&quot; that block unsafe actions in reinforcement learning, case-based reasoning and count-based exploration all appear in robotics and game AI. The authors are explicit that they claim none of these alone; the contribution is combining them as the memory of an LLM agent, built from its own experience with no training.</li>
+<li><strong>Guardrails in products are the closest commercial cousin.</strong> Many agent platforms let developers add hard rules (block this tool, require approval for that action). Those rules are written by people, not learned from the agent&#39;s own failures. I couldn&#39;t find a shipping product that learns its gates from experience the way MemAP does.</li>
+</ul>
+
+<h3 id="how-it-isn-t-used">How it ISN&#39;T used</h3>
+<ul>
+<li><strong>No mainstream assistant runs its memory as learned gates and scores yet.</strong> This is a December 2026 research result with a skeleton code release. ChatGPT, Claude and Gemini memory features, as far as I can tell from public descriptions, all work by putting retrieved information into the model&#39;s context.</li>
+<li><strong>Pure prompting of lessons is what&#39;s being challenged.</strong> &quot;Reflection&quot; systems that write lessons in plain English for the next attempt (a popular 2023 to 2025 pattern) belong to the same &quot;memory as context&quot; family as the paper&#39;s own context-only variant, which scored 22.7% here. (Those specific systems weren&#39;t all tested in this paper.)</li>
+<li><strong>The opposite philosophy is also alive.</strong> Some recent work (like Freehand, Day 70) argues that as models improve, harnesses should make fewer decisions in code and trust the model more. MemAP is a strong data point for the other side, at least for repeated, structured tasks like web navigation, and the two views may simply apply to different kinds of work.</li>
+</ul>
+
+<h3 id="lineage">Lineage</h3>
+<p>Classical planning and safety shields (1970s to 2018) + episodic control and exploration bonuses from reinforcement learning (DQN era, 2015 to 2016) -&gt; LLM agent memory pasted into prompts (Reflexion, A-MEM, Mem0, workflow memory, 2023 to 2026) -&gt; skills that bundle runnable scripts (Agent Skills, 2025 to 2026) -&gt; this paper: the agent&#39;s own experience compiled into gates and scores that bind every decision.</p>
+
+<h2 id="why-it-matters-for-brendan">Why it matters for Brendan</h2>
+<ul>
+<li><strong>Arbor.</strong> In a marketplace where AI agents bid and negotiate for people, the most important memories are hard constraints: &quot;never pay more than X,&quot; &quot;this seller failed to deliver twice,&quot; &quot;don&#39;t bid on behalf of this user without approval above $500.&quot; Putting those in a prompt means the agent <em>usually</em> honors them; this paper measured exactly that kind of gap (the model broke an explicit &quot;forbidden&quot; up to 6.3% of the time). MemAP&#39;s design maps neatly onto an auction: a <strong>gate</strong> for things a bidder must never do, a <strong>value score</strong> from similar past deals&#39; outcomes (a reputation signal built from returns), and an <strong>explore</strong> rule for trying new sellers when there&#39;s no track record. And because every block points to the record behind it, you get an audit trail, which matters a lot when money moves.</li>
+<li><strong>Permissioned relationship memory, Unstall and Amelia.</strong> &quot;Permissioned&quot; is a promise you can only keep in code. If a user says &quot;don&#39;t bring up my divorce with my clients,&quot; a memory-as-context system is hoping the model complies. A memory-as-program system can make that a gate: in matching contexts, actions that would surface that memory simply aren&#39;t allowed, and every refusal is traceable to the permission that caused it. For Unstall, recorded failures (&quot;this lender never responds to email, call instead,&quot; &quot;this client hates texts after 8 p.m.&quot;) are exactly the lessons that should bind future actions rather than sit in notes. One caution from the limitations: you&#39;d want a reflection or review step so a wrong rule doesn&#39;t silently block the right action forever.</li>
+</ul>
+
+<h2 id="key-terms">Key terms</h2>
+<dl class="definitions grid gap-3"><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Memory as context</dt><dd class="mt-3 [&>*+*]:mt-3"><p>Past experience pasted into the prompt for the model to interpret, so it is advisory.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Memory as program</dt><dd class="mt-3 [&>*+*]:mt-3"><p>Past experience used as the settings of fixed code that filters and scores the model&#39;s proposed actions, so it is binding.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Admissibility</dt><dd class="mt-3 [&>*+*]:mt-3"><p>Whether an action is allowed in a given situation; MemAP blocks actions labeled inadmissible in an identical situation.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Return</dt><dd class="mt-3 [&>*+*]:mt-3"><p>The recorded score of how well an action turned out, used to estimate the value of similar actions later.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Transferability graph</dt><dd class="mt-3 [&>*+*]:mt-3"><p>Learned weights saying how well experience from one kind of situation applies to another.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Exploit vs explore</dt><dd class="mt-3 [&>*+*]:mt-3"><p>Take the best-proven option when the evidence is strong; try the least-tried option when it isn&#39;t.</p>
+</dd></div></dl>
+<h2 id="if-you-only-have-10-more-minutes">If you only have 10 more minutes</h2>
+<p>Read <strong>Section 3.3 (Program Execution and Memory-Induced Control)</strong>: about one page that defines the four programs, and the whole idea is there. Then read <strong>Section 4.4 (Ablation Study)</strong>, especially the &quot;Memory as Context&quot; result and the paragraph where the model is handed the same information and told to apply it. If you want a concrete picture, <strong>Appendix F (Case Study)</strong> walks through the Bestsellers report decision with real scores. Skip the related work, the per-domain breakdown in Table 1 and the lists of Amazon and Target tasks.</p>
+
+<h2 id="one-question-to-think-about">One question to think about</h2>
+<p>The paper shows that when a rule really matters, telling a model the rule is weaker than enforcing it in code. But writing too many rules in code makes a system brittle, which is the case Freehand (Day 70) made. If you were designing Arbor or Unstall, how would you decide which lessons become hard gates and which stay as soft notes the model can weigh, and could the system learn to make that call itself?</p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.38570">Memory as Program (arXiv abstract)</a></li>
+<li><a href="https://arxiv.org/html/2612.38570v1">Memory as Program (arXiv HTML, full text)</a></li>
+<li><a href="https://huggingface.co/papers/2612.38570">Hugging Face paper page and comments</a></li>
+<li><a href="https://aiweekly.co/alerts/astar-memory-as-program-expresses-llm-agent-memory-as-executable-programs-hits">AI Weekly: A*STAR &quot;Memory as Program&quot; hits 68.7% on WebArena with GPT-5</a></li>
+<li><a href="https://www.opentrain.ai/papers/memory-as-program-should-agents-run-their-experience-instead-of-rereading-it--arxiv-2612.38570/">OpenTrain reproducibility page for MemAP</a></li>
+<li><a href="https://ai.plainenglish.io/your-agent-keeps-rereading-its-notes-it-should-run-them-instead-777577cd7192">Your agent keeps rereading its notes; it should run them instead (Medium explainer)</a></li>
+<li><a href="https://trendoday.com/hugging-face/papers/2026/12/25">Hugging Face Daily Papers, December 24 and 25, 2026 (Trendoday mirror)</a></li>
+<li><a href="https://techcrunch.com/2025/10/28/mem0-raises-24m-from-yc-peak-xv-and-basis-set-to-build-the-memory-layer-for-ai-apps">TechCrunch: Mem0 raises $24M to build the memory layer for AI apps</a></li>
+<li><a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/19909c36f51abc4856b4560aff3d36d6-Abstract-Conference.html">A-Mem: Agentic Memory for LLM Agents (NeurIPS 2025)</a></li>
+<li><a href="https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation">Anthropic: Donating Agent Skills to the Agentic AI Foundation</a></li>
+<li><a href="https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills">Anthropic Engineering: Equipping agents for the real world with Agent Skills</a></li>
+<li><a href="https://leaderboard.steel.dev/leaderboards/webarena">Steel.dev WebArena leaderboard</a></li>
+</ul>
+
+</div>
+</article>
+<nav aria-label="More papers" class="mt-20 grid gap-3 sm:grid-cols-2">
+<a href="/papers/day/95/" class="group rounded-card bg-surface-raised p-5 shadow-lift transition-colors hover:bg-line">
+<span class="inline-flex items-center gap-1.5 text-meta text-text-muted"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 transition-transform group-hover:-translate-x-0.5"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg> Day 95</span>
+<span class="mt-1 block font-semibold">State in Plain Words (what gets lost, or quietly changed, when one AI agent hands work to another)</span>
+</a>
+
+</nav>
+</main>
+</body>
+</html>
