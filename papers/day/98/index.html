@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en" class="antialiased">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1117">
+<title>Day 98: LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex</title>
+<meta name="description" content="Ant Group released an open voice model that listens and speaks at the same time, decides every 0.4 seconds whether to talk, wait or just say &quot;mm-hmm&quot;, and hands real tasks to a separate agent so the conversation never stalls, reaching within a few points of OpenAI&#39;s and Google&#39;s live voice models on conversation flow.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/papers/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/papers/assets/papers.css">
+</head>
+<body class="min-h-dvh bg-surface font-sans text-text">
+<main class="mx-auto max-w-5xl px-4 pb-24 pt-8 sm:px-8">
+<a href="/papers/" class="inline-flex items-center gap-2 rounded-md py-2 text-meta font-semibold text-text-muted transition-colors hover:text-text">
+<span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span>All papers
+</a>
+<div class="mt-4">
+<div class="relative aspect-[16/10] overflow-hidden rounded-card bg-surface-sunken shadow-lift sm:aspect-[3/1]">
+  <div aria-hidden="true" class="grid-paper absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_85%)]"></div>
+  <div class="absolute inset-x-0 top-[50%] sm:top-[56%]">
+    <span class="absolute h-px bg-text-muted/35" style="left:7%;width:18.02%"></span><span class="absolute h-px bg-text-muted/35" style="left:26.82%;width:66.18%"></span>
+    <span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:7%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:18.35%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:34.3%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:38.5%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:42.69%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:46.88%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:55.27%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:59.46%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:67.84%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:72.04%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:76.23%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:80.42%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:93%"></span>
+    <span class="absolute -translate-x-1/2 -translate-y-1/2 scale-[2.25]" style="left:93%"><span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span></span>
+    <span class="absolute bottom-5 text-title tabular-nums -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-2" style="left:7%">1950</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-1/2" style="left:25.92%">2010</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+  </div>
+  
+</div>
+</div>
+<article class="mx-auto mt-10 max-w-[68ch]">
+<h1 class="text-title">LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex</h1>
+<dl class="mt-6 grid grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-4"><div><dt class="text-meta text-text-muted">Day</dt><dd class="text-meta font-semibold">98</dd></div><div><dt class="text-meta text-text-muted">Authors</dt><dd class="text-meta font-semibold">Haoxing Chen and 37 others (Inclusion AI, AntAfu and Venus teams, Ant Group)</dd></div><div><dt class="text-meta text-text-muted">Year</dt><dd class="text-meta font-semibold">2026</dd></div><div><dt class="text-meta text-text-muted">Track</dt><dd class="text-meta font-semibold">Frontier</dd></div></dl>
+<a href="https://arxiv.org/abs/2612.44721" class="mt-8 inline-flex items-center gap-2 rounded-lg bg-surface-raised px-4 py-2.5 font-semibold shadow-lift transition-colors hover:bg-line">
+<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 text-accent"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg>Read the paper
+</a>
+<p class="mt-10 text-lead text-accent">Ant Group released an open voice model that listens and speaks at the same time, decides every 0.4 seconds whether to talk, wait or just say &quot;mm-hmm&quot;, and hands real tasks to a separate agent so the conversation never stalls, reaching within a few points of OpenAI&#39;s and Google&#39;s live voice models on conversation flow.</p>
+<div class="notes mt-10">
+<h2 id="tl-dr">TL;DR</h2>
+<p>A good live voice assistant needs two brains that run at different speeds, a fast one that handles the rhythm of conversation (when to talk, when to stop, when to say &quot;mm-hmm&quot;) and a slow one that actually does the task, and this paper is the first fully open model built around that split, with a trick from diffusion models that lets the fast brain write several words per step.</p>
+
+<h2 id="what-it-builds-on">What it builds on</h2>
+<ul>
+<li><strong>Whisper (Day 19)</strong>: speech recognition at scale. Older voice assistants chained Whisper-style transcription, a text model and a voice synthesizer. LLaDA3.0-Live replaces that chain with one model that hears audio directly.</li>
+<li><strong>Attention Is All You Need (Day 9)</strong> and <strong>GPT-3 (Day 11)</strong>: the language model at the center (the &quot;Thinker&quot;) is a Transformer that, like GPT-3, normally writes one token at a time.</li>
+<li><strong>Denoising Diffusion (Day 12)</strong>: the &quot;LLaDA&quot; in the name stands for a family of language models that write text by <strong>diffusion</strong>, filling in a whole block of blanked-out words over a few steps, the way image diffusion cleans up a noisy picture. This paper uses that to speed up the Thinker.</li>
+<li><strong>ReAct (Day 18)</strong>: reasoning and acting with tools. Here the acting is handed off to a separate agent.</li>
+<li>On this site&#39;s frontier days: <strong>Duopra (Day 68)</strong>, <strong>X-Live (Day 81)</strong> and <strong>MiniSkydive (Day 91)</strong> all explored a voice AI that keeps talking while work happens in the background. <strong>Speak Early, Commit Late (Day 77)</strong> split &quot;start talking fast&quot; from &quot;commit to the answer later.&quot; <strong>Apriel Voice (Day 40)</strong> was an earlier open model that hears, thinks and calls tools. This paper is the most complete open release of the pattern so far.</li>
+</ul>
+
+<h2 id="the-world-before-this-paper">The world before this paper</h2>
+<p>Most voice assistants are <strong>half duplex</strong>, like a walkie-talkie: you talk, it waits for silence, then it talks, and while it talks it isn&#39;t really listening. That makes conversations feel stiff. Pause to think mid-sentence and it jumps in; try to interrupt and it keeps going. In 2026 the big labs moved to <strong>full duplex</strong> (listening and speaking at once, like a phone call): OpenAI&#39;s GPT-Live in July, Google&#39;s Gemini Live Duplex 1 and Meta&#39;s Muse Realtime Voice in December. But those are closed. Open full-duplex models existed (Kyutai&#39;s Moshi, NVIDIA&#39;s PersonaPlex), yet they mostly chat; they don&#39;t do real tasks. And there&#39;s a basic tension: a model small enough to answer in under a second is too small to reason well or run a long task, while a big model that can do the task is too slow to keep up the conversation. The question this paper answers is how to get an open model that feels natural to talk to and can still get things done.</p>
+
+<h2 id="core-ideas">Core ideas</h2>
+<h3 id="1-decide-every-0-4-seconds-listen-stay-quiet-respond-or-mm-hmm">1. Decide every 0.4 seconds: listen, stay quiet, respond, or &quot;mm-hmm&quot;</h3>
+<p><strong>What it is.</strong> The model is a <strong>streaming</strong> system: instead of waiting for you to finish, it processes sound as it arrives, in <strong>chunks</strong> of 400 milliseconds. For every chunk it makes one of four decisions: keep listening, stay silent, respond, or give a short <strong>backchannel</strong> (a tiny acknowledgment like &quot;mm-hmm&quot; or &quot;right&quot; that signals &quot;I&#39;m with you&quot; without taking the turn).</p>
+<p><strong>How it works, step by step.</strong></p>
+<ol>
+<li><strong>Ears.</strong> A 0.6-billion-parameter audio encoder (borrowed from Alibaba&#39;s Qwen3-Omni) turns each 400 ms of sound into five vectors, which are lists of numbers that capture what was said and how.</li>
+<li><strong>Brain.</strong> Those vectors go to the <strong>Thinker</strong>, the language model. It sees both what you are saying and what it is currently saying itself, and picks one of the four actions.</li>
+<li><strong>Mouth.</strong> If it decides to speak, it writes text tokens that go to the <strong>Talker</strong>, a speech synthesizer (built on Qwen3-TTS) that streams out audio in 80 ms frames. The first sound comes out about 10 ms after synthesis begins.</li>
+<li><strong>Interruption.</strong> If you start talking over it, the Thinker can decide &quot;stop.&quot; The server halts synthesis and the app throws away any audio still queued. In tests it went quiet about 0.6 seconds after you started interrupting, and replied to the interruption about 1 second after you finished.</li>
+</ol>
+<p>The hard part is telling apart things that sound similar: a pause in the middle of your sentence versus the end of your turn; you saying &quot;uh-huh&quot; (keep going) versus &quot;uh, wait&quot; (stop); and you talking to the assistant versus talking to someone else in the room.</p>
+<p><strong>Analogy.</strong> A good boom operator on a film set doesn&#39;t wait for the director to say &quot;now&quot; for every move. They track the scene continuously, a beat at a time, and make a small decision each beat: hold, follow, pull back. LLaDA3.0-Live makes that kind of tiny decision two and a half times every second.</p>
+<p><strong>Mental picture.</strong> You say: &quot;Can you find me a... (pause) ...a quiet café near the office.&quot; A half-duplex assistant might jump in at the pause with &quot;Sure, what would you like me to find?&quot; This model is trained to treat that pause as mid-sentence and wait.</p>
+
+<h3 id="2-talk-here-work-there-delegation-to-a-background-agent">2. Talk here, work there: delegation to a background agent</h3>
+<p><strong>What it is.</strong> <strong>Delegation</strong> means the voice model doesn&#39;t try to do hard tasks itself. When you ask for something that needs searching, planning or using a computer, it says a short confirmation out loud, sends a structured request to a separate <strong>agent</strong> (a program, usually a bigger AI model, that can use tools), and keeps the conversation going while the agent works.</p>
+<p><strong>How it works, step by step.</strong></p>
+<ol>
+<li>You ask: &quot;Find the cheapest flight to Austin next Friday.&quot;</li>
+<li>The Thinker answers out loud (&quot;Sure, looking now&quot;) and, at the same time, writes a task request.</li>
+<li>The runtime checks that the request is valid and sends it to the external agent.</li>
+<li>You keep talking. You can chat about something else, or <strong>refine</strong> the task (&quot;actually, morning flights only&quot;) and the paper says the search isn&#39;t canceled; the update is passed along.</li>
+<li>When the agent finishes, its result arrives as part of a later audio chunk, like a note slipped into the conversation. The Thinker decides when and how to tell you, for example waiting until you finish your sentence.</li>
+</ol>
+<p>For computer use, they pair it with their own agent, Agent-Venus-35BA3B. When you start speaking, that agent freezes; when you finish, it resumes from whatever is on screen with the revised instruction.</p>
+<p>They tested three different &quot;back-end&quot; brains for the agent role (Qwen3.5-9B, DeepSeek4.1-Flash and Ling3.2-Flash), which shows the voice front end isn&#39;t tied to one specific agent.</p>
+<p><strong>Analogy.</strong> A producer on set takes a call from the studio while also talking to the director. &quot;Got it, I&#39;ll have someone check the permits.&quot; The producer hands it to a coordinator, keeps the conversation with the director going, and mentions &quot;permits are cleared&quot; at a natural break. The producer is the Thinker; the coordinator is the agent.</p>
+<p><strong>Why it matters.</strong> This is the same design OpenAI uses in GPT-Live, where the voice model hands hard questions to GPT-5.5 in the background. LLaDA3.0-Live makes the pattern available as open code and weights that anyone can run and modify.</p>
+
+<h3 id="3-draft-with-diffusion-check-with-the-normal-method-self-speculative-decoding">3. Draft with diffusion, check with the normal method: self-speculative decoding</h3>
+<p><strong>What it is.</strong> Normally a language model writes <strong>autoregressively</strong>: one token (a word or piece of a word) per step, each step a full pass through the model. For live voice, every pass is delay. <strong>Speculative decoding</strong> is a known speed trick: a fast &quot;drafter&quot; guesses several tokens ahead, and the main model checks them all at once, keeping the ones it agrees with. Usually the drafter is a second, smaller model. Here, the same model does both jobs, which is why it&#39;s called <strong>self</strong>-speculative.</p>
+<p><strong>How it works, step by step.</strong></p>
+<ol>
+<li>During training, the Thinker learns two skills with the same weights: normal one-token-at-a-time writing, and <strong>block diffusion</strong> (filling in a block of several blank tokens at once, starting from all blanks and refining).</li>
+<li>At speaking time, it uses the diffusion skill to draft a block of, say, six tokens in one pass.</li>
+<li>It then runs the normal skill over that draft to check it, and keeps the longest starting run of tokens that the normal method would also have written.</li>
+<li>It throws away the rest and drafts the next block from there.</li>
+</ol>
+<p>On average it keeps 2.63 tokens per pass instead of 1, which means about 62% fewer passes. The README warns that this doesn&#39;t translate directly into a 2.6x faster assistant, because the comparisons also differ in other ways.</p>
+<p><strong>Analogy.</strong> A screenwriter&#39;s assistant dashes off the next line of dialogue in one go; the screenwriter reads it and says &quot;the first four words are right, keep those, redo the rest.&quot; That&#39;s faster than the screenwriter writing every word alone, and the final script still sounds like the screenwriter.</p>
+<p><strong>Worked example (my illustration).</strong> The model wants to say &quot;The flight leaves at nine fifteen.&quot; Diffusion drafts &quot;The flight leaves at ten&quot; in one pass. The check agrees with &quot;The flight leaves at&quot; and disagrees at &quot;ten.&quot; It keeps four tokens, discards &quot;ten,&quot; and drafts again from &quot;nine.&quot; Two passes produced five words instead of five passes.</p>
+
+<h3 id="4-small-brain-efficient-attention">4. Small brain, efficient attention</h3>
+<p><strong>What it is.</strong> The Thinker is a <strong>mixture-of-experts</strong> (MoE) model: 7.9 billion parameters in total, split into 128 &quot;expert&quot; sub-networks, but only 8 of them (plus one shared expert) run for each token, so only about 1.3 billion parameters do work at any moment. That&#39;s how a fairly knowledgeable model stays fast enough for live speech.</p>
+<p>It also uses <strong>linear attention</strong> in three of every four layers (a cheaper way for the model to look back over the conversation, whose cost doesn&#39;t balloon as the conversation gets longer), with standard full attention in the fourth layer to keep precision. For a call that may run 20 minutes, that matters.</p>
+<p><strong>Analogy.</strong> A big production company with 128 departments where each request only goes to the eight relevant ones, so nobody&#39;s waiting for the whole building to weigh in.</p>
+
+<h2 id="walkthrough-one-call-with-an-interruption-and-a-handoff">Walkthrough: one call with an interruption and a handoff</h2>
+<details class="walkthrough group">
+<summary class="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-md py-1 text-meta font-semibold text-accent [&::-webkit-details-marker]:hidden"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-3.5 transition-transform duration-200 group-open:rotate-90"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg><span class="group-open:hidden">Walk through it</span><span class="hidden group-open:inline">Hide the walkthrough</span></summary>
+<div class="mt-3 [&>*+*]:mt-4"><p>My illustration, built from the mechanics above.</p>
+<ol>
+<li><strong>0.0 s.</strong> You: &quot;Hey, can you check if the Elm Street open house is still on Saturday...&quot;</li>
+<li><strong>Chunks 1 to 7.</strong> The Thinker chooses &quot;listen&quot; each time. At a half-second pause it still chooses &quot;listen,&quot; because your sentence sounds unfinished.</li>
+<li><strong>You finish:</strong> &quot;...and text the sellers if it moved.&quot;</li>
+<li><strong>About 0.7 s later.</strong> It says &quot;On it, checking now&quot; and sends a task to the agent: check calendar for Elm Street open house; if the date changed, draft a text to the sellers.</li>
+<li><strong>While the agent works,</strong> you add: &quot;Oh, and it&#39;s the Hendersons.&quot; The Thinker passes the refinement along rather than restarting.</li>
+<li><strong>The model is mid-sentence</strong> (&quot;I&#39;ll let you know as soon as...&quot;) when you cut in: &quot;Wait, don&#39;t text them, just tell me.&quot; It stops within about 0.6 s and replies about 1 s after you finish: &quot;Got it, I&#39;ll just tell you.&quot;</li>
+<li><strong>The agent&#39;s result arrives.</strong> The Thinker waits for a natural gap and says: &quot;It moved to Sunday at 2. I haven&#39;t texted the Hendersons.&quot;</li>
+</ol>
+</div>
+</details>
+<h2 id="what-they-showed">What they showed</h2>
+<p>All numbers are the authors&#39; own.</p>
+<p><strong>Conversation feel (Artificial Analysis &quot;Conversational Dynamics&quot; score, out of 100).</strong></p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GPT-Live (OpenAI, closed)</td>
+<td>97.3</td>
+</tr>
+<tr>
+<td>Gemini3.8-Live (Google, closed)</td>
+<td>96.1</td>
+</tr>
+<tr>
+<td><strong>LLaDA3.0-Live (open)</strong></td>
+<td><strong>94.3</strong></td>
+</tr>
+<tr>
+<td>GPT-Realtime (OpenAI, closed)</td>
+<td>93.9</td>
+</tr>
+<tr>
+<td>PersonaPlex (NVIDIA, open)</td>
+<td>91.0</td>
+</tr>
+<tr>
+<td>AmphionLive 9B (open)</td>
+<td>87.2</td>
+</tr>
+</tbody></table>
+<p>It ranked third of the 14 systems the authors compared and first among open models. Its sub-scores: turn-taking 97, acknowledgments 97, pauses 92, interruptions 91. One caveat from OrcaRouter: Artificial Analysis itself hasn&#39;t published a row for this model yet, and the best current models on that leaderboard (StepAudio 3 Realtime at 98.9, for example) weren&#39;t in the authors&#39; comparison.</p>
+<p><strong>Speed (seconds, average).</strong></p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Reply after you finish</th>
+<th>Stop when interrupted</th>
+<th>Reply after interruption</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>LLaDA3.0-Live</strong></td>
+<td><strong>0.73</strong></td>
+<td>0.60</td>
+<td><strong>0.99</strong></td>
+</tr>
+<tr>
+<td>AmphionLive 9B (open)</td>
+<td>1.00</td>
+<td>0.99</td>
+<td>1.22</td>
+</tr>
+<tr>
+<td>Qwen-Audio-3.1-Realtime (closed)</td>
+<td>1.24</td>
+<td><strong>0.41</strong></td>
+<td>1.40</td>
+</tr>
+<tr>
+<td>GPT-Live (closed)</td>
+<td>1.20</td>
+<td>2.12</td>
+<td>1.53</td>
+</tr>
+</tbody></table>
+<p>For the closed models, the authors subtracted network time, so this is a best-case comparison for them.</p>
+<p><strong>Getting things done (where it is weaker).</strong></p>
+<ul>
+<li><strong>Full-Duplex-Bench v3</strong> (voice tasks that require calling tools correctly): 53.0% for LLaDA3.0-Live, versus 60.0% for GPT-Realtime and 52.0% for AmphionLive. It picks the right tool very reliably (about 93%) but fills in the details of the request correctly only about 60% of the time, versus 68% for GPT-Realtime. In plain terms, it knows to call the calendar, but often gets the date or name wrong.</li>
+<li><strong>τ-Voice</strong> (multi-turn customer-service style tasks): 18.6%, versus 82% for Qwen-Audio-3.1-Realtime. A large gap.</li>
+<li><strong>MMLU-Pro</strong> (general knowledge): 50, versus about 60 for another Ant voice model.</li>
+</ul>
+<p><strong>Voice quality.</strong> On 400 hard-to-say phrases, the Talker&#39;s character error rate (how often the spoken output doesn&#39;t match the intended text) was 1.67% versus 5.31% for GPT-Realtime-2. It follows pitch and speed instructions fully; dialect instructions only 58% of the time.</p>
+<p><strong>Why it&#39;s interesting.</strong> The conversation-feel and speed numbers put an open, roughly 8B model within a few points of the best closed voice products, and faster than them at handling interruptions. The task numbers show clearly that a small conversational brain isn&#39;t enough on its own, which is exactly the argument for delegation.</p>
+
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li><strong>Self-reported only.</strong> No independent lab has reproduced these results, and the leaderboard it cites doesn&#39;t list it yet.</li>
+<li><strong>Weak at the actual tasks.</strong> 18.6% on τ-Voice and about 60% argument accuracy mean the hand-off often carries a wrong detail. A voice assistant that confidently books the wrong time is worse than one that&#39;s slow.</li>
+<li><strong>Unclear rules for changes mid-task.</strong> Outside reviewers point out that the paper doesn&#39;t spell out how a correction during a background task is handled step by step, or what happens when a result comes back stale (the agent answers the old question after you changed it). Day 97&#39;s &quot;versioned task manager&quot; was built to solve exactly this.</li>
+<li><strong>Delegation isn&#39;t wired up in the demo.</strong> The released demo shows what it would send to an agent but doesn&#39;t execute it; you have to connect your own tools.</li>
+<li><strong>Two languages.</strong> Chinese and English only. In 10 of 15 Chinese dialects, recognition errors ran from 7% to 36% of characters. It can mishear names and numbers and sometimes interrupts at the wrong moment.</li>
+<li><strong>Heavy to run.</strong> About 22 GB of weights and more than 24 GB of GPU memory; serving several calls at once needs two GPUs. Not a phone model.</li>
+<li><strong>Licensing gaps.</strong> The code is Apache 2.0, but at release the weights&#39; license wasn&#39;t stated, and the model card advises reviewing its custom loading code before running it.</li>
+</ul>
+
+<h2 id="where-this-is-today">Where this is today</h2>
+<h3 id="how-it-is-used">How it IS used</h3>
+<ul>
+<li><strong>The talk-here, work-there split is how the leading voice products work now.</strong> OpenAI&#39;s GPT-Live (July 2026) is full duplex and hands search, reasoning and agent tasks to GPT-5.5 in the background while it keeps talking; it replaced Advanced Voice Mode in ChatGPT. In December 2026, OpenAI&#39;s GPT-Live-1.2 added backend delegation and telephony, Google launched Gemini Live Duplex 1 in preview, and Meta launched Muse Realtime Voice with support for custom backends. LLaDA3.0-Live is an open version of the same architecture.</li>
+<li><strong>Open full-duplex voice models exist and are used as starting points.</strong> NVIDIA&#39;s PersonaPlex, built on Kyutai&#39;s Moshi, is open (MIT plus NVIDIA&#39;s open model license, commercial use allowed) and English-only. LLaDA3.0-Live adds the delegation layer and Chinese support. It&#39;s days old: at release it had almost no downloads, and there&#39;s no hosted API or price.</li>
+<li><strong>Diffusion language models are in production elsewhere.</strong> Inception&#39;s Mercury 2 (February 2026) is a diffusion-based reasoning model sold through an API, reported at about 1,000 tokens per second. Ant&#39;s own LLaDA 2.0 models were released openly on Hugging Face. LLaDA3.0-Live&#39;s twist is using diffusion as a drafter for a normal model rather than as the whole generator.</li>
+</ul>
+
+<h3 id="how-it-isn-t-used">How it ISN&#39;T used</h3>
+<ul>
+<li><strong>No product runs on LLaDA3.0-Live yet.</strong> It&#39;s a research release from this week.</li>
+<li><strong>The old chain (transcribe, think, speak) is being replaced</strong> for live conversation by full-duplex models, though turn-based Gemini Live 1 is still described as the most dependable production choice, with 70+ languages and faster stopping when interrupted (0.24 s versus 1.11 s for Google&#39;s own duplex model, according to one December comparison).</li>
+<li><strong>One model that does everything</strong> (talks and also reasons through long tasks itself) isn&#39;t how anyone ships live voice right now; the big products all split the fast talker from a slower worker, which this paper&#39;s own weak task scores support.</li>
+</ul>
+
+<h3 id="lineage">Lineage</h3>
+<p>Speech recognition (Whisper, 2022) chained to a text model and a voice -&gt; turn-based voice assistants (2023 to 2025) -&gt; open full-duplex models like Moshi and PersonaPlex, and closed full-duplex products like GPT-Live that delegate to a reasoning model (2024 to 2026) -&gt; this paper: an open full-duplex model with built-in delegation and a diffusion drafter for speed.</p>
+
+<h2 id="why-it-matters-for-brendan">Why it matters for Brendan</h2>
+<ul>
+<li><strong>Unstall.</strong> This is close to the blueprint for a voice-first chief of staff. The front end handles the rhythm of a call with a real estate agent who&#39;s driving between showings: waiting through &quot;um, the, uh, Elm Street one,&quot; not talking over them, saying &quot;mm-hmm&quot; while they think. The back end does the calendar, CRM and text-message work. Two concrete lessons: first, the split itself (keep the voice layer small and fast, and put task logic in a separate agent you control, which also makes it easier to swap in better agents later); second, the weak spot (right tool, wrong details about 40% of the time) tells you where to spend effort: confirm names, times and addresses out loud before acting, and read back results. Because it&#39;s open, you could in principle run it yourself instead of paying per minute for a closed API, though the GPU cost and the English and Chinese only support matter.</li>
+<li><strong>Amelia.</strong> One of the things the Thinker has to judge is whether it is being addressed, or whether the speaker is talking to someone else in the room. That&#39;s a piece of Amelia&#39;s problem (who is speaking, to whom). This paper doesn&#39;t identify individual speakers, so it&#39;s a partial fit: useful for deciding when to stay silent in a group, not for keeping per-person memory. EvoSpeakerMem (Day 36) is the closer match for that part.</li>
+</ul>
+
+<h2 id="key-terms">Key terms</h2>
+<dl class="definitions grid gap-3"><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Full duplex</dt><dd class="mt-3 [&>*+*]:mt-3"><p>Listening and speaking at the same time, like a phone call, rather than taking strict turns like a walkie-talkie.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Backchannel</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A short &quot;mm-hmm&quot; or &quot;right&quot; that shows you&#39;re listening without taking the turn.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Delegation</dt><dd class="mt-3 [&>*+*]:mt-3"><p>The voice model hands a task to a separate agent and keeps talking while the agent works.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Thinker and Talker</dt><dd class="mt-3 [&>*+*]:mt-3"><p>The language model that decides what to say and when, and the synthesizer that turns its words into audio.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Self-speculative decoding</dt><dd class="mt-3 [&>*+*]:mt-3"><p>The same model drafts several tokens at once (here with diffusion) and then checks them the normal way, keeping the ones it agrees with.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Mixture of experts (MoE)</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A model split into many sub-networks where only a few run for each token, so it&#39;s big in knowledge but cheap per step.</p>
+</dd></div></dl>
+<h2 id="if-you-only-have-10-more-minutes">If you only have 10 more minutes</h2>
+<p>Read the <strong>architecture overview</strong> (the encoder, Thinker and Talker figure and the four per-chunk actions) and the <strong>delegation section</strong>: together they&#39;re the design you would copy. Then look at the <strong>latency table and the Full-Duplex-Bench v3 results</strong> side by side, since the contrast between fast conversation and shaky task details is the paper&#39;s real lesson. Skip the training recipe, the linear-attention details and the Talker&#39;s prosody and dialect controls unless you&#39;re building a voice model yourself.</p>
+
+<h2 id="one-question-to-think-about">One question to think about</h2>
+<p>The voice model is fast but gets task details wrong about 40% of the time, and the agent behind it is slower but more careful. When the agent&#39;s result comes back, should the voice model just say it, or read it back and ask &quot;should I go ahead?&quot; Where&#39;s the line, for a real estate agent on the road, between an assistant that&#39;s pleasantly quick and one that&#39;s dangerously confident?</p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.44721">LLaDA3.0-Live (arXiv abstract)</a></li>
+<li><a href="https://neurohive.io/en/news/llada3-0-live-ant-group-open-full-duplex-voice-model/">Neurohive: LLaDA3.0-Live, Ant Group&#39;s open voice model listens while it speaks and delegates tasks to agents</a></li>
+<li><a href="https://www.orcarouter.ai/blog/llada-3-0-live-release">OrcaRouter: LLaDA3.0-Live, Ant&#39;s open full-duplex voice model</a></li>
+<li><a href="https://letsdatascience.com/news/llada30-live-introduces-open-source-full-duplex-speech-model-94abba77">Let&#39;s Data Science: LLaDA3.0-Live introduces open-source full-duplex speech model with delegation</a></li>
+<li><a href="https://www.mind-verse.de/news/llada3-live-sprachdialog-hintergrundaufgaben-38a3b7605597">Mind-Verse: LLaDA3.0-Live summary and open questions (German)</a></li>
+<li><a href="https://trendoday.com/hugging-face/papers/2026/12/30">Hugging Face Daily Papers, December 30, 2026 (Trendoday mirror)</a></li>
+<li><a href="https://techcrunch.com/2026/07/08/openai-releases-new-voice-models-for-more-natural-live-conversations/">TechCrunch: OpenAI releases new voice models for more natural live conversations</a></li>
+<li><a href="https://www.deeplearning.ai/the-batch/one-model-talks-another-one-thinks">The Batch: One model talks, another one thinks (GPT-Live)</a></li>
+<li><a href="https://yage.ai/share/realtime-av-duplex-production-gap-en-20261224.html">yage.ai: real-time voice and video duplex, the production gap (December 24, 2026)</a></li>
+<li><a href="https://the-decoder.com/nvidia-open-sources-personaplex-a-voice-ai-that-listens-and-talks-at-the-same-time/">The Decoder: NVIDIA open-sources PersonaPlex</a></li>
+<li><a href="https://rits.shanghai.nyu.edu/ai/inception-launches-mercury-2-diffusion-powered-reasoning-at-1000-tokens-per-second/">NYU Shanghai RITS: Inception launches Mercury 2</a></li>
+<li><a href="https://huggingface.co/collections/inclusionAI/llada20">Hugging Face: inclusionAI LLaDA 2.0 collection</a></li>
+</ul>
+
+</div>
+</article>
+<nav aria-label="More papers" class="mt-20 grid gap-3 sm:grid-cols-2">
+<a href="/papers/day/97/" class="group rounded-card bg-surface-raised p-5 shadow-lift transition-colors hover:bg-line">
+<span class="inline-flex items-center gap-1.5 text-meta text-text-muted"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 transition-transform group-hover:-translate-x-0.5"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg> Day 97</span>
+<span class="mt-1 block font-semibold">Speak, Plan, Switch (a robot you can interrupt mid-task without it starting over)</span>
+</a>
+
+</nav>
+</main>
+</body>
+</html>
