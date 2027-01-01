@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en" class="antialiased">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1117">
+<title>Day 99: WorldBind: Surfel-Anchored Memory for Persistent World Generation</title>
+<meta name="description" content="AI video worlds tend to quietly redraw a room when you turn away and come back, so WorldBind keeps two kinds of memory, a map of tiny 3D surface patches that only moves when several camera views agree, plus the original trusted photos of each surface, and uses them to show the generator exactly what the room looked like, cutting drift on a seven-lap revisit test to about a third of a pixel.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/papers/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/papers/assets/papers.css">
+</head>
+<body class="min-h-dvh bg-surface font-sans text-text">
+<main class="mx-auto max-w-5xl px-4 pb-24 pt-8 sm:px-8">
+<a href="/papers/" class="inline-flex items-center gap-2 rounded-md py-2 text-meta font-semibold text-text-muted transition-colors hover:text-text">
+<span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span>All papers
+</a>
+<div class="mt-4">
+<div class="relative aspect-[16/10] overflow-hidden rounded-card bg-surface-sunken shadow-lift sm:aspect-[3/1]">
+  <div aria-hidden="true" class="grid-paper absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_85%)]"></div>
+  <div class="absolute inset-x-0 top-[50%] sm:top-[56%]">
+    <span class="absolute h-px bg-text-muted/35" style="left:7%;width:18.02%"></span><span class="absolute h-px bg-text-muted/35" style="left:26.82%;width:66.18%"></span>
+    <span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:7%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:18.35%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:34.3%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:38.5%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:42.69%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:46.88%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:55.27%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:59.46%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:67.84%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:72.04%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:76.23%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:80.42%"></span><span class="absolute size-1.5 bg-text-muted/55 -translate-x-1/2 -translate-y-1/2 rounded-full" style="left:93%"></span>
+    <span class="absolute -translate-x-1/2 -translate-y-1/2 scale-[2.25]" style="left:93%"><span aria-hidden="true" class="relative inline-grid size-4 shrink-0 place-items-center "><span class="absolute inset-0 rounded-full bg-glow/20 blur-[3px]"></span><span class="size-1.5 rounded-full bg-glow shadow-[0_0_12px_2px] shadow-glow/60"></span></span></span>
+    <span class="absolute bottom-5 text-title tabular-nums -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-2" style="left:7%">1950</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-1/2" style="left:25.92%">2010</span>
+    <span class="absolute top-3 text-meta text-text-muted -translate-x-[calc(100%-0.5rem)]" style="left:93%">2026</span>
+  </div>
+  
+</div>
+</div>
+<article class="mx-auto mt-10 max-w-[68ch]">
+<h1 class="text-title">WorldBind: Surfel-Anchored Memory for Persistent World Generation</h1>
+<dl class="mt-6 grid grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-4"><div><dt class="text-meta text-text-muted">Day</dt><dd class="text-meta font-semibold">99</dd></div><div><dt class="text-meta text-text-muted">Authors</dt><dd class="text-meta font-semibold">Zijie Wu, Wenbo Hu, Wangbo Yu, Kunhao Liu, Menghan Xia, Ying Shan and Xiang Bai (HUST and Tencent)</dd></div><div><dt class="text-meta text-text-muted">Year</dt><dd class="text-meta font-semibold">2026</dd></div><div><dt class="text-meta text-text-muted">Track</dt><dd class="text-meta font-semibold">Frontier</dd></div></dl>
+<a href="https://arxiv.org/abs/2612.47186" class="mt-8 inline-flex items-center gap-2 rounded-lg bg-surface-raised px-4 py-2.5 font-semibold shadow-lift transition-colors hover:bg-line">
+<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 text-accent"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></svg>Read the paper
+</a>
+<p class="mt-10 text-lead text-accent">AI video worlds tend to quietly redraw a room when you turn away and come back, so WorldBind keeps two kinds of memory, a map of tiny 3D surface patches that only moves when several camera views agree, plus the original trusted photos of each surface, and uses them to show the generator exactly what the room looked like, cutting drift on a seven-lap revisit test to about a third of a pixel.</p>
+<div class="notes mt-10">
+<h2 id="tl-dr">TL;DR</h2>
+<p>To keep an AI-generated world stable when the camera leaves and comes back, don&#39;t ask the video model to remember; keep a separate, careful memory of where each surface is (that refuses to move unless several views agree) and what it looked like in a trusted earlier frame, and hand the model a picture built from that memory.</p>
+
+<h2 id="what-it-builds-on">What it builds on</h2>
+<ul>
+<li><strong>Denoising Diffusion (Day 12)</strong>: the video generator that paints each new stretch of the world is a diffusion model, which turns noise into frames step by step. WorldBind doesn&#39;t change that model; it changes what the model is shown.</li>
+<li><strong>NeRF (Day 13)</strong> and <strong>3D Gaussian Splatting (Day 20)</strong>: both represent a scene as many small 3D pieces that can be rendered from any angle. WorldBind&#39;s memory uses a close cousin, <strong>surfels</strong> (defined below).</li>
+<li>On this site&#39;s frontier days: <strong>ATAS (Day 22)</strong> gave a video director a 3D memory that only accepts verified shots, which is the same instinct. <strong>Agentic LongLive (Day 65)</strong> kept reference pictures of places to improve revisits. <strong>ReMemSplat (Day 79)</strong> and <strong>Delta3R (Day 89)</strong> were about building a 3D map from a long video by adding only what&#39;s new. WorldBind combines the &quot;3D map&quot; idea and the &quot;trusted reference pictures&quot; idea in one memory.</li>
+</ul>
+
+<h2 id="the-world-before-this-paper">The world before this paper</h2>
+<p>A <strong>video world model</strong> is an AI that generates an explorable world frame by frame as you move a camera through it, like a video game with no game engine behind it, only a video generator imagining what you&#39;d see next. Google&#39;s Genie, Tencent&#39;s HY-World and World Labs&#39; Marble are examples. Their famous weakness is memory. Look at a red door, turn around, turn back, and the door may now be blue, or moved, or gone. Google said its first Genie 3 release stayed consistent for only a few seconds; Genie 4 (October 2026) is up to about two minutes. Researchers had tried two fixes. <strong>Explicit 3D memory</strong> builds a rough 3D map of what&#39;s been generated, but it decides &quot;is this the same surface I saw before?&quot; by checking whether two points are close in 3D, and the depth estimates are noisy, so it wrongly splits one wall into two or merges two objects into one, and it overwrites good old content with bad new content. <strong>Retrieval memory</strong> just saves past frames and pulls up the ones that look relevant, but those frames aren&#39;t aligned to the new camera angle, and if the model already drifted on a revisit, that drifted frame gets saved and poisons the next visit. Errors snowball. This is called <strong>closed-loop drift</strong>: the model&#39;s own output becomes its memory, so small mistakes feed on themselves.</p>
+
+<h2 id="core-ideas">Core ideas</h2>
+<h3 id="1-two-memories-where-things-are-and-what-they-looked-like">1. Two memories: where things are, and what they looked like</h3>
+<p><strong>What it is.</strong> WorldBind splits memory into two stores that do different jobs.</p>
+<ul>
+<li><strong>Surfels</strong> are the &quot;where.&quot; A <strong>surfel</strong> (short for surface element) is a tiny flat disk in 3D space: a position, a direction it faces, and a size. Thousands of them together form a rough skin over every surface the camera has seen, like scales on a fish. They hold geometry only, not color.</li>
+<li><strong>Keyframes</strong> are the &quot;what it looked like.&quot; A <strong>keyframe</strong> is a real, full-color frame from earlier in the video that the system has decided to keep because it trusts it. Each surfel is linked to the keyframes that showed it.</li>
+</ul>
+<p><strong>Why split them.</strong> Geometry and appearance fail in different ways. Depth estimates are noisy, so positions wobble; colors get subtly repainted every time a frame is regenerated. If you store color on the 3D points and keep updating it, every small repaint accumulates. If you keep the original photo and only use 3D to figure out where to look in it, the appearance stays anchored to a moment you trusted.</p>
+<p><strong>Analogy.</strong> A film&#39;s continuity department keeps two things: the floor plan of the set (where the couch, lamp and window are) and the continuity photos taken on day one (exactly how the couch cushions were arranged). When you reshoot a week later, you use the floor plan to put the camera in the right spot and the photos to dress the set. You never repaint the day-one photos based on how the set looks today.</p>
+
+<h3 id="2-recognize-surfaces-in-2d-not-by-3d-closeness">2. Recognize surfaces in 2D, not by 3D closeness</h3>
+<p><strong>What it is.</strong> The key question for any world memory is: &quot;Is this patch of the new frame the same surface I already have in memory?&quot; Older 3D memories answered by checking if the new 3D point lands near an old one. WorldBind answers mostly in the flat image instead, by <strong>tracking</strong>: following a point from one frame to the next as it moves across the picture.</p>
+<p><strong>How it works, step by step.</strong></p>
+<ol>
+<li><strong>Short hops first.</strong> When a new chunk of video is written into memory, each surfel is tracked from the most recent written frame, where the camera has barely moved, so following a point is easy and reliable. This is like following one person through a crowd by watching them continuously instead of trying to recognize them later from a description.</li>
+<li><strong>Fallback for returning surfaces.</strong> Some surfaces weren&#39;t visible in the last frame, for example the wall behind you that you&#39;re now turning back to. For those, WorldBind matches the new frame against selected old keyframes that showed that wall, again in 2D.</li>
+<li><strong>Identity stays stable.</strong> Because matching is done in the image, a surfel keeps its identity even if its estimated depth is off. That avoids the &quot;one wall becomes two walls&quot; splitting problem.</li>
+</ol>
+<p><strong>Mental picture.</strong> Imagine a painting on a wall. With 3D-closeness matching, if your depth guess is 10 cm off on the return visit, the system thinks it&#39;s a new painting floating in front of the old one and creates a duplicate. With 2D tracking, it sees the painting&#39;s corners line up with what it saw before and says &quot;same painting,&quot; regardless of the depth guess.</p>
+
+<h3 id="3-the-ray-consistency-gate-only-move-the-map-when-views-agree">3. The ray-consistency gate: only move the map when views agree</h3>
+<p><strong>What it is.</strong> Recognizing a surface is one thing; deciding whether to update where it is in 3D is another. WorldBind uses a <strong>gate</strong>, a rule that decides whether new evidence is allowed to change the map.</p>
+<p><strong>How it works, step by step.</strong></p>
+<ol>
+<li>Every surfel remembers its <strong>birth ray</strong>: the line from the camera through the pixel where it was first seen. Think of a laser pointer from the camera to the surface.</li>
+<li>When the surfel is seen again from a new angle, there&#39;s a new ray.</li>
+<li>If the two rays, plus the surfel&#39;s current position, agree (they point to roughly the same spot in space), the system updates the position by <strong>triangulation</strong>: finding where multiple sight lines cross, the way surveyors fix a point from two locations. The depth estimate from the AI is used only as a weak hint.</li>
+<li>If the rays disagree, the system keeps the surfel&#39;s identity (it&#39;s still &quot;the painting&quot;) but <strong>freezes its geometry</strong>. One bad measurement can&#39;t drag the map.</li>
+</ol>
+<p><strong>Analogy.</strong> A careful editor keeps a fact in the script until two independent sources confirm a correction. One caller saying &quot;the building is blue&quot; doesn&#39;t change the record; two witnesses from different angles agreeing does.</p>
+
+<h3 id="4-reading-memory-build-the-picture-the-generator-should-see">4. Reading memory: build the picture the generator should see</h3>
+<p><strong>What it is.</strong> The <strong>readout</strong> is how memory becomes useful: before generating a new stretch of video from a new camera position, WorldBind builds a <strong>conditioning view</strong>, a rough version of what that camera should see, and hands it to the video generator as a guide.</p>
+<p><strong>How it works, step by step.</strong></p>
+<ol>
+<li><strong>Render depth.</strong> The surfels that are visible from the new camera are drawn as a depth map (how far away each pixel&#39;s surface is).</li>
+<li><strong>Vote for keyframes.</strong> Each visible surfel votes for the keyframes linked to it, so the system picks the trusted old photos that best cover this view.</li>
+<li><strong>Check occlusion.</strong> It makes sure a keyframe pixel isn&#39;t actually hidden behind something from the new angle.</li>
+<li><strong>Backward warp.</strong> For each pixel in the new view, it uses the surfel depth to find the matching pixel in the chosen keyframe and copies its color. <strong>Warping</strong> means reshaping an image to match a different camera angle; &quot;backward&quot; means you start from the new view and look up where each pixel came from, which avoids holes and overlaps.</li>
+<li><strong>Leave gaps for the generator.</strong> Parts of the view that memory has never seen are left blank, and the generator fills them in.</li>
+<li><strong>Write after, not during.</strong> Newly generated frames are written back into memory only after generation finishes, and only some are promoted to keyframes; the rest are dropped after short-range tracking. This keeps memory small.</li>
+</ol>
+<p><strong>Analogy.</strong> It&#39;s like handing a painter a tracing of the scene, already filled in with colors from the original reference photos, with only the new corners left blank. The painter&#39;s job becomes &quot;finish and clean up this picture&quot; rather than &quot;remember and repaint the whole room.&quot;</p>
+
+<h2 id="walkthrough-a-lap-around-a-classroom">Walkthrough: a lap around a classroom</h2>
+<details class="walkthrough group">
+<summary class="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-md py-1 text-meta font-semibold text-accent [&::-webkit-details-marker]:hidden"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-3.5 transition-transform duration-200 group-open:rotate-90"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg><span class="group-open:hidden">Walk through it</span><span class="hidden group-open:inline">Hide the walkthrough</span></summary>
+<div class="mt-3 [&>*+*]:mt-4"><p>My illustration, built from the mechanics above.</p>
+<ol>
+<li><strong>Start.</strong> The camera faces a chalkboard with &quot;E = mc²&quot; on it. The generator creates frames; WorldBind lays down surfels on the board, wall and desks, and saves this frame as a keyframe.</li>
+<li><strong>Turn right.</strong> As the camera pans, each surfel is tracked frame to frame. New surfels appear on the windows. A couple of frames become keyframes; the others are dropped.</li>
+<li><strong>Keep turning to face the back wall.</strong> The chalkboard surfels are out of view but stay in memory, frozen.</li>
+<li><strong>A wobbly depth guess.</strong> On one frame the depth model thinks the back wall is a meter closer than before. The new ray doesn&#39;t agree with the wall surfels&#39; birth rays, so the gate freezes their positions. The wall doesn&#39;t jump.</li>
+<li><strong>Complete the lap.</strong> As the chalkboard comes back into view, there&#39;s no recent frame showing it, so fallback matching finds the first keyframe. Surfels render the board&#39;s depth from the new camera, and the keyframe&#39;s pixels, including the exact chalk writing, are warped into place.</li>
+<li><strong>Generate.</strong> The video generator receives that conditioning view and produces frames where the board still says &quot;E = mc²&quot; in the same handwriting, rather than inventing new text.</li>
+<li><strong>Repeat seven times.</strong> Because each lap reads from the same trusted keyframes rather than from the last lap&#39;s output, errors don&#39;t stack up.</li>
+</ol>
+</div>
+</details>
+<h2 id="what-they-showed">What they showed</h2>
+<p>All numbers are the authors&#39;.</p>
+<p><strong>The main revisit test.</strong> 16 scenes with camera paths that loop back to where they started, seven full laps each, 961 frames per video. Each path begins with a 90-degree turn in place. They measured <strong>correspondence drift</strong>: after all seven laps, how many pixels a given surface point has shifted from where it should be.</p>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Median drift at lap 7</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>WorldBind</strong></td>
+<td><strong>0.33 pixels</strong> (99.4% of pixels valid)</td>
+</tr>
+<tr>
+<td>Matrix-Game 3.5</td>
+<td>19.18 pixels</td>
+</tr>
+</tbody></table>
+<p>A third of a pixel is essentially invisible; 19 pixels is a visible slide. Matrix-Game 3.5 (by Riemann Dynamics, with its own &quot;patch memory&quot; that lifts bits of past frames into 3D) is a serious recent baseline, so a gap this large is striking.</p>
+<p><strong>Memory doesn&#39;t balloon.</strong> Memory size grew only 1.01 times from the first lap to the seventh, meaning revisiting the same room adds almost nothing. (This is storage, not speed; the paper&#39;s summary doesn&#39;t claim it is faster.)</p>
+<p><strong>Breaking it on purpose (the ablation).</strong> An <strong>ablation</strong> switches off one part to see how much it matters. The authors deliberately corrupted camera poses, depth scale and colors, then measured image quality at clean test views with <strong>PSNR</strong> (peak signal-to-noise ratio, a score in decibels of how close an image is to the correct one; higher is better, and a drop of a few dB is clearly visible).</p>
+<ul>
+<li>Turn off the 2D tracking (recognize surfaces by 3D closeness instead): PSNR under depth corruption falls from 23.27 to 17.23 dB, and the number of surfels grows 2.15 times instead of 1.31 times, because the map keeps creating duplicates.</li>
+<li>Turn off the trusted keyframes (update appearance from new frames instead): PSNR under color corruption falls from 23.83 to 15.17 dB, because repaint errors pile up.</li>
+</ul>
+<p>So each half of the design fixes the failure it was meant to fix.</p>
+<p><strong>A warning about scores.</strong> The authors point out that VMem, the earlier surfel-based memory from 2025, can post high self-consistency PSNR because its output goes blurry and the camera barely moves (a camera-control score of 17.30). A world that stops moving is trivially consistent. That&#39;s why they lean on drift measured in pixels rather than PSNR alone.</p>
+<p><strong>Demo.</strong> A 60-second loop around a chalkboard classroom, which the authors present as a qualitative example, not a measured benchmark.</p>
+
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li><strong>Static scenes only.</strong> Nothing in the world moves on its own. A person walking across the room, a door swinging or a cup being moved would break the &quot;surfaces stay put&quot; assumption.</li>
+<li><strong>Only as good as its helpers.</strong> It relies on off-the-shelf depth and point-tracking models, which struggle with thin things (chair legs, cables), blank walls with no texture, shiny or mirror-like surfaces and very large jumps in viewpoint.</li>
+<li><strong>Self-reported and brand new.</strong> The benchmark is the authors&#39; own (16 scenes), and no one else has reproduced it. The ablation uses their own corruption recipe and, by their own account, doesn&#39;t explain every end-to-end result.</li>
+<li><strong>Not about speed.</strong> Consistent memory is the contribution; whether it runs in real time the way products like Genie or HY-World do isn&#39;t established in what I could read.</li>
+<li><strong>Code status unknown.</strong> I couldn&#39;t confirm a public release.</li>
+</ul>
+
+<h2 id="where-this-is-today">Where this is today</h2>
+<h3 id="how-it-is-used">How it IS used</h3>
+<ul>
+<li><strong>Memory is the central problem in shipping world models.</strong> Google&#39;s Project Genie opened to Google AI Ultra subscribers in January 2026; Google said early Genie 3 held a world together for seconds and later about a minute, and Genie 4 (research preview, October 27, 2026) claims up to two minutes, while noting that details still drift over longer runs. Google hasn&#39;t said how Genie&#39;s memory works, so I can&#39;t say whether it uses anything like WorldBind.</li>
+<li><strong>Open world models already use explicit memory of some kind.</strong> Tencent&#39;s HY-World 1.5 (WorldPlay), released open source with weights in 2026, generates at 24 frames per second and uses &quot;Reconstituted Context Memory,&quot; which keeps geometrically important old frames available for revisits: a retrieval-style approach. Matrix-Game 3.5 uses &quot;patch memory&quot; that lifts patches of past frames into 3D using depth and camera poses. WorldBind is, in effect, a more careful hybrid of these two styles, from a group that includes Tencent researchers.</li>
+<li><strong>The &quot;build real 3D, then render&quot; route is a product too.</strong> World Labs&#39; Marble (commercial since November 2025, with a World API from January 2026 and Marble 1.1 in April 2026) generates worlds as Gaussian splats you can export and view in a browser or VR headset. Because the world is an actual 3D object, it&#39;s consistent by construction, but it isn&#39;t a live, endlessly generated video the way Genie is.</li>
+</ul>
+
+<h3 id="how-it-isn-t-used">How it ISN&#39;T used</h3>
+<ul>
+<li><strong>No product runs WorldBind.</strong> It&#39;s a research paper from this week.</li>
+<li><strong>Asking the video model to simply remember</strong> (a longer context window of past frames) is the approach these memory papers are moving away from, because it&#39;s expensive and still drifts.</li>
+<li><strong>Pure 3D-point memory matched by distance,</strong> the approach WorldBind criticizes, is being replaced by hybrids that keep pictures alongside geometry. Surfels themselves are a decades-old graphics idea (common in 3D scanning and robot mapping); the new part is how WorldBind decides when to trust them.</li>
+</ul>
+
+<h3 id="lineage">Lineage</h3>
+<p>Surfels and 3D mapping from robotics and scanning -&gt; NeRF (2020) and Gaussian splatting (2023) for rendering scenes from any angle -&gt; interactive video world models like Genie 3 (2025) that forget rooms after seconds -&gt; memory add-ons: VMem (surfels as an index for past frames, 2025), HY-World&#39;s context memory and Matrix-Game&#39;s patch memory (2026) -&gt; WorldBind: surfels for geometry, trusted keyframes for appearance, and a gate on when the map may change.</p>
+
+<h2 id="why-it-matters-for-brendan">Why it matters for Brendan</h2>
+<ul>
+<li><strong>Standard Physics.</strong> Your phone scan of a space has the same core problem in a non-generative form: a person walks a room, comes back to a doorway, and the app must decide whether that&#39;s the same doorway it measured before or a new one. Two of WorldBind&#39;s rules transfer directly. First, recognize surfaces by following them in the image, not just by &quot;these 3D points are close,&quot; so a noisy depth reading doesn&#39;t create a phantom second door. Second, only update a measurement like door width or ramp slope when multiple viewing angles agree, and freeze it otherwise. For an ADA check, a door measured at 36 inches that one bad frame nudges to 31 is a false violation; a gate like this is a principled defense against that. Keeping the original trusted photo of each feature, linked to the 3D point, also gives you an audit trail: &quot;here&#39;s the image this measurement came from.&quot;</li>
+<li><strong>Filmmaking and generative video.</strong> If you ever use a world model for previs or virtual locations, the thing that breaks a scene is exactly what this paper measures: the set changing between setups. WorldBind is the continuity-department idea turned into software, and it&#39;s a good mental model for judging world-model tools: ask what they keep as memory, and what&#39;s allowed to overwrite it.</li>
+</ul>
+
+<h2 id="key-terms">Key terms</h2>
+<dl class="definitions grid gap-3"><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Video world model</dt><dd class="mt-3 [&>*+*]:mt-3"><p>An AI that generates an explorable world frame by frame as a camera moves, without a traditional game engine.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Surfel</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A tiny flat 3D disk (position, facing direction, size); thousands of them form a rough skin over a scene.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Keyframe</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A trusted earlier frame kept in full color, used as the reference for how a surface should look.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Closed-loop drift</dt><dd class="mt-3 [&>*+*]:mt-3"><p>Errors that grow because a model&#39;s own output becomes its memory for the next step.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Ray-consistency gate</dt><dd class="mt-3 [&>*+*]:mt-3"><p>A rule that lets a surfel&#39;s 3D position change only when sight lines from several camera views agree.</p>
+</dd></div><div class="definition rounded-card bg-surface-raised p-6 shadow-lift sm:p-8"><dt class="text-section text-accent">Backward warp</dt><dd class="mt-3 [&>*+*]:mt-3"><p>Building a new view by looking up, for each of its pixels, the matching pixel in an older image using depth.</p>
+</dd></div></dl>
+<h2 id="if-you-only-have-10-more-minutes">If you only have 10 more minutes</h2>
+<p>Read the <strong>method overview figure and its caption</strong> (the two stores, write-back and readout), then the <strong>ray-consistency gate</strong> subsection, which is the one genuinely new rule. Then look at the <strong>revisit benchmark table</strong> and the paragraph on why VMem&#39;s PSNR is misleading, which teaches you how to read world-model results in general. Skip the corruption protocol details and the implementation of the point tracker unless you&#39;re building a 3D pipeline.</p>
+
+<h2 id="one-question-to-think-about">One question to think about</h2>
+<p>WorldBind stays consistent by refusing to change what it already believes unless several views agree. That&#39;s perfect for a room where nothing moves. But real spaces change: someone moves a chair, opens a door. How would you design a memory that is stubborn about noise but quick to accept real change, and how would it tell the difference?</p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://www.alphaxiv.org/abs/2612.47186">WorldBind on alphaXiv (method and results summary)</a></li>
+<li><a href="https://deeplearn.org/arxiv/907319/worldbind:-surfel-anchored-memory-for-persistent-world-generation">WorldBind abstract on deeplearn.org</a></li>
+<li><a href="https://trendoday.com/hugging-face/papers/2026/12/31">Hugging Face Daily Papers, December 31, 2026 (Trendoday mirror)</a></li>
+<li><a href="https://arxiv.org/html/2506.18903v3">VMem: Consistent Interactive Video Scene Generation with Surfel-Indexed View Memory</a></li>
+<li><a href="https://arxiv.org/pdf/2608.29910">Matrix-Game 3.5: Real-Time Streaming Interactive World Models with Patch Memory</a></li>
+<li><a href="https://techcrunch.com/2026/10/27/googles-genie-4-world-model-adds-audio-more-realistic-worlds-and-real-time-steering/">TechCrunch: Google&#39;s Genie 4 world model adds audio, more realistic worlds and real-time steering</a></li>
+<li><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/project-genie/">Google: Project Genie, experimenting with infinite, interactive worlds</a></li>
+<li><a href="https://www.techspot.com/news/111668-google-improves-project-genie-world-consistency-but-developers.html">TechSpot: Google improves Project Genie world consistency, but developers remain skeptical</a></li>
+<li><a href="https://alphasignal.ai/news/tencent-s-hy-world-1-5-open-sources-real-time-ai-world-generation-at-24-fps">AlphaSignal: Tencent&#39;s HY-World 1.5 open-sources real-time AI world generation at 24 FPS</a></li>
+<li><a href="https://rits.shanghai.nyu.edu/ai/world-labs-releases-marble-1-1-auto-expanding-3d-world-generation">NYU Shanghai RITS: World Labs releases Marble 1.1</a></li>
+<li><a href="https://worldlabs.ai/blog/marble-world-model?lid=DObIqCN6mNLHzHQE">World Labs: Marble is available to everyone</a></li>
+</ul>
+
+</div>
+</article>
+<nav aria-label="More papers" class="mt-20 grid gap-3 sm:grid-cols-2">
+<a href="/papers/day/98/" class="group rounded-card bg-surface-raised p-5 shadow-lift transition-colors hover:bg-line">
+<span class="inline-flex items-center gap-1.5 text-meta text-text-muted"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor" class="size-4 transition-transform group-hover:-translate-x-0.5"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg> Day 98</span>
+<span class="mt-1 block font-semibold">LLaDA3.0-Live (an open voice AI that keeps talking with you while a helper agent does the work)</span>
+</a>
+
+</nav>
+</main>
+</body>
+</html>
